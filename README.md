@@ -24,8 +24,9 @@ REDLINE // SERENE is Lasas Dias's bilingual personal portfolio. REDLINE is the d
 - `css/motion.css` — reveal and pointer-polish styles.
 - `css/responsive.css` — 360px mobile, tablet, and desktop breakpoints.
 - `js/main.js` — ordered ES-module bootstrap.
+- `js/brand-logo.js` — swaps the header/footer brand mark between `logo-redline` and `logo-serene` assets on every theme change, with an `LD` fallback.
 - `data/` — localized skills, projects, and interface copy.
-- `assets/` — reserve for the optional portrait and future project previews.
+- `assets/` — portraits, theme logos, Open Graph cover, and favicon.
 
 ## Asset and input checklist
 
@@ -33,10 +34,11 @@ Before publishing, review these user-supplied values:
 
 | Item | Path or location | Status |
 | --- | --- | --- |
-| Portrait cutout | `assets/images/portrait-cutout.webp` | Optional; the initials fallback is intentional while absent |
-| Project preview images | `assets/images/` | Optional; no invented previews are bundled |
-| Favicon | `assets/favicon.svg` (or root `favicon.svg`) | Optional; currently uses an empty data-URI icon |
-| Open Graph cover | `assets/images/og-cover.webp` | Optional; add with `og:image` meta tag when ready |
+| Portrait cutout | `assets/images/portrait-cutout.webp` | Present and enabled; the `LD` initials fallback appears automatically if it fails to load |
+| Theme logos | `assets/images/logo-redline.png` and `assets/images/logo-serene.png` | Present; `.webp`/`.svg` variants are also probed. Falls back to the `LD` badge per theme |
+| Project preview images | `assets/images/` | Optional; project cards use styled placeholders until real screenshots exist |
+| Favicon | `assets/icons/favicon.svg` | Present and linked from both pages |
+| Open Graph cover | `assets/images/og-cover.webp` | Present and referenced by `og:image` / `twitter:image` |
 | Contact email | `index.html` form `data-mailto-recipient` and direct `mailto:` link | Replace the placeholder before publishing |
 | External form endpoint | `data-external-form-action` on the contact form | Optional; must be a documented HTTPS endpoint |
 | Real GitHub URL | Footer/social links in `index.html` | Add only if a genuine Lasas Dias profile is available |
@@ -46,13 +48,15 @@ Do not add secret API keys, private emails, authentication credentials, or priva
 
 ## GitHub Pages deployment
 
+This site is published from `lasasdias11-cell/portfolio` at `https://lasasdias11-cell.github.io/portfolio/`.
+
 1. Create or open the GitHub repository that will host this project.
 2. Copy `index.html`, `404.html`, `css/`, `js/`, `data/`, and the optional `assets/` folder into the repository root.
 3. Commit and push the files to the repository's default branch.
 4. Open the repository **Settings → Pages**.
 5. Under **Build and deployment**, choose **Deploy from a branch**.
 6. Select the default branch and `/ (root)`, then save.
-7. Wait for the Pages deployment to finish and open the generated `https://<username>.github.io/<repository>/` URL.
+7. Wait for the Pages deployment to finish and open the generated `https://<username>.github.io/<repository>/` URL (for this repo: `https://lasasdias11-cell.github.io/portfolio/`).
 8. If the repository is self-hosted under a custom domain or project subpath, keep asset imports relative and test both `/index.html` and `/404.html`.
 9. Before production use, replace the placeholder mailto address and, if desired, configure a documented external HTTPS form endpoint.
 
@@ -62,15 +66,15 @@ No build command or backend is required. ES modules must be served over HTTP(S);
 
 - `index.html` — semantic page sections, accessible controls, and static fallbacks.
 - `css/` — shared tokens and the REDLINE / SERENE theme palettes.
-- `js/` — navigation, hero HUD, skills interaction, project case studies, contact handling, and initialization.
+- `js/` — navigation, hero HUD, skills interaction, project case studies, contact handling, theme-logo swapping, and initialization.
 - `data/translations.js`, `js/theme.js`, `js/i18n.js` — bilingual copy and persisted theme/language state.
 - `data/skills.js`, `data/projects.js` — bilingual portfolio content rendered by the modules.
-- `assets/images/portrait-cutout.webp` — optional portrait; the initials placeholder remains by default.
+- `assets/images/` — portrait cutout, `logo-redline` / `logo-serene` theme marks, and `og-cover.webp`; each has a designed fallback while absent.
 
 Theme and language choices are stored locally when browser storage is available. The skills filters support keyboard arrows, Home, and End. Project case studies use a native modal dialog, including Escape handling and focus return.
 Theme preference persists under `redline-serene-theme`; language preference persists under `redline-serene-language`. The theme falls back to the system light/dark preference only when no theme value is saved.
 
-To load the portrait, add the image at `assets/images/portrait-cutout.webp` and change `data-portrait-enabled="false"` to `"true"` on the hero portrait slot. This opt-in avoids a failed request while the image is absent; if the enabled image cannot load, the initials fallback stays visible.
+To change the portrait, replace `assets/images/portrait-cutout.webp`; the hero slot already has `data-portrait-enabled="true"`. If the image is missing or fails to decode, the framed `LD` placeholder stays visible automatically. The same opt-in pattern applies to the theme logos: drop `logo-redline.*` / `logo-serene.*` into `assets/images/` and `js/brand-logo.js` swaps them in on every theme change.
 
 ## Contact setup
 

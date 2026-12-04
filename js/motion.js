@@ -41,15 +41,47 @@ async function loadGsap() {
   return window.gsap ?? null;
 }
 
+const LENS_SIZE = 76;
+const LENS_TEXT_SELECTOR = "p,h1,h2,h3,h4,h5,h6,span,a,button,label,li,strong,em";
+
+function ensureLensFilter() {
+  if (document.getElementById("lens-fringe-filter")) return;
+
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+  svg.innerHTML = `
+    <defs>
+      <filter id="lens-fringe-filter" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="lensRed"/>
+        <feOffset id="lens-fringe-red" in="lensRed" dx="0.8" dy="0" result="lensRedShift"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="lensCyan"/>
+        <feOffset id="lens-fringe-cyan" in="lensCyan" dx="-0.8" dy="0" result="lensCyanShift"/>
+        <feBlend in="lensRedShift" in2="lensCyanShift" mode="screen"/>
+      </filter>
+    </defs>`;
+  document.body.append(svg);
+}
+
 function setupCursorTracker() {
   if (!desktopPointer() || reducedMotion()) return;
   if (document.querySelector("[data-cursor-tracker]")) return;
+  ensureLensFilter();
 
   const tracker = document.createElement("div");
   tracker.className = "cursor-tracker";
   tracker.dataset.cursorTracker = "";
   tracker.setAttribute("aria-hidden", "true");
+  tracker.innerHTML =
+    '<div class="cursor-tracker__glass" aria-hidden="true"></div>' +
+    '<div class="cursor-tracker__layer"></div>';
+  const layer = tracker.querySelector(".cursor-tracker__layer");
   document.body.append(tracker);
+
+  const redOffset = document.getElementById("lens-fringe-red");
+  const cyanOffset = document.getElementById("lens-fringe-cyan");
+
+  const interactiveSelector = 'a, button, summary, input, textarea, [role="button"], [role="tab"]';
 
   let targetX = -100;
   let targetY = -100;
@@ -57,27 +89,130 @@ function setupCursorTracker() {
   let currentY = -100;
   let visible = false;
   let rafId = 0;
+  let lastClientX = 0;
+  let lastClientY = 0;
+  let pickPending = false;
+  let cloneNode = null;
+  let cloneRect = null;
+  let cloneTarget = null;
+  let aberration = 0.8;
+  let aberrationTarget = 0.8;
 
-  const interactiveSelector = 'a, button, summary, input, textarea, [role="button"], [role="tab"]';
+  const clearClone = () => {
+    cloneNode?.remove();
+    cloneNode = null;
+    cloneRect = null;
+    cloneTarget = null;
+  };
+
+  const positionClone = () => {
+    if (!cloneNode || !cloneRect) return;
+    const lensLeft = currentX - LENS_SIZE / 2;
+    const lensTop = currentY - LENS_SIZE / 2;
+    cloneNode.style.left = `${cloneRect.left - lensLeft}px`;
+    cloneNode.style.top = `${cloneRect.top - lensTop}px`;
+  };
+
+  const pickClone = () => {
+    pickPending = false;
+    if (!visible || document.querySelector("dialog[open]")) {
+      clearClone();
+      return;
+    }
+
+    const under = document.elementFromPoint(lastClientX, lastClientY);
+    const target = under?.closest?.(LENS_TEXT_SELECTOR) ?? null;
+    const usable = Boolean(
+      target &&
+      !tracker.contains(target) &&
+      !target.closest("[hidden]") &&
+      target.getClientRects().length
+    );
+
+    if (!usable) {
+      clearClone();
+      aberrationTarget = 0.8;
+      return;
+    }
+
+    if (target === cloneTarget) return;
+    clearClone();
+
+    const rect = target.getBoundingClientRect();
+    if (rect.width < 3 || rect.height < 3) return;
+
+    const clone = target.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+    clone.classList.add("lens-clone");
+    clone.setAttribute("aria-hidden", "true");
+    clone.style.cssText +=
+      ";position:absolute;margin:0;transform:none;transition:none;pointer-events:none;user-select:none";
+    layer.append(clone);
+
+    cloneNode = clone;
+    cloneTarget = target;
+    cloneRect = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    clone.style.width = `${rect.width}px`;
+    clone.style.height = `${rect.height}px`;
+    positionClone();
+    aberrationTarget = 2.4;
+  };
+
+  const schedulePick = () => {
+    pickPending = true;
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
+  };
+
+  let syncScheduled = false;
+  const resync = () => {
+    if (syncScheduled) return;
+    syncScheduled = true;
+    window.requestAnimationFrame(() => {
+      syncScheduled = false;
+      clearClone();
+      schedulePick();
+    });
+  };
 
   const tick = () => {
     currentX += (targetX - currentX) * 0.22;
     currentY += (targetY - currentY) * 0.22;
     tracker.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
 
-    if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
-      rafId = window.requestAnimationFrame(tick);
-    } else {
-      rafId = 0;
+    if (cloneNode) positionClone();
+
+    aberration += (aberrationTarget - aberration) * 0.09;
+    if (redOffset && cyanOffset && Math.abs(aberrationTarget - aberration) > 0.01) {
+      redOffset.setAttribute("dx", aberration.toFixed(3));
+      cyanOffset.setAttribute("dx", (-aberration).toFixed(3));
     }
+
+    const settled =
+      Math.abs(targetX - currentX) <= 0.2 &&
+      Math.abs(targetY - currentY) <= 0.2 &&
+      Math.abs(aberrationTarget - aberration) <= 0.01 &&
+      !pickPending;
+
+    if (settled) {
+      rafId = 0;
+      return;
+    }
+
+    if (pickPending) pickClone();
+    rafId = window.requestAnimationFrame(tick);
   };
 
   document.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch" || !desktopPointer()) {
       tracker.classList.remove("is-visible");
+      visible = false;
+      clearClone();
       return;
     }
 
+    lastClientX = event.clientX;
+    lastClientY = event.clientY;
     targetX = event.clientX;
     targetY = event.clientY;
     if (!visible) {
@@ -90,13 +225,19 @@ function setupCursorTracker() {
     const isInteractive = Boolean(event.target.closest?.(interactiveSelector));
     tracker.classList.toggle("is-interactive", isInteractive);
 
+    schedulePick();
     if (!rafId) rafId = window.requestAnimationFrame(tick);
   }, { passive: true });
 
   document.addEventListener("pointerleave", () => {
     visible = false;
     tracker.classList.remove("is-visible", "is-interactive");
+    clearClone();
   });
+
+  window.addEventListener("scroll", resync, { passive: true });
+  window.addEventListener("resize", resync);
+  document.addEventListener("site:languagechange", clearClone);
 }
 
 function decryptElement(element) {
@@ -343,10 +484,40 @@ function setupPointerPolish(gsap) {
   });
 }
 
+function setupScrollProgress() {
+  if (document.querySelector("[data-scroll-progress]")) return;
+
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.dataset.scrollProgress = "";
+  bar.setAttribute("aria-hidden", "true");
+  const fill = document.createElement("span");
+  bar.append(fill);
+  document.body.append(bar);
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    fill.style.transform = `scaleX(${progress})`;
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+}
+
 export async function initMotion() {
   document.documentElement.classList.add("js-enhanced");
   setupFallbackReveals();
   setupDecrypts();
+  setupScrollProgress();
 
   if (reducedMotion()) return;
 
