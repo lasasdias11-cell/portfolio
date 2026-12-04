@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A0A0C">
+    <meta
+      name="description"
+      content="The portfolio of Lasas Dias: cybersecurity, creative technology, development, and design."
+    >
+    <title>Lasas Dias — REDLINE // SERENE</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/redline.css">
+    <link rel="stylesheet" href="css/serene.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/responsive.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip-link">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="Lasas Dias — home" data-i18n-aria-label="brand-home">
+          <span class="brand__monogram">LD</span>
+          <span class="brand__name"><span>REDLINE</span><span class="brand__slash">//</span><span>SERENE</span></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation" data-i18n-aria-label="primary-navigation-label">
+          <a href="#home" data-i18n="nav-home">Home</a>
+          <a href="#about" data-i18n="nav-about">About</a>
+          <a href="#arsenal" data-i18n="nav-arsenal">Arsenal</a>
+          <a href="#missions" data-i18n="nav-missions">Missions</a>
+          <a href="#contact" data-i18n="nav-contact">Contact</a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switcher" role="group" aria-label="Theme switcher" data-i18n-aria-label="theme-switcher-label" data-theme-switcher>
+            <button type="button" data-theme-choice="dark" aria-pressed="true" data-i18n="theme-redline">REDLINE</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="theme-serene">SERENE</button>
+          </div>
+          <div class="language-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="language-switcher-label" data-language-switcher>
+            <button type="button" data-language-choice="en" aria-pressed="true" lang="en">EN</button>
+            <button type="button" data-language-choice="si" aria-pressed="false" lang="si">සිං</button>
+          </div>
+        </div>
+
+        <details class="mobile-menu" data-mobile-menu-toggle>
+          <summary aria-label="Open or close navigation menu" data-i18n-aria-label="mobile-menu-label">
+            <span class="mobile-menu__icon" aria-hidden="true"><i></i><i></i></span>
+            <span class="mobile-menu__label" data-i18n="menu">MENU</span>
+          </summary>
+          <nav class="mobile-nav" aria-label="Mobile navigation" data-i18n-aria-label="mobile-navigation-label">
+            <a href="#home" data-i18n="nav-home">Home</a>
+            <a href="#about" data-i18n="nav-about">About</a>
+            <a href="#arsenal" data-i18n="nav-arsenal">Arsenal</a>
+            <a href="#missions" data-i18n="nav-missions">Missions</a>
+            <a href="#contact" data-i18n="nav-contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="hero section-shell" id="home" aria-labelledby="hero-title">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="hero__topline">
+          <span class="hero__eyebrow" data-i18n="hero-eyebrow">PERSONAL DIGITAL IDENTITY / 2026</span>
+          <span class="hero__location" data-i18n="hero-location">SRI LANKA · ALWAYS LEARNING</span>
+        </div>
+
+        <div class="hero__stage">
+          <p class="hero__display" aria-hidden="true">PORTFOLIO</p>
+          <div class="hero__portrait-wrap">
+            <span class="hero__crosshair hero__crosshair--top" aria-hidden="true"></span>
+            <span class="hero__crosshair hero__crosshair--bottom" aria-hidden="true"></span>
+            <div
+              class="hero__portrait"
+              role="img"
+              aria-label="Portrait placeholder for Lasas Dias"
+              data-i18n-aria-label="portrait-placeholder-label"
+              data-portrait-slot
+              data-portrait-src="assets/images/portrait-cutout.webp"
+              data-portrait-enabled="false"
+            >
+              <span class="hero__portrait-mark" aria-hidden="true">LD</span>
+              <span class="hero__portrait-note" data-i18n="portrait-placeholder">PORTRAIT / ADD IMAGE TO ASSETS</span>
+            </div>
+            <span class="hero__hud hero__hud--left"><span class="hud-label" data-i18n="hero-hud-focus">FOCUS</span><br><span data-i18n="hero-hud-focus-value">CYBER × DESIGN</span></span>
+            <span class="hero__hud hero__hud--right"><span class="hud-label" data-i18n="hero-hud-status">STATUS</span><br><span data-i18n="hero-hud-status-value">IN PROGRESS</span><span class="hero__hud-coordinate" data-hud-coordinate aria-hidden="true">POINTER / STANDBY</span></span>
+          </div>
+          <div class="hero__copy">
+            <p class="hero__intro" data-i18n="hero-intro">THINK LIKE AN ANALYST. CREATE LIKE AN ARTIST.</p>
+            <h1 id="hero-title" data-decrypt-heading><span data-i18n="hero-name" data-decrypt>I'm LASAS DIAS.</span><br><span class="hero__title-accent" data-i18n="hero-role" data-decrypt>The ANALYTICAL CREATIVE.</span></h1>
+            <p class="hero__description" data-i18n="hero-description">
+              A student exploring cybersecurity, creative technology, and thoughtful digital experiences.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#missions" data-i18n="hero-cta-primary">EXPLORE MY WORK <span aria-hidden="true">↗</span></a>
+              <a class="button button--quiet" href="#about" data-i18n="hero-cta-secondary">GET TO KNOW ME <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__footer">
+          <span data-i18n="hero-signature">THINK. ANALYZE. DEFEND.</span>
+          <span class="hero__scroll" aria-hidden="true"><span data-i18n="hero-scroll">SCROLL TO EXPLORE</span> <span>↓</span></span>
+        </div>
+        <aside class="interface-telemetry" data-interface-telemetry aria-label="Interface telemetry" data-i18n-aria-label="telemetry-label">
+          <span class="interface-telemetry__label" data-i18n="telemetry-label">INTERFACE TELEMETRY</span>
+          <span><span data-i18n="telemetry-projects">PROJECTS</span> <strong data-telemetry-project-count>0</strong></span>
+          <span><span data-i18n="telemetry-divisions">DIVISIONS</span> <strong data-telemetry-division-count>0</strong></span>
+          <span><span data-i18n="telemetry-theme">THEME</span> <strong data-telemetry-theme>DARK</strong></span>
+          <span><span data-i18n="telemetry-language">LANGUAGE</span> <strong data-telemetry-language>EN</strong></span>
+          <time data-telemetry-clock data-i18n-aria-label="telemetry-clock-label" aria-label="Local clock" datetime="">--:--:--</time>
+        </aside>
+      </section>
+
+      <section class="content-section section-shell" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="about-kicker">01 / THE PERSON BEHIND THE SYSTEMS</p>
+          <h2 id="about-title" data-i18n="about-title">DUAL MINDSET<span>.</span></h2>
+          <p class="section-intro" data-i18n="about-intro">A calm eye for possibility. A focused mind for how things work.</p>
+        </div>
+
+        <div class="mindset-grid">
+          <article class="mindset-panel mindset-panel--serene" role="button" tabindex="0" aria-pressed="false" data-mindset-panel="serene">
+            <span class="panel-index">A / 02</span>
+            <p class="panel-label" data-i18n="about-serene-label">THE CREATIVE SIDE</p>
+            <h3 data-i18n="about-serene-title">SERENE</h3>
+            <p data-i18n="about-serene-copy">I look for clarity, balance, and the human feeling inside a digital experience. Good design makes complexity feel welcoming.</p>
+            <span class="panel-signoff" data-i18n="about-serene-signoff">THINK. CREATE. EXPLORE.</span>
+          </article>
+          <article class="mindset-panel mindset-panel--redline" role="button" tabindex="0" aria-pressed="false" data-mindset-panel="redline">
+            <span class="panel-index">B / 02</span>
+            <p class="panel-label" data-i18n="about-redline-label">THE ANALYTICAL SIDE</p>
+            <h3 data-i18n="about-redline-title">REDLINE</h3>
+            <p data-i18n="about-redline-copy">I observe the structure, question assumptions, and learn how systems behave. Understanding the details is how I find a better way forward.</p>
+            <span class="panel-signoff" data-i18n="about-redline-signoff">THINK. ANALYZE. DEFEND.</span>
+          </article>
+        </div>
+
+        <div class="principles">
+          <div class="principles__heading">
+            <p class="section-kicker" data-i18n="principles-kicker">HOW I WORK</p>
+            <h3 data-i18n="principles-title">FIVE OPERATING PRINCIPLES</h3>
+          </div>
+          <ol class="principle-list">
+            <li class="principle"><span class="principle__number">01</span><span data-i18n="principle-01">OBSERVE BEFORE ACTING</span></li>
+            <li class="principle"><span class="principle__number">02</span><span data-i18n="principle-02">UNDERSTAND THE SYSTEM</span></li>
+            <li class="principle"><span class="principle__number">03</span><span data-i18n="principle-03">DESIGN WITH INTENTION</span></li>
+            <li class="principle"><span class="principle__number">04</span><span data-i18n="principle-04">BUILD, TEST, REFINE</span></li>
+            <li class="principle"><span class="principle__number">05</span><span data-i18n="principle-05">IMPROVE WITH EVERY ITERATION</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="content-section section-shell" id="arsenal" aria-labelledby="arsenal-title">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="arsenal-kicker">02 / SKILLS & ACTIVE LEARNING</p>
+          <h2 id="arsenal-title" data-i18n="arsenal-title">TACTICAL ARSENAL<span>.</span></h2>
+          <p class="section-intro" data-i18n="arsenal-intro">A snapshot of what I’m exploring and building—stages, not scores.</p>
+        </div>
+
+        <div class="skill-filters" role="tablist" aria-label="Filter skills" data-i18n-aria-label="skill-filter-label" data-skill-filters></div>
+        <div class="skills-grid" id="skills-grid">
+          <article class="skill-card">
+            <div class="skill-card__heading"><span class="skill-card__index">01</span><span class="skill-card__symbol" aria-hidden="true">⌁</span></div>
+            <h3 data-i18n="skill-category-01">CYBERSECURITY & RECON</h3>
+            <p data-i18n="skill-description-01">Exploring digital security, networks, operating systems, and defensive thinking.</p>
+            <ul class="skill-list">
+              <li><span data-i18n="skill-01-a">Cybersecurity fundamentals</span><span class="skill-status" data-i18n="status-learning">LEARNING</span></li>
+              <li><span data-i18n="skill-01-b">Ethical hacking concepts</span><span class="skill-status" data-i18n="status-learning">LEARNING</span></li>
+              <li><span data-i18n="skill-01-c">Linux exploration</span><span class="skill-status" data-i18n="status-exploring">EXPLORING</span></li>
+              <li><span data-i18n="skill-01-d">Security lab practice</span><span class="skill-status" data-i18n="status-experimenting">EXPERIMENTING</span></li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <div class="skill-card__heading"><span class="skill-card__index">02</span><span class="skill-card__symbol" aria-hidden="true">⌘</span></div>
+            <h3 data-i18n="skill-category-02">DEVELOPMENT & ENGINEERING</h3>
+            <p data-i18n="skill-description-02">Turning ideas into useful digital products through code and experimentation.</p>
+            <ul class="skill-list">
+              <li><span data-i18n="skill-02-a">HTML & CSS</span><span class="skill-status" data-i18n="status-building">BUILDING</span></li>
+              <li><span data-i18n="skill-02-b">JavaScript</span><span class="skill-status" data-i18n="status-building">BUILDING</span></li>
+              <li><span data-i18n="skill-02-c">Python fundamentals</span><span class="skill-status" data-i18n="status-learning">LEARNING</span></li>
+              <li><span data-i18n="skill-02-d">Responsive web development</span><span class="skill-status" data-i18n="status-experimenting">EXPERIMENTING</span></li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <div class="skill-card__heading"><span class="skill-card__index">03</span><span class="skill-card__symbol" aria-hidden="true">◌</span></div>
+            <h3 data-i18n="skill-category-03">CREATIVE DESIGN & MOTION</h3>
+            <p data-i18n="skill-description-03">Exploring interface design, typography, composition, and motion.</p>
+            <ul class="skill-list">
+              <li><span data-i18n="skill-03-a">UI/UX design</span><span class="skill-status" data-i18n="status-exploring">EXPLORING</span></li>
+              <li><span data-i18n="skill-03-b">Visual hierarchy</span><span class="skill-status" data-i18n="status-learning">LEARNING</span></li>
+              <li><span data-i18n="skill-03-c">Graphic design</span><span class="skill-status" data-i18n="status-exploring">EXPLORING</span></li>
+              <li><span data-i18n="skill-03-d">Motion graphics</span><span class="skill-status" data-i18n="status-learning">LEARNING</span></li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <div class="skill-card__heading"><span class="skill-card__index">04</span><span class="skill-card__symbol" aria-hidden="true">∴</span></div>
+            <h3 data-i18n="skill-category-04">ANALYTICAL CORE</h3>
+            <p data-i18n="skill-description-04">Thinking foundations for technical learning and creative problem-solving.</p>
+            <ul class="skill-list">
+              <li><span data-i18n="skill-04-a">Mathematics</span><span class="skill-status" data-i18n="status-strong">STRONG FOUNDATION</span></li>
+              <li><span data-i18n="skill-04-b">Pattern recognition</span><span class="skill-status" data-i18n="status-practicing">PRACTICING</span></li>
+              <li><span data-i18n="skill-04-c">Problem-solving</span><span class="skill-status" data-i18n="status-practicing">PRACTICING</span></li>
+              <li><span data-i18n="skill-04-d">Systems thinking</span><span class="skill-status" data-i18n="status-learning">LEARNING</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="skills-note" data-i18n="skills-note">Learning stages are intentionally qualitative. No progress percentages or unverified credentials.</p>
+      </section>
+
+      <section class="content-section section-shell" id="missions" aria-labelledby="missions-title">
+        <div class="section-heading">
+          <p class="section-kicker" data-i18n="missions-kicker">03 / SELECTED WORK IN PROGRESS</p>
+          <h2 id="missions-title" data-i18n="missions-title">MISSION LOGS<span>.</span></h2>
+          <p class="section-intro" data-i18n="missions-intro">Experiments, ideas, and products—shown at their honest current stage.</p>
+        </div>
+        <div class="projects-grid" data-project-grid>
+          <article class="project-card">
+            <div class="project-card__top"><span class="project-card__index">01 / PROJECT</span><span class="project-card__status" data-i18n="project-status-experimental">EXPERIMENTAL PROTOTYPE</span></div>
+            <div class="project-card__visual project-card__visual--vision" aria-hidden="true"><span>4D</span><i></i><i></i><i></i></div>
+            <p class="project-card__category" data-i18n="project-category-vision">COMPUTER VISION / INTERACTIVE 3D</p>
+            <h3 data-i18n="project-title-vision">AI VISION 4D</h3>
+            <p data-i18n="project-description-vision">An experimental exploration of hand tracking, gesture recognition, and interactive spatial experiences.</p>
+            <span class="project-card__link" data-i18n="project-note-vision">PROTOTYPE · ONGOING DEVELOPMENT</span>
+          </article>
+          <article class="project-card">
+            <div class="project-card__top"><span class="project-card__index">02 / PROJECT</span><span class="project-card__status" data-i18n="project-status-development">IN DEVELOPMENT</span></div>
+            <div class="project-card__visual project-card__visual--cricket" aria-hidden="true"><span>THU</span><i></i><i></i><i></i></div>
+            <p class="project-card__category" data-i18n="project-category-cricket">WEB APPLICATION / LIVE SCORING</p>
+            <h3 data-i18n="project-title-cricket">THURSDAY CRICKET</h3>
+            <p data-i18n="project-description-cricket">A friendly-match scoring app concept focused on making match progress easy to follow and update.</p>
+            <span class="project-card__link" data-i18n="project-note-cricket">CONCEPT · IN DEVELOPMENT</span>
+          </article>
+          <article class="project-card">
+            <div class="project-card__top"><span class="project-card__index">03 / PROJECT</span><span class="project-card__status" data-i18n="project-status-concept">CONCEPT & DEVELOPMENT</span></div>
+            <div class="project-card__visual project-card__visual--aironix" aria-hidden="true"><span>AX</span><i></i><i></i><i></i></div>
+            <p class="project-card__category" data-i18n="project-category-aironix">TECHNOLOGY / LEARNING PLATFORM</p>
+            <h3 data-i18n="project-title-aironix">AIRONIX</h3>
+            <p data-i18n="project-description-aironix">A technology platform concept connecting science, mathematics, coding, and interactive learning.</p>
+            <span class="project-card__link" data-i18n="project-note-aironix">EARLY CONCEPT · IN DEVELOPMENT</span>
+          </article>
+        </div>
+      </section>
+
+      <dialog class="case-study-dialog" data-project-dialog aria-labelledby="case-study-title">
+        <div class="case-study-dialog__panel">
+          <div class="case-study-dialog__toolbar">
+            <div class="language-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="language-switcher-label" data-language-switcher>
+              <button type="button" data-language-choice="en" aria-pressed="true" lang="en">EN</button>
+              <button type="button" data-language-choice="si" aria-pressed="false" lang="si">සිං</button>
+            </div>
+            <button class="case-study-dialog__close" type="button" data-project-dialog-close autofocus>
+              <span data-i18n="case-study-close">CLOSE</span><span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div class="case-study-dialog__content" data-project-detail></div>
+        </div>
+      </dialog>
+
+      <section class="content-section contact-section section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-copy">
+          <p class="section-kicker" data-i18n="contact-kicker">04 / OPEN CHANNEL</p>
+          <h2 id="contact-title" data-i18n="contact-title">ENCRYPTED COMMS<span>.</span></h2>
+          <p data-i18n="contact-description">Have an idea, a project, or a thoughtful question? Send a message and let’s start a conversation.</p>
+          <p class="contact-hint" data-i18n="contact-hint">This static-site form opens your email app. Replace the sample address before publishing, or connect an external form service.</p>
+          <a class="contact-direct" href="mailto:replace-with-your-email@example.com" data-i18n="contact-mail-link">OPEN EMAIL CLIENT <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <form class="contact-form" action="mailto:replace-with-your-email@example.com" method="post" enctype="text/plain" data-contact-form data-mailto-recipient="replace-with-your-email@example.com" data-external-form-action="">
+          <label class="form-field">
+            <span data-i18n="form-name">NAME</span>
+            <input class="form-control" type="text" name="name" autocomplete="name" required data-i18n="form-name-placeholder" data-i18n-attr="placeholder" placeholder="Your name">
+          </label>
+          <label class="form-field">
+            <span data-i18n="form-email">EMAIL</span>
+            <input class="form-control" type="email" name="email" autocomplete="email" required data-i18n="form-email-placeholder" data-i18n-attr="placeholder" placeholder="you@example.com">
+          </label>
+          <label class="form-field">
+            <span data-i18n="form-subject">SUBJECT</span>
+            <input class="form-control" type="text" name="subject" required data-i18n="form-subject-placeholder" data-i18n-attr="placeholder" placeholder="What would you like to discuss?">
+          </label>
+          <label class="form-field">
+            <span data-i18n="form-message">MESSAGE</span>
+            <textarea class="form-control" name="message" rows="5" required data-i18n="form-message-placeholder" data-i18n-attr="placeholder" placeholder="Write your message..."></textarea>
+          </label>
+          <button class="button button--primary form-submit" type="submit" data-i18n="form-submit">INITIATE TRANSMISSION <span aria-hidden="true">↗</span></button>
+          <p class="contact-status" role="status" aria-live="polite" aria-atomic="true" data-contact-status data-i18n="contact-ready">READY TO CONNECT.</p>
+        </form>
+      </section>
+
+      <section class="signature section-shell" aria-label="Closing statement" data-i18n-aria-label="signature-landmark-label">
+        <p class="signature__line" data-i18n="signature-line-01">I DON'T FOLLOW SYSTEMS.</p>
+        <p class="signature__line" data-i18n="signature-line-02">I STUDY THEM.</p>
+        <p class="signature__line" data-i18n="signature-line-03">THEN I BUILD BETTER ONES.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand brand--footer" href="#home" aria-label="Lasas Dias — back to top" data-i18n-aria-label="brand-top">
+          <span class="brand__monogram">LD</span>
+          <span class="brand__name"><span>REDLINE</span><span class="brand__slash">//</span><span>SERENE</span></span>
+        </a>
+        <p data-i18n="footer-credit">DESIGNED & BUILT BY LASAS DIAS</p>
+        <a href="#home" class="back-to-top" data-i18n="back-to-top">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

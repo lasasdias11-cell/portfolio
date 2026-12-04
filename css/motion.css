@@ -1,0 +1,82 @@
+.js-enhanced [data-reveal],
+.js-enhanced [data-reveal="up"] {
+  opacity: 0;
+  transform: translateY(22px);
+  will-change: opacity, transform;
+}
+
+.js-enhanced [data-reveal="left"] {
+  opacity: 0;
+  transform: translateX(-22px);
+  will-change: opacity, transform;
+}
+
+.js-enhanced [data-reveal="right"] {
+  opacity: 0;
+  transform: translateX(22px);
+  will-change: opacity, transform;
+}
+
+.js-enhanced [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.hero__portrait-wrap,
+.hero__copy,
+.hero__topline,
+.hero__footer,
+.interface-telemetry {
+  will-change: auto;
+}
+
+.button,
+.project-card,
+.skill-card,
+.mindset-panel,
+.interface-telemetry {
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.button[data-magnetic] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-card.is-pointer-active,
+.skill-card.is-pointer-active,
+.mindset-panel.is-pointer-active {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-enhanced [data-reveal],
+  .js-enhanced [data-reveal="left"],
+  .js-enhanced [data-reveal="right"] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .button,
+  .project-card,
+  .skill-card,
+  .mindset-panel,
+  .interface-telemetry {
+    transition: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .button,
+  .project-card,
+  .skill-card,
+  .mindset-panel {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,1888 @@
+REDLINE // SERENE — Final identity
+DEFAULT MODE
+REDLINE
+THINK. ANALYZE. DEFEND.
+
+Tactical · Precise · Cinematic
+ALTERNATE MODE
+SERENE
+THINK. CREATE. EXPLORE.
+
+Calm · Minimal · Creative
+Proposed build order
+1. Bilingual content system
+   
+   Complete English and natural Sinhala copy for every section, including navigation, HUD labels, buttons, and project descriptions.
+   Start here
+2. Visual architecture
+   
+   Desktop and mobile layouts, portrait positioning, typography, spacing, color tokens, and both themes.
+3. Interactive systems
+   
+   Theme persistence, language persistence, HUD interactions, draggable cards, and telemetry.
+4. Motion engine
+   
+   GSAP, ScrollTrigger, Lenis, parallax, decryption effects, and reduced-motion fallbacks.
+5. Production build
+   
+   Modular HTML/CSS/JS, testing, GitHub Pages configuration, and performance optimization.
+Three creative decisions I'd lock in
+1. REDLINE is the default. Visitors first encounter the cinematic crimson experience.
+2. SERENE is a genuine alternate design. It should have its own atmosphere, not simply invert the colors.
+3. Sinhala is a complete language option. No half-translated interface or awkward machine-translated descriptions.
+One more thing: I would keep your portrait as the central visual identity, with the giant typography and floating HUD elements adapting to screen size.
+One question before we begin
+Do you already have a clean, transparent-background portrait photograph of yourself for the hero section?
+
+That image will influence the entire composition, including typography scale, lighting, HUD placement, and parallax depth.
+
+provide me the full masterpieasee project with every word is deatailed. i want a good perfect deataild project deatails about this project
+This is the complete creative and technical master blueprint for your portfolio. I'm treating it as a proper digital product specification that you can give directly to Antigravity, Gemini, Claude, or another development agent.
+
+The goal isn't simply to make a beautiful website. It's to create a recognizable personal digital identity, with its own visual language, interaction system, personality, and technical architecture.
+MASTER PROJECT / 2026
+VERSION 1.0.0
+REDLINE
+ // SERENE
+THE ANALYTICAL CREATIVE
+THINK LIKE AN ANALYST.
+CREATE LIKE AN ARTIST.
+BUILD LIKE AN ENGINEER.
+PERSONAL DIGITAL PORTFOLIO · CYBERSECURITY · CREATIVE TECHNOLOGY · DEVELOPMENT · MOTION DESIGN
+CREATOR: LASAS DIAS
+
+GITHUB PAGES
+REDLINE // SERENE — Complete Master Project Specification
+REDLINE // SERENE
+THE ANALYTICAL CREATIVE
+Complete Master Project Blueprint & Development Specification
+Project Owner: Lasas Dias
+Project Type: Personal Portfolio / Interactive Digital Identity
+Primary Platform: GitHub Pages
+Project Version: 1.0.0
+Design Direction: Cinematic Editorial × Tactical Interface × Minimal Creative Studio
+Primary Languages: English and Sinhala
+Primary Modes: REDLINE (Dark) and SERENE (Light)
+
+Signature Statement:
+Think like an analyst. Create like an artist. Build like an engineer.
+
+01. PROJECT OVERVIEW
+1.1 Project Introduction
+REDLINE // SERENE is a premium, interactive personal portfolio website designed to represent Lasas Dias as an aspiring cybersecurity enthusiast, independent technology learner, creative developer, and digital design enthusiast.
+
+The website is intended to communicate more than technical skills or completed projects. It should communicate the thinking process, personality, curiosity, creativity, and ambitions behind the person.
+
+Unlike conventional portfolio websites that rely on ordinary navigation bars, profile cards, skill percentages, and static project galleries, REDLINE // SERENE will introduce a distinctive visual and interactive identity.
+
+The platform combines:
+- Cybersecurity-inspired interface elements.
+- Cinematic typography and editorial composition.
+- High-quality UI/UX design.
+- Interactive motion graphics.
+- Mathematical and analytical visual references.
+- Personal storytelling.
+- Technology-focused project case studies.
+- Bilingual English and Sinhala experiences.
+- Two completely coordinated visual themes.
+The experience should feel like visiting an independent creative technology studio rather than reading a traditional student résumé.
+1.2 The Core Concept
+The central creative idea is built around two contrasting personalities.
+
+REDLINE represents the analytical, technical, strategic, and experimental side.
+
+SERENE represents the calm, approachable, creative, peaceful, and relaxed side.
+
+These are not two different identities or two different websites. They are two visual interpretations of the same person.
+
+The transition between them should feel natural, intentional, and beautifully animated.
+
+The website must never sacrifice usability for visual effects. Every animation, color, interaction, and composition must support the content and reinforce the personality.
+1.3 Primary Objectives
+1. Establish a unique and recognizable personal digital identity.
+2. Present cybersecurity interests and technical learning honestly.
+3. Showcase web-development experiments and creative projects.
+4. Communicate analytical thinking and problem-solving abilities.
+5. Demonstrate UI/UX and motion-design interests.
+6. Provide a professional way for people to explore projects and make contact.
+7. Deliver a polished bilingual interface.
+8. Demonstrate advanced frontend capabilities through the portfolio itself.
+9. Work reliably on desktop, tablet, and mobile.
+10. Remain lightweight, accessible, maintainable, and suitable for free GitHub Pages hosting.
+1.4 Target Audience
+The website should work for several audiences:
+- Technology enthusiasts interested in cybersecurity and development.
+- Students interested in independent technical learning.
+- Potential collaborators and creative developers.
+- Designers interested in interactive digital experiences.
+- Developers browsing personal projects and GitHub repositories.
+- Visitors who simply want to understand the person behind the website.
+The visual presentation should be sophisticated enough to appeal to experienced developers while remaining understandable to ordinary visitors.
+02. PERSONAL IDENTITY & BRAND POSITIONING
+2.1 Creator Profile
+Name: Lasas Dias
+Location: Sri Lanka
+Current Positioning: Student, technology enthusiast, aspiring cybersecurity specialist, and creative developer.
+
+Lasas is interested in understanding how digital systems operate, how they can fail, how security can be improved, and how technical ideas can become useful digital experiences.
+
+His interests connect several disciplines:
+- Cybersecurity and ethical hacking.
+- Computer systems and Linux.
+- Mathematics and logical reasoning.
+- Web development.
+- UI/UX design.
+- Graphic and motion design.
+- Artificial intelligence and computer vision.
+- Digital experimentation.
+The portfolio must present these interests as an evolving journey rather than falsely claiming professional mastery.
+2.2 Personality Architecture
+The personality is divided into two complementary dimensions.
+External Personality — SERENE
+Characteristics:
+- Calm.
+- Easygoing.
+- Humorous.
+- Friendly.
+- Approachable.
+- Curious.
+- Relaxed.
+- Enjoys exploring ideas.
+The visual representation should use generous spacing, soft surfaces, clear typography, subtle transitions, and warm neutral colors.
+Internal Personality — REDLINE
+Characteristics:
+- Analytical.
+- Strategic.
+- Mathematical.
+- Observant.
+- Logical.
+- Detail-oriented.
+- Curious about systems.
+- Interested in identifying patterns and solving problems.
+The visual representation should use structured grids, technical typography, information panels, geometric lines, precise positioning, and controlled crimson accents.
+2.3 Brand Philosophy
+The website should communicate the following beliefs:
+- Understand before building.
+- Observe before acting.
+- Question before accepting.
+- Experiment before assuming.
+- Design with intention.
+- Learn from failure.
+- Improve through iteration.
+The creator values logic, technology, mathematics, and independent learning. The copy should present these strengths positively without putting down other subjects or disciplines.
+2.4 Brand Voice
+The writing style must be:
+- Confident but not arrogant.
+- Technical but understandable.
+- Curious rather than boastful.
+- Modern and direct.
+- Thoughtful without becoming overly philosophical.
+- Friendly without becoming unprofessional.
+Avoid exaggerated statements such as claiming to be an expert hacker, elite penetration tester, or professional engineer.
+
+The portfolio should earn credibility through actual work, experiments, learning progress, and transparent project descriptions.
+03. VISUAL IDENTITY SYSTEM
+3.1 REDLINE — Dark Tactical Theme
+REDLINE is the default experience and the main visual identity.
+
+Atmosphere: Deep matte obsidian, crimson illumination, dark glass surfaces, precise alignment, cinematic visual depth.
+Color Palette
+Token	Color	Usage
+Background	#0A0A0C	Main page background
+Surface	#111115	Cards and containers
+Surface Elevated	#18181D	Elevated interface panels
+Crimson Primary	#E6192E	Primary accent
+Crimson Bright	#FF2A3C	Hover and active states
+Primary Text	#F4F4F5	Main content
+Secondary Text	#A1A1AA	Descriptions
+Muted Text	#85858D	Technical labels
+Border	#242429	Subtle dividers
+Glass	rgba(255,255,255,0.05)	Frosted surfacesBackground Treatment
+The main background must remain predominantly matte black.
+
+Use subtle radial crimson illumination behind the hero portrait.
+
+The light must be soft, broad, and atmospheric.
+
+Avoid excessive red gradients, bright red backgrounds, or distracting neon effects.
+
+Suggested background composition:
+- Base: #0A0A0C.
+- Primary radial glow: #E6192E at very low opacity.
+- Secondary vignette: black.
+- Optional fine grain texture at very low opacity.
+The visual effect should resemble a carefully lit editorial photography studio.
+3.2 SERENE — Light Minimal Theme
+SERENE is the alternate visual experience.
+
+It must feel like a completely considered design system rather than an inverted dark theme.
+
+Atmosphere: Warm alabaster, soft charcoal, gentle neutral surfaces, restrained accents, airy layouts.
+Color Palette
+Token	Color	Usage
+Background	#F7F7F9	Main canvas
+Surface	#FFFFFF	Main cards
+Surface Elevated	#F0F0F3	Elevated panels
+Primary Text	#141418	Main typography
+Secondary Text	#575760	Descriptions
+Muted Text	#85858D	Metadata
+Border	#E2E2E8	Dividers
+Accent	#A39AAF	Gentle lavender accent
+Accent Deep	#776B89	Selected controls
+Glass	rgba(255,255,255,0.72)	Frosted surfacesSERENE should use the same content structure, but its spacing, surfaces, and motion atmosphere should feel calmer.
+
+The crimson brand identity may remain as a restrained accent, but it must not dominate this theme.
+3.3 Typography System
+Typography is one of the most important elements of REDLINE // SERENE.
+
+Use distinct font roles.
+
+Display Typeface: Anton or Bebas Neue
+
+Purpose:
+- Giant PORTFOLIO typography.
+- Large section titles.
+- High-impact editorial statements.
+- Project cover titles.
+Primary Typeface: Inter
+
+Purpose:
+- Navigation.
+- Paragraphs.
+- Buttons.
+- Descriptions.
+- Interface labels.
+Technical Typeface: JetBrains Mono
+
+Purpose:
+- HUD information.
+- Coordinates.
+- Status labels.
+- Technical metadata.
+- Project identifiers.
+- Terminal interfaces.
+Accent Typeface: Caveat
+
+Purpose:
+- Small handwritten introductions such as "Hello, I'm".
+- Occasional editorial annotations.
+Sinhala Typeface: Noto Sans Sinhala
+
+Purpose:
+- Sinhala paragraphs.
+- Translated headings.
+- Sinhala navigation.
+- Buttons and interface content.
+Always use appropriate fallback fonts. Do not force English display fonts to render Sinhala text.
+
+Sinhala typography must be checked for correct glyph rendering, vowel positioning, spacing, and line height.
+3.4 Layout Philosophy
+The website should follow a structured editorial grid.
+
+Recommended desktop content width: approximately 1200–1440px.
+
+Recommended horizontal page padding:
+- Desktop: 48–80px.
+- Tablet: 28–40px.
+- Mobile: 18–24px.
+Use consistent section spacing.
+
+Allow large typography to break conventional grid boundaries, but keep paragraphs, navigation, and interface controls aligned.
+3.5 Visual Elements
+The following visual elements may be used:
+- Crosshair markers.
+- Technical measurement lines.
+- Selection handles.
+- Bounding boxes.
+- Tiny coordinate readouts.
+- Grid overlays.
+- Radial gradients.
+- Glassmorphism panels.
+- Subtle scan lines.
+- Small status indicators.
+- Editorial numbering.
+- Minimal geometric symbols.
+These elements must remain decorative and must never resemble an actual security scanner or claim to detect a visitor's device.
+04. WEBSITE ARCHITECTURE
+The website should be organized into six primary sections.
+
+01 — Boot & Navigation
+02 — Hero Stage / Tactical HUD
+03 — Dual Mindset / About Me
+04 — Tactical Arsenal / Skills & Labs
+05 — Mission Logs / Projects
+06 — Encrypted Comms / Contact
+
+The navigation should remain consistent across all sections.
+
+Recommended desktop navigation:
+- Home
+- About
+- Arsenal
+- Missions
+- Contact
+The navigation must also include:
+- REDLINE / SERENE theme toggle.
+- EN / SI language toggle.
+- Brand mark.
+On mobile, use a clean compact menu or a thoughtfully designed drawer.
+
+The controls must remain easy to access without blocking the hero content.
+05. BOOT SEQUENCE & HEADER SYSTEM
+5.1 Boot Sequence
+Create a minimal loading or initialization animation.
+
+Suggested opening:
+1. Display the REDLINE // SERENE monogram.
+2. Briefly animate a crimson horizontal line.
+3. Reveal the wordmark.
+4. Transition into the main hero.
+The sequence must be extremely short and must never block navigation unnecessarily.
+
+Target duration: approximately 500–900 milliseconds.
+
+Avoid fake system diagnostics, fake hacking sequences, or extended percentage-based loading animations when the website has no actual loading task.
+
+If assets are still loading, let the content remain usable.
+5.2 Header Design
+The header should be sticky or fixed with appropriate scroll behavior.
+
+Visual characteristics:
+- Semi-transparent background.
+- Backdrop blur.
+- Thin border.
+- Small brand symbol.
+- Compact navigation.
+- Clear active section indicator.
+- Animated theme control.
+- Language selector.
+Recommended brand mark:
+
+LD / REDLINE
+
+The logo should remain recognizable in both themes.
+5.3 Theme Switcher
+The theme control must switch between REDLINE and SERENE.
+
+Interaction requirements:
+1. Smooth color transition.
+2. Change background, text, borders, surfaces, and active states.
+3. Update icons and control labels.
+4. Preserve the current page position.
+5. Save the chosen theme using localStorage.
+6. Restore the saved theme on the next visit.
+7. Respect system theme preferences on first visit where appropriate.
+Use a key such as:
+
+redline-serene-theme
+
+The theme must change across the entire website, including cards, modals, HUD components, and footer.
+5.4 Language Switcher
+The language control must offer:
+
+EN — English
+SI — සිංහල
+
+Every visible interface element must support translation.
+
+This includes:
+- Navigation.
+- Headings.
+- Buttons.
+- Descriptions.
+- Project cards.
+- Status labels.
+- Tooltips.
+- Form labels.
+- Error messages.
+- Success messages.
+- Footer content.
+Use a structured translation dictionary, not scattered conditional text replacement.
+
+Use a key such as:
+
+redline-serene-language
+
+The selected language must persist using localStorage.
+
+Language changes should use a short opacity transition without causing layout jumps.
+
+Use separate translated content for longer paragraphs rather than relying on automatic word-for-word translation.
+06. HERO STAGE — THE TACTICAL HUD
+6.1 Purpose
+The hero is the visual centerpiece of the entire portfolio.
+
+It must create a memorable first impression within the first five seconds.
+
+The composition should resemble a premium creative studio campaign combined with a futuristic editorial cover.
+6.2 Main Composition
+The hero uses three visual depth layers.
+Layer 01 — Background Typography
+Display the enormous word:
+
+PORTFOLIO
+
+The word should span approximately 85–95% of the desktop viewport width.
+
+Visual characteristics:
+- Ultra-condensed typography.
+- Crimson red.
+- Heavy font weight.
+- Tight letter spacing.
+- Slight vertical fade near the bottom.
+- Centered composition.
+- Responsive font scaling.
+The word should sit behind the portrait.
+
+On smaller screens, reduce its scale and preserve readability.
+Layer 02 — Portrait
+Use a genuine photograph of Lasas with the background removed.
+
+Suggested asset:
+
+assets/images/portrait-cutout.webp
+
+Recommended treatment:
+- High contrast.
+- Natural skin tones.
+- Clean edges.
+- Transparent background.
+- Subtle color grading.
+- Controlled crimson rim lighting if appropriate.
+The portrait must remain authentic.
+
+Do not generate an artificial face or modify facial identity.
+
+The image should overlap the large background typography.
+
+Apply a subtle bottom gradient or masking effect to blend the portrait into the background.
+
+Use an appropriate responsive fallback when the image is unavailable.
+Layer 03 — Foreground HUD
+Place lightweight interface elements around the portrait.
+
+Suggested elements:
+
+Identity label
+LASAS DIAS / CREATIVE TECHNOLOGIST
+
+Location label
+SRI LANKA
+
+System label
+PORTFOLIO STATUS: ACTIVE
+
+Availability indicator
+OPEN TO LEARNING & COLLABORATION
+
+Focus labels
+01 / CYBERSECURITY
+02 / MOTION & UI DESIGN
+03 / DEVELOPMENT & LOGIC
+
+Decorative controls
+- Crosshair markers.
+- Animated selection corners.
+- Small measurement lines.
+- Cursor-responsive boxes.
+- Tiny coordinate labels.
+All technical overlays must be decorative presentation elements, not representations of real security scanning.
+6.3 Hero Copy — English
+Small introduction:
+
+Hello, I'm
+
+Main identity:
+
+LASAS DIAS
+
+Primary tagline:
+
+THINK LIKE AN ANALYST.
+CREATE LIKE AN ARTIST.
+BUILD LIKE AN ENGINEER.
+
+Description:
+
+I'm a student and technology enthusiast exploring the intersection of cybersecurity, creative design, and software development.
+
+I enjoy understanding how systems work, identifying patterns, solving problems, and transforming ideas into interactive digital experiences.
+
+Primary CTA:
+
+EXPLORE MY MISSIONS
+
+Secondary CTA:
+
+DISCOVER MY STORY
+
+Small HUD labels:
+
+SYSTEM: READY
+LOCATION: SRI LANKA
+FOCUS: CYBERSECURITY × DESIGN × DEVELOPMENT
+STATUS: ALWAYS LEARNING
+6.4 Hero Copy — Sinhala
+Small introduction:
+
+ආයුබෝවන්, මම
+
+Main identity:
+
+LASAS DIAS
+
+Primary tagline:
+
+විශ්ලේෂකයෙකු ලෙස සිතන්න.
+කලාකරුවෙකු ලෙස නිර්මාණය කරන්න.
+ඉංජිනේරුවෙකු ලෙස ගොඩනගන්න.
+
+Description:
+
+මම සයිබර් ආරක්ෂාව, නිර්මාණාත්මක සැලසුම්කරණය සහ මෘදුකාංග සංවර්ධනය යන ක්ෂේත්‍ර ගවේෂණය කරන තාක්ෂණයට උනන්දුවක් දක්වන ශිෂ්‍යයෙක්.
+
+පද්ධති ක්‍රියා කරන ආකාරය තේරුම් ගැනීමට, රටා හඳුනා ගැනීමට, ගැටලු විසඳීමට සහ අදහස් අන්තර්ක්‍රියාකාරී ඩිජිටල් අත්දැකීම් බවට පත් කිරීමට මම කැමතියි.
+
+Primary CTA:
+
+මගේ ව්‍යාපෘති ගවේෂණය කරන්න
+
+Secondary CTA:
+
+මගේ කතාව දැනගන්න
+
+The translation should be reviewed after implementation to ensure natural phrasing and appropriate Sinhala typography.
+07. DUAL MINDSET — ABOUT ME
+7.1 Section Purpose
+This section introduces the two complementary sides of the creator.
+
+The experience should be interactive, visually interesting, and easy to understand.
+
+The preferred layout is a two-panel composition.
+
+Left panel: SERENE
+Right panel: REDLINE
+
+A visitor may hover over, click, or tap each panel to explore the corresponding personality.
+
+Do not make the content inaccessible when JavaScript is disabled.
+7.2 Section Introduction — English
+ABOUT THE THINKING BEHIND THE INTERFACE
+
+Two sides. One analytical mind.
+
+On the outside, I'm calm, easygoing, and probably making a joke.
+
+Behind that relaxed personality is a mind that constantly questions, calculates, observes, and connects the dots.
+
+I'm interested in understanding complex systems, exploring technology, solving problems, and finding creative ways to turn ideas into reality.
+
+I believe logic and creativity are not opposites. They become more powerful when they work together.
+7.3 SERENE Panel
+THE CALM SIDE
+
+Calm by nature. Curious by default.
+
+I enjoy learning, exploring new ideas, having fun, and keeping things simple.
+
+I appreciate clean design, creative expression, meaningful conversations, and the freedom to experiment.
+
+Visual direction:
+- Warm neutral backgrounds.
+- Soft blur.
+- Spacious layouts.
+- Rounded elements.
+- Gentle motion.
+- Friendly typography.
+7.4 REDLINE Panel
+THE ANALYTICAL SIDE
+
+Quiet observation. Constant analysis.
+
+My mind naturally gravitates towards logic, mathematical thinking, patterns, systems, and problem-solving.
+
+I enjoy asking why something works, how it works, what could go wrong, and how it could be improved.
+
+Visual direction:
+- Crimson accent.
+- Technical grid.
+- Geometric shapes.
+- Numbered information cards.
+- Structured typography.
+- Precise motion.
+7.5 Personal Philosophy
+Display these principles as animated statements:
+
+01 — OBSERVE BEFORE ACTING
+02 — UNDERSTAND BEFORE BUILDING
+03 — QUESTION BEFORE ACCEPTING
+04 — EXPERIMENT BEFORE ASSUMING
+05 — IMPROVE WITH EVERY ITERATION
+7.6 Sinhala Copy
+අතුරු මුහුණතට පිටුපසින් ඇති සිතුවිලි
+
+පැති දෙකක්. එකම විශ්ලේෂණාත්මක මනසක්.
+
+පිටතින් මම සන්සුන්, සැහැල්ලු සහ විනෝදකාමී පුද්ගලයෙක්.
+
+නමුත් ඒ සන්සුන් බවට පිටුපසින් නිතර ප්‍රශ්න කරන, ගණනය කරන, නිරීක්ෂණය කරන සහ කරුණු අතර සම්බන්ධතා හඳුනාගන්නා මනසක් තිබෙනවා.
+
+සංකීර්ණ පද්ධති තේරුම් ගැනීමට, තාක්ෂණය ගවේෂණය කිරීමට, ගැටලු විසඳීමට සහ අදහස් සැබෑ නිර්මාණ බවට පත් කිරීමට මම කැමතියි.
+
+තර්කය සහ නිර්මාණශීලීත්වය එකිනෙකට විරුද්ධ දේවල් නොවන බව මම විශ්වාස කරනවා. ඒවා එකට ක්‍රියා කරන විට වඩාත් ප්‍රබල වෙනවා.
+08. TACTICAL ARSENAL — SKILLS & LABS
+8.1 Section Purpose
+This section presents current interests, technical foundations, tools, and areas of active learning.
+
+It should not use exaggerated skill percentages.
+
+Instead, every skill should have a transparent learning-stage indicator.
+8.2 Skill Categories
+CATEGORY 01 — CYBERSECURITY & RECON
+Description:
+
+Exploring the foundations of digital security, networks, operating systems, and defensive thinking.
+
+Possible skill entries:
+- Cybersecurity Fundamentals — Learning.
+- Ethical Hacking Concepts — Learning.
+- Linux Exploration — Exploring.
+- Networking Fundamentals — Learning.
+- Defensive Security Concepts — Learning.
+- Security Lab Practice — Experimenting.
+- System Analysis — Learning.
+Add specific training platforms or completed labs only when they have actually been used.
+CATEGORY 02 — DEVELOPMENT & ENGINEERING
+Description:
+
+Turning ideas into functional digital products through code and experimentation.
+
+Skill entries:
+- HTML — Building.
+- CSS — Building.
+- JavaScript — Building.
+- Python Fundamentals — Learning.
+- Git & GitHub — Using.
+- Responsive Web Development — Experimenting.
+- Firebase — Experimenting.
+CATEGORY 03 — CREATIVE DESIGN & MOTION
+Description:
+
+Exploring the visual side of technology through interface design, typography, composition, and motion.
+
+Skill entries:
+- UI/UX Design — Exploring.
+- Dark Interface Design — Experimenting.
+- Visual Hierarchy — Learning.
+- Graphic Design — Exploring.
+- Motion Graphics — Learning.
+- Interface Animation — Experimenting.
+CATEGORY 04 — ANALYTICAL CORE
+Description:
+
+The thinking foundations that support technical learning and creative problem-solving.
+
+Skill entries:
+- Mathematics — Strong Foundation.
+- Logical Reasoning — Developing.
+- Pattern Recognition — Practicing.
+- Problem-Solving — Practicing.
+- Systems Thinking — Developing.
+- Critical Analysis — Developing.
+8.3 Skill Status System
+Use consistent labels:
+
+LEARNING
+BUILDING
+EXPLORING
+EXPERIMENTING
+STRONG FOUNDATION
+PRACTICING
+
+Do not assign percentages unless they are based on a defined and meaningful measurement.
+
+Each skill card may include:
+- Skill name.
+- Short description.
+- Learning status.
+- Related tools.
+- Optional project association.
+- Optional link to a demonstration.
+8.4 Interface Interaction
+When a visitor selects a category:
+1. Highlight the selected category.
+2. Animate the corresponding cards into view.
+3. Keep the layout stable.
+4. Allow switching between categories.
+5. Support keyboard navigation.
+6. Preserve all skill information on mobile.
+Use small iconography rather than large decorative illustrations.
+09. MISSION LOGS — PROJECTS & EXPERIMENTS
+9.1 Section Purpose
+This section showcases actual work, concepts, experiments, and technical learning.
+
+Projects are the strongest evidence of the creator's abilities.
+
+Each project must clearly distinguish between:
+- Completed.
+- Working prototype.
+- In development.
+- Experimental.
+- Concept stage.
+Do not present an unfinished concept as a completed product.
+9.2 Project Presentation
+Each project should contain:
+- Project number.
+- Project name.
+- Project category.
+- Cover image.
+- Project status.
+- Short summary.
+- Technologies used.
+- Main challenge.
+- Development approach.
+- Key learning.
+- Screenshots or video demonstration.
+- GitHub repository link when available.
+- Live demonstration link when available.
+Project cards should use cinematic hover previews and subtle 3D movement.
+
+When clicked, open a dedicated case study or project detail panel.
+9.3 PROJECT 01 — AI VISION 4D
+Category: Artificial Intelligence / Computer Vision / Interactive 3D
+
+Status: Experimental prototype / ongoing development.
+Project Introduction
+AI VISION 4D is an experimental browser-based spatial interaction project exploring the connection between computer vision, hand tracking, gesture recognition, and interactive 3D environments.
+
+The idea is to make digital objects respond to natural hand movements through a webcam.
+Core Concept
+Create an interface where users can interact with spatial objects without relying entirely on a traditional mouse or keyboard.
+
+Potential capabilities:
+- Real-time webcam input.
+- Hand landmark tracking.
+- Visual hand-tracking lines.
+- Gesture recognition.
+- Interactive 3D objects.
+- Object selection and manipulation.
+- Spatial visualization.
+- Experimental 4D-inspired geometric representations.
+- Configurable interface settings.
+Technical Direction
+Potential technologies, to be verified against the actual implementation:
+- JavaScript.
+- MediaPipe or another computer-vision library.
+- Three.js.
+- WebGL.
+- Browser webcam APIs.
+- HTML and CSS.
+Design Direction
+The interface should combine:
+- Minimal glass panels.
+- Clear gesture indicators.
+- Subtle tracking lines.
+- Smooth object transitions.
+- Simple controls.
+- High-performance rendering.
+Main Learning Goals
+- Understanding real-time computer vision.
+- Connecting input data to interactive graphics.
+- Designing gesture-based interfaces.
+- Improving rendering performance.
+- Handling webcam permissions.
+- Creating responsive visual feedback.
+Case Study Statement
+An exploration of what happens when the human hand becomes an input device for the digital world.
+
+Use genuine screenshots or recorded demonstrations.
+
+Clearly identify features that are still experimental or unfinished.
+9.4 PROJECT 02 — THURSDAY CRICKET
+Category: Web Application / Real-Time Data / Firebase
+
+Status: In development.
+Project Introduction
+Thursday Cricket is a cricket-scoring web application concept designed to make friendly match scoring easier and more accessible.
+
+The objective is to provide an easy interface for tracking match progress, player information, and live scores.
+Core Features
+- User authentication.
+- Player access.
+- Team information.
+- Match score tracking.
+- Real-time score updates.
+- Firestore data storage.
+- Responsive interface.
+- Simple match controls.
+Technical Architecture
+- HTML.
+- CSS.
+- Vanilla JavaScript.
+- Firebase Authentication.
+- Cloud Firestore.
+- GitHub Pages.
+Design Direction
+Use a modern blue, white, and black visual identity with glassmorphism elements.
+
+The experience must prioritize:
+- Quick score entry.
+- Readable match information.
+- Low-end device performance.
+- Simple navigation.
+- Reliable real-time synchronization.
+Main Learning Goals
+- Authentication workflows.
+- Database design.
+- Real-time applications.
+- JavaScript application architecture.
+- Security rules.
+- User experience for live data entry.
+Case Study Statement
+A practical experiment in transforming a friendly cricket environment into a connected digital scoring experience.
+
+Never expose private player account details, credentials, or personal data in the public portfolio.
+9.5 PROJECT 03 — AIRONIX
+Category: Technology Platform / Web Development / Digital Experience
+
+Status: Concept and development.
+Project Introduction
+AIRONIX is a technology-focused digital platform concept built around exploring technology, mathematics, science, coding, innovation, and interactive learning.
+
+The objective is to bring technical ideas together in a structured and visually engaging digital environment.
+Potential Features
+- Technology-focused articles.
+- Learning resources.
+- Interactive experiences.
+- Modern website layout.
+- User account concepts.
+- Search and discovery.
+- Experimental communication features.
+- Responsive interface.
+Visual Direction
+- Dark glassmorphism.
+- Blue, purple, and green accents.
+- Soft lighting.
+- Modern typography.
+- Interactive panels.
+- Smooth transitions.
+- Structured editorial layouts.
+Main Learning Goals
+- Designing content-driven platforms.
+- Responsive website architecture.
+- User interface consistency.
+- Application organization.
+- Experimental feature planning.
+Case Study Statement
+An ongoing exploration of how technology, learning, and digital experiences can come together.
+
+Only document features that have actually been implemented or demonstrated.
+9.6 Future Project Expansion
+The project architecture should support additional projects without changing the main website structure.
+
+A future project may have:
+- A dedicated landing page.
+- Technical documentation.
+- Development timeline.
+- Gallery.
+- Embedded video.
+- GitHub links.
+- Lessons learned.
+- Development updates.
+10. ENCRYPTED COMMS — CONTACT SYSTEM
+10.1 Section Purpose
+The contact section should provide a clean, welcoming conclusion to the experience.
+
+It should combine the REDLINE technical identity with a simple and approachable communication interface.
+10.2 Section Heading
+ESTABLISH A CONNECTION
+
+Every meaningful idea begins with a conversation.
+
+Interested in technology, design, collaboration, or exchanging ideas?
+
+Let's connect.
+10.3 Terminal-Style Contact Form
+Suggested form fields:
+- Name.
+- Email address.
+- Subject.
+- Message.
+Submit button:
+
+INITIATE TRANSMISSION
+
+Status messages:
+
+READY TO CONNECT.
+MESSAGE PREPARED.
+THANK YOU FOR REACHING OUT.
+10.4 Contact Form Technical Requirements
+GitHub Pages does not provide a built-in server-side form-processing system.
+
+Therefore, select one of these approaches:
+
+Option A — Mailto
+
+Open the visitor's default email application with the message prepared.
+
+Advantage: Simple, free, and requires no backend.
+
+Limitation: Depends on the visitor having a suitable email application.
+
+Option B — External Form Service
+
+Use a service such as Formspree or another supported form provider.
+
+Advantage: Can process messages without maintaining a custom backend.
+
+Requirements:
+- Use the service's documented endpoint.
+- Provide privacy information.
+- Validate input.
+- Display submission feedback.
+- Never expose private API credentials.
+Do not create a fake successful-submission animation when no message was actually sent.
+10.5 Social Links
+Suggested links:
+- GitHub.
+- Email.
+- Optional professional or creative profiles.
+Only display social accounts that are genuinely owned by the creator.
+11. SIGNATURE CLOSING EXPERIENCE
+The portfolio should finish with one memorable statement.
+
+English:
+
+I DON'T FOLLOW SYSTEMS.
+
+I STUDY THEM.
+
+THEN I BUILD BETTER ONES.
+
+Sinhala:
+
+මම පද්ධති අනුගමනය කිරීමෙන් පමණක් සෑහීමකට පත් නොවෙමි.
+
+මම ඒවා අධ්‍යයනය කරමි.
+
+ඉන්පසු වඩා හොඳ පද්ධති ගොඩනගමි.
+
+Footer details:
+
+LASAS DIAS
+INDEPENDENTLY LEARNING. CONSTANTLY BUILDING.
+SRI LANKA
+© 2026 LASAS DIAS
+
+Add small navigation links and GitHub access.
+12. MOTION GRAPHICS & INTERACTION ENGINE
+12.1 Motion Philosophy
+All motion must feel intentional, smooth, controlled, and meaningful.
+
+The motion system should be influenced by professional motion graphics workflows.
+
+However, the website must never feel like a collection of unrelated animations.
+
+The overall principle:
+
+Precision over quantity. Smoothness over complexity. Meaning over decoration.
+12.2 Recommended Motion Technologies
+GSAP:
+
+Use for complex timelines, staggered entrance sequences, and coordinated animation.
+
+ScrollTrigger:
+
+Use for scroll-linked movement, reveal effects, and controlled parallax.
+
+Lenis:
+
+Use for optional smooth scrolling.
+
+CSS:
+
+Use for simple transitions, buttons, hover effects, small indicators, and theme changes.
+
+Three.js:
+
+Use only when an actual 3D experience adds meaningful value.
+
+Do not introduce a large 3D dependency merely to display decorative geometry.
+12.3 Animation 01 — Cinematic Hero Reveal
+Sequence:
+1. Background glow appears.
+2. PORTFOLIO typography slides upward.
+3. Portrait fades in and scales gently.
+4. HUD panels enter from their designated directions.
+5. Crosshair elements appear.
+6. Navigation reaches its final state.
+Recommended duration: approximately 900–1400 milliseconds for the coordinated sequence.
+
+The visual should feel cinematic, not slow.
+12.4 Animation 02 — Text Decryption
+When an eligible heading enters the viewport:
+- Display a short scrambled character sequence.
+- Gradually reveal the actual heading.
+- Finish with a subtle opacity or position correction.
+Use a limited character set.
+
+Do not run a continuous random text animation.
+
+Do not scramble paragraphs or form controls.
+
+Support keyboard focus and screen-reader-friendly text.
+12.5 Animation 03 — Interactive HUD
+HUD panels may react to desktop pointer movement.
+
+Features:
+- Small positional movement.
+- Subtle tilt.
+- Selection-corner animation.
+- Hover highlight.
+- Smooth return to original position.
+Dragging must be optional and must not block surrounding controls.
+
+For mobile, provide tap-based interaction instead of relying on hover.
+12.6 Animation 04 — Magnetic Buttons
+Buttons should respond gently to cursor position.
+
+Maximum movement should remain small.
+
+The text must stay readable.
+
+Do not distort the button or interfere with normal click targets.
+
+On mobile and keyboard navigation, use a normal button interaction.
+12.7 Animation 05 — Parallax Portrait
+Separate the hero into layered elements.
+- Background typography.
+- Atmospheric glow.
+- Portrait.
+- Foreground HUD.
+- Decorative crosshairs.
+Each layer should move at a slightly different rate in response to cursor movement and scrolling.
+
+Keep movement subtle to avoid motion sickness.
+12.8 Animation 06 — Mission Card Tilt
+Project cards may use subtle 3D tilt.
+
+On hover:
+- Slightly change the perspective.
+- Reveal a secondary project detail.
+- Animate a border highlight.
+- Shift the preview image.
+- Display the project action.
+Provide equivalent click and keyboard functionality.
+12.9 Animation 07 — Telemetry Console
+Include a small visual activity panel.
+
+Possible information:
+- Project count.
+- Experiment count.
+- Focus categories.
+- Current local time.
+- Website theme.
+- Selected language.
+Real information must be separated from decorative simulated status indicators.
+
+Never invent visitors, scan results, network threats, uptime statistics, or learning percentages.
+12.10 Animation Performance
+Recommended targets:
+- Animate transform and opacity wherever possible.
+- Avoid continuous expensive filters.
+- Avoid excessive backdrop blur.
+- Limit simultaneous infinite animations.
+- Use IntersectionObserver for simple section reveals.
+- Respect reduced-motion preferences.
+- Avoid blocking the main thread.
+- Keep mobile performance a priority.
+13. BILINGUAL LANGUAGE ARCHITECTURE
+13.1 Translation Requirements
+The website must use a structured English/Sinhala translation system.
+
+The language selection should update all content immediately.
+
+Recommended architecture:
+- i18n.js
+- translations/en.js
+- translations/si.js
+Possible translation structure:
+const translations = {
+  en: {
+    nav: {
+      home: "Home",
+      about: "About",
+      arsenal: "Arsenal",
+      missions: "Missions",
+      contact: "Contact"
+    },
+    hero: {
+      intro: "Hello, I'm",
+      title: "Lasas Dias",
+      description: "A student exploring cybersecurity, design and technology."
+    }
+  },
+
+  si: {
+    nav: {
+      home: "මුල් පිටුව",
+      about: "මා ගැන",
+      arsenal: "කුසලතා",
+      missions: "ව්‍යාපෘති",
+      contact: "සම්බන්ධ වන්න"
+    },
+    hero: {
+      intro: "ආයුබෝවන්, මම",
+      title: "Lasas Dias",
+      description: "සයිබර් ආරක්ෂාව, නිර්මාණය සහ තාක්ෂණය ගවේෂණය කරන ශිෂ්‍යයෙක්."
+    }
+  }
+};
+This is a structural example. The complete dictionary must contain every visible interface string.
+13.2 Translation Behaviour
+- Default language: English.
+- Alternate language: Sinhala.
+- Save selected language.
+- Preserve language between visits.
+- Support direct keyboard interaction.
+- Use smooth crossfades.
+- Avoid layout shifts.
+- Use correct Sinhala punctuation.
+- Preserve project names and technology names where appropriate.
+14. TECHNICAL ARCHITECTURE & FILE STRUCTURE
+14.1 Development Philosophy
+The website should use a modular, maintainable architecture.
+
+Avoid putting the entire application into one oversized HTML file.
+
+Each file must have a clear responsibility.
+
+Recommended foundation:
+- HTML5.
+- CSS3.
+- Vanilla JavaScript ES modules.
+- GSAP.
+- ScrollTrigger.
+- Lenis.
+- GitHub Pages.
+A framework is not necessary for the initial version.
+
+Do not use an unnecessarily complicated backend.
+14.2 Recommended Folder Structure
+REDLINE-SERENE/
+│
+├── index.html
+├── README.md
+├── 404.html
+├── robots.txt
+├── sitemap.xml
+│
+├── css/
+│   ├── tokens.css
+│   ├── reset.css
+│   ├── base.css
+│   ├── redline.css
+│   ├── serene.css
+│   ├── layout.css
+│   ├── components.css
+│   ├── hud.css
+│   ├── typography.css
+│   ├── responsive.css
+│   └── motion.css
+│
+├── js/
+│   ├── main.js
+│   ├── theme.js
+│   ├── i18n.js
+│   ├── navigation.js
+│   ├── hero.js
+│   ├── hud.js
+│   ├── interactions.js
+│   ├── motion.js
+│   ├── telemetry.js
+│   ├── projects.js
+│   ├── contact.js
+│   └── accessibility.js
+│
+├── data/
+│   ├── translations.js
+│   ├── skills.js
+│   └── projects.js
+│
+├── assets/
+│   ├── images/
+│   │   ├── portrait-cutout.webp
+│   │   ├── portrait-fallback.webp
+│   │   ├── og-cover.webp
+│   │   └── projects/
+│   │       ├── ai-vision-4d.webp
+│   │       ├── thursday-cricket.webp
+│   │       └── aironix.webp
+│   │
+│   ├── icons/
+│   ├── textures/
+│   └── fonts/
+│
+└── docs/
+    ├── DESIGN-SYSTEM.md
+    ├── ARCHITECTURE.md
+    └── DEPLOYMENT.md
+14.3 File Responsibilities
+index.html
+
+Contains semantic structure, metadata, navigation, main sections, footer, and accessible component containers.
+
+tokens.css
+
+Defines shared design variables, spacing scales, typography roles, radii, and animation timing.
+
+redline.css
+
+Contains the dark theme.
+
+serene.css
+
+Contains the light theme.
+
+motion.css
+
+Contains basic animation definitions and reduced-motion overrides.
+
+theme.js
+
+Controls theme selection, persistence, and theme synchronization.
+
+i18n.js
+
+Handles language selection, translation lookup, and content updates.
+
+hero.js
+
+Controls hero-specific interactions and visual layers.
+
+hud.js
+
+Manages HUD components, pointer response, and optional draggable panels.
+
+motion.js
+
+Initializes GSAP, ScrollTrigger, Lenis, and coordinated animations.
+
+projects.js
+
+Renders and manages project information.
+
+contact.js
+
+Handles contact form validation and submission feedback.
+
+accessibility.js
+
+Manages keyboard support, focus behaviour, and accessibility enhancements.
+
+main.js
+
+Initializes all independent modules in the correct order.
+14.4 Architecture Rules
+- Every JavaScript file must have a clear responsibility.
+- Avoid global variables.
+- Use ES modules.
+- Keep content data separate from presentation.
+- Avoid duplicate event listeners.
+- Avoid blocking initialization.
+- Handle missing DOM elements safely.
+- Provide graceful fallback behaviour.
+- Do not introduce unnecessary dependencies.
+- Keep all asset paths compatible with GitHub Pages.
+15. GITHUB PAGES HOSTING & DEPLOYMENT
+15.1 Hosting Strategy
+The website should be hosted as a static website using GitHub Pages.
+
+No paid hosting is required for the basic portfolio.
+
+The website must not depend on a custom backend for its essential functions.
+15.2 Deployment Requirements
+- Maintain the main branch.
+- Keep index.html at the correct publishing location.
+- Configure GitHub Pages.
+- Use relative asset paths where appropriate.
+- Test the actual GitHub Pages URL.
+- Check mobile layouts after deployment.
+- Check all internal navigation.
+- Verify image and font loading.
+- Test theme and language persistence.
+15.3 Important Hosting Limitations
+GitHub Pages does not execute backend code such as PHP or Node.js server applications.
+
+Therefore:
+- Theme persistence should use localStorage.
+- Language persistence should use localStorage.
+- Contact forms need mailto or an external service.
+- Authentication requires an external provider or backend.
+- Private data must not be stored in public JavaScript.
+- Secret API keys must never be committed to the repository.
+The portfolio should remain useful even when third-party services are unavailable.
+16. RESPONSIVE DESIGN SPECIFICATION
+16.1 Desktop
+Recommended minimum target: 1280px wide.
+
+Features:
+- Full cinematic hero.
+- Large background typography.
+- Central portrait.
+- Floating HUD panels.
+- Full header navigation.
+- Pointer parallax.
+- Interactive project previews.
+16.2 Tablet
+Recommended design range: approximately 768–1279px.
+
+Adjustments:
+- Reduce display typography.
+- Reduce HUD density.
+- Keep the portrait central.
+- Simplify navigation when required.
+- Maintain readable project cards.
+- Reduce motion intensity.
+16.3 Mobile
+Recommended design target: 360px and above, with testing on narrower devices.
+
+Adjustments:
+- Avoid horizontal overflow.
+- Reduce background typography.
+- Keep the portrait visible.
+- Convert floating HUD cards into stacked or compact labels.
+- Use a compact navigation menu.
+- Disable hover-only interactions.
+- Replace drag actions with tap actions.
+- Reduce unnecessary blur.
+- Keep text comfortably readable.
+- Ensure buttons have adequate touch areas.
+The mobile version must feel intentionally designed, not like a compressed desktop version.
+17. ACCESSIBILITY & USER EXPERIENCE
+The website must be accessible to users with different devices and interaction preferences.
+
+Requirements:
+- Semantic HTML.
+- Visible keyboard focus indicators.
+- Correct button and link semantics.
+- Meaningful image alternative text.
+- Proper form labels.
+- Sufficient text contrast.
+- Keyboard-operable navigation.
+- Reduced-motion support.
+- No animation-only information.
+- Screen-reader-friendly status messages.
+- No essential information hidden behind hover.
+- Clear error and success messages.
+A decorative crosshair cursor must never replace the native cursor in a way that makes navigation difficult.
+18. PERFORMANCE & QUALITY REQUIREMENTS
+The website should be visually sophisticated while remaining lightweight.
+18.1 Image Optimization
+- Prefer WebP or AVIF where supported.
+- Optimize transparent portrait assets.
+- Provide correctly sized image variants.
+- Lazy-load below-the-fold images.
+- Use appropriate image dimensions.
+- Avoid unnecessarily large video files.
+18.2 JavaScript Optimization
+- Load scripts using ES modules.
+- Avoid unnecessary libraries.
+- Keep event listeners efficient.
+- Use requestAnimationFrame for custom pointer effects.
+- Use IntersectionObserver for appropriate reveal behaviour.
+- Avoid expensive calculations on every scroll event.
+18.3 Performance Priorities
+1. Fast first content rendering.
+2. Responsive user interaction.
+3. Smooth desktop animation.
+4. Reliable mobile scrolling.
+5. Stable layout.
+6. Efficient image loading.
+7. Graceful fallback when external scripts fail.
+Suggested quality targets:
+- Good Core Web Vitals.
+- No unnecessary layout shifts.
+- No console errors.
+- No horizontal scrolling on mobile.
+- No blocked navigation during animation.
+- Smooth interactions on mid-range devices.
+19. SEARCH ENGINE & SOCIAL SHARING
+Provide appropriate metadata.
+
+Suggested page title:
+
+Lasas Dias — REDLINE // SERENE | Cybersecurity, Design & Development
+
+Suggested description:
+
+Explore the personal portfolio of Lasas Dias, a student and technology enthusiast exploring cybersecurity, web development, UI/UX design, motion graphics, and creative digital experiences.
+
+Include:
+- Page title.
+- Meta description.
+- Open Graph title.
+- Open Graph description.
+- Open Graph image.
+- Favicon.
+- Theme color metadata.
+- Canonical URL once the final public URL is known.
+Avoid exposing personal contact information unnecessarily.
+20. PRIVACY & BASIC SECURITY
+The portfolio is a public website.
+
+Therefore, public information must be selected carefully.
+
+Recommendations:
+- Do not publish a home address.
+- Do not publish a personal phone number.
+- Do not publish private school records.
+- Avoid publishing exact daily routines.
+- Avoid exposing passwords or access tokens.
+- Do not upload private screenshots.
+- Do not expose Firebase credentials or administrative data.
+- Do not publish private player information.
+- Do not include sensitive personal information in project demonstrations.
+For a public student portfolio, displaying "Student developer · Sri Lanka" is generally sufficient. Publishing the exact school name, grade, or precise location is not necessary for establishing technical credibility.
+
+If a public email is included, consider using a dedicated portfolio contact address.
+21. CONTENT DESIGN & INFORMATION RULES
+All portfolio content should be maintained consistently.
+
+Each project must have a verified status.
+
+Each skill must have a realistic learning stage.
+
+Each button must perform a real action.
+
+Each external link must point to a real destination.
+
+Each contact method must work.
+
+Each animation must have a clear purpose.
+
+The website must not display:
+- Fake visitor counters.
+- Fake security alerts.
+- Fake network scans.
+- Fake project achievements.
+- Fake skill percentages.
+- Fake collaboration availability.
+- Fake success messages.
+- Placeholder social links presented as real accounts.
+Decorative HUD telemetry must be clearly identified as a visual interface element when it could otherwise be mistaken for real data.
+22. MULTI-AGENT DEVELOPMENT WORKFLOW
+Each AI development agent must have a specific responsibility.
+AGENT 01 — CREATIVE DIRECTOR
+Responsibility:
+- Protect the REDLINE // SERENE identity.
+- Maintain visual consistency.
+- Review composition and typography.
+- Improve the creative direction.
+- Prevent generic template design.
+Must not:
+- Rewrite architecture without approval.
+- Replace the two-theme identity.
+- Remove important personal content.
+AGENT 02 — FRONTEND ARCHITECT
+Responsibility:
+- Build the HTML structure.
+- Organize modular CSS and JavaScript.
+- Implement the responsive layout.
+- Maintain semantic markup.
+- Ensure GitHub Pages compatibility.
+Must not:
+- Put all code into one file.
+- introduce an unnecessary backend.
+- break existing working features.
+AGENT 03 — MOTION DESIGN ENGINEER
+Responsibility:
+- GSAP timelines.
+- ScrollTrigger.
+- Lenis integration.
+- Pointer parallax.
+- Text reveal.
+- Magnetic interactions.
+- Motion performance.
+Must not:
+- Add distracting or endless animations.
+- block user interaction.
+- ignore reduced-motion preferences.
+AGENT 04 — INTERACTION & ACCESSIBILITY ENGINEER
+Responsibility:
+- Theme switching.
+- Language switching.
+- HUD interactions.
+- Keyboard navigation.
+- Form behaviour.
+- Responsive interaction.
+- Accessibility testing.
+AGENT 05 — QUALITY ASSURANCE ENGINEER
+Responsibility:
+- Test functionality.
+- Check responsive layouts.
+- Review console errors.
+- Validate all links.
+- Inspect translation consistency.
+- Test GitHub Pages deployment.
+- Identify performance problems.
+23. FEATURE ACCEPTANCE CHECKLIST
+A release is not complete simply because the home page looks attractive.
+
+The following requirements must be tested.
+Brand and design
+- [ ] REDLINE theme is implemented.
+- [ ] SERENE theme is implemented.
+- [ ] Theme transition works.
+- [ ] Both themes have consistent components.
+- [ ] Typography hierarchy is correct.
+- [ ] The portrait displays correctly.
+- [ ] Hero text remains readable.
+Navigation
+- [ ] Navigation works on desktop.
+- [ ] Navigation works on mobile.
+- [ ] Section links point to the correct locations.
+- [ ] Active navigation state updates.
+- [ ] Header does not cover important content.
+Language
+- [ ] English works.
+- [ ] Sinhala works.
+- [ ] All headings are translated.
+- [ ] All buttons are translated.
+- [ ] Project descriptions are translated.
+- [ ] Form messages are translated.
+- [ ] Language preference persists.
+Interactions
+- [ ] HUD elements work.
+- [ ] Hero reveal works.
+- [ ] Text decryption works.
+- [ ] Parallax works.
+- [ ] Project previews work.
+- [ ] Theme preferences persist.
+- [ ] Language preferences persist.
+Projects
+- [ ] Project descriptions are accurate.
+- [ ] Project statuses are honest.
+- [ ] Project images load.
+- [ ] GitHub links are valid.
+- [ ] No unfinished project is falsely represented as complete.
+Technical quality
+- [ ] No console errors.
+- [ ] No broken asset paths.
+- [ ] No horizontal overflow.
+- [ ] No broken mobile layout.
+- [ ] Keyboard navigation works.
+- [ ] Reduced-motion mode works.
+- [ ] GitHub Pages deployment works.
+- [ ] Contact method works.
+24. DEVELOPMENT ROADMAP
+PHASE 01 — FOUNDATION
+Build:
+- Project structure.
+- Design tokens.
+- Base typography.
+- Theme system.
+- Responsive grid.
+- Navigation.
+Deliverable: A clean and stable design foundation.
+PHASE 02 — VISUAL EXPERIENCE
+Build:
+- Hero stage.
+- Giant typography.
+- Transparent portrait.
+- HUD composition.
+- About section.
+- Skills section.
+- Project showcase.
+- Contact section.
+Deliverable: Complete responsive website layout.
+PHASE 03 — BILINGUAL EXPERIENCE
+Build:
+- English dictionary.
+- Sinhala dictionary.
+- Language switcher.
+- Persistent language preference.
+- Text transition effects.
+Deliverable: Fully bilingual portfolio.
+PHASE 04 — INTERACTION SYSTEM
+Build:
+- Theme persistence.
+- Interactive HUD.
+- Project previews.
+- Magnetic buttons.
+- Telemetry panel.
+- Mobile interaction adaptations.
+Deliverable: Fully interactive experience.
+PHASE 05 — MOTION SYSTEM
+Build:
+- GSAP timelines.
+- ScrollTrigger effects.
+- Text decryption.
+- Parallax.
+- Smooth scrolling.
+- Reduced-motion behaviour.
+Deliverable: Complete motion identity.
+PHASE 06 — QUALITY ASSURANCE
+Test:
+- Desktop.
+- Tablet.
+- Mobile.
+- English.
+- Sinhala.
+- Both themes.
+- Keyboard navigation.
+- Performance.
+- Deployment.
+Deliverable: Production-ready website.
+PHASE 07 — PUBLIC RELEASE
+- Finalize project descriptions.
+- Add genuine project screenshots.
+- Add approved social links.
+- Configure GitHub Pages.
+- Verify public deployment.
+- Update README documentation.
+Deliverable: Public REDLINE // SERENE portfolio.
+25. FINAL DESIGN PRINCIPLES
+Every decision made during development must follow these principles.
+
+01 — IDENTITY FIRST
+
+The website must be recognizable as REDLINE // SERENE, not another generic futuristic portfolio.
+
+02 — CONTENT BEFORE DECORATION
+
+The visitor must understand who Lasas is and what he creates without navigating through unnecessary visual effects.
+
+03 — MOTION WITH PURPOSE
+
+Animation should improve storytelling, hierarchy, feedback, or depth.
+
+04 — HONEST REPRESENTATION
+
+Learning projects must be presented as learning projects. Real achievements should speak for themselves.
+
+05 — TWO THEMES, ONE IDENTITY
+
+REDLINE and SERENE must feel equally intentional and complete.
+
+06 — BILINGUAL BY DESIGN
+
+English and Sinhala must both feel like native experiences.
+
+07 — PERFORMANCE IS PART OF DESIGN
+
+A visually impressive website that lags on ordinary devices is not a successful design.
+
+08 — ACCESSIBILITY IS NOT OPTIONAL
+
+Every important experience must remain usable without a mouse, hover effect, or animation.
+
+09 — MODULARITY
+
+The code must be understandable and maintainable by the creator.
+
+10 — ROOM TO EVOLVE
+
+The architecture must support future projects, skills, articles, and experiments.
+26. FINAL PROJECT VISION
+REDLINE // SERENE should become a living representation of an evolving mind.
+
+It is not simply a collection of projects.
+
+It is a documented journey through technology, logic, creativity, experimentation, and independent learning.
+
+REDLINE shows the analytical mind: structured, observant, technical, and precise.
+
+SERENE shows the human side: calm, approachable, curious, and creative.
+
+Together, they establish one distinctive identity.
+THE FINAL STATEMENT
+THINK LIKE AN ANALYST.
+
+CREATE LIKE AN ARTIST.
+
+BUILD LIKE AN ENGINEER.
+
+REDLINE // SERENE
+
+LASAS DIAS
+INDEPENDENTLY LEARNING. CONSTANTLY BUILDING.
+SRI LANKA
+
+END OF MASTER PROJECT SPECIFICATION.
+02. The visual direction — what the finished experience should feel like
+These are the four main visual references I'd use to guide the development agent. They are inspiration references, not screenshots of the finished website.
+01. REDLINE identity
+
+Crimson editorial typography and cinematic darkness.
+02. SERENE identity
+
+Warm minimalism and peaceful editorial composition.
+03. Tactical HUD
+
+Interactive panels, coordinates, tracking elements, and depth.
+04. Mission showcase
+
+Immersive project presentation with structured case studies.
+03. Important things to prepare before development
+The specification is complete enough to start building, but these real assets will make the final result significantly better.
+Asset	Suggested filename	Requirement
+Portrait cutout	portrait-cutout.webp	Your actual transparent-background photograph
+Original portrait	portrait-original.webp	Backup image
+Portfolio cover	og-cover.webp	Social sharing image
+AI VISION preview	ai-vision-4d.webp	Genuine project screenshot
+Cricket preview	thursday-cricket.webp	Genuine app screenshot
+AIRONIX preview	aironix.webp	Genuine project screenshot
+Favicon	favicon.svg	LD monogram
+My recommendation: Don't let an AI agent invent your project screenshots, personal achievements, or portrait. Use your genuine work. That's what will make this portfolio credible.
+04. Master development prompt
+The following prompt can be supplied to Antigravity or another coding agent together with the master specification.
+MASTER DEVELOPMENT INSTRUCTION — REDLINE // SERENE
+Act as a senior multidisciplinary software development team consisting of:
+- Creative Director
+- Senior UI/UX Designer
+- Senior Frontend Architect
+- JavaScript Engineer
+- GSAP Motion Graphics Specialist
+- Responsive Design Engineer
+- Accessibility Specialist
+- Performance Engineer
+- Quality Assurance Engineer
+Your assignment is to transform the supplied REDLINE // SERENE Master Project Specification into a fully functional, production-quality personal portfolio website.
+1. PRIMARY OBJECTIVE
+Build REDLINE // SERENE as a complete, responsive, bilingual personal portfolio that can be hosted on GitHub Pages.
+
+Do not create a generic portfolio template.
+
+Follow the supplied master specification as the source of truth for visual identity, content, architecture, interactions, and project positioning.
+2. NON-NEGOTIABLE REQUIREMENTS
+- Implement both REDLINE and SERENE themes.
+- Implement complete English and Sinhala translation.
+- Implement persistent theme and language preferences.
+- Build a cinematic hero with support for a genuine transparent portrait.
+- Create the tactical HUD interface.
+- Implement all core content sections.
+- Implement project case studies.
+- Implement the contact interface.
+- Implement responsive layouts.
+- Implement accessible navigation.
+- Respect reduced-motion settings.
+- Optimize for ordinary desktop and mobile devices.
+- Keep the project compatible with GitHub Pages.
+- Maintain modular HTML, CSS, and JavaScript.
+3. DEVELOPMENT RULES
+First inspect the project directory.
+
+If existing project files are present, preserve useful work and inspect dependencies before modifying anything.
+
+Do not delete working functionality unnecessarily.
+
+Create the modular file structure described in the master specification.
+
+Use vanilla JavaScript ES modules as the primary application architecture.
+
+Use GSAP, ScrollTrigger, and Lenis selectively.
+
+Do not install unnecessary frameworks or introduce a backend requirement.
+
+Avoid single-file implementations.
+4. IMPLEMENTATION ORDER
+Build in this order:
+1. Project foundation and shared design tokens.
+2. HTML structure and semantic content.
+3. REDLINE theme.
+4. SERENE theme.
+5. Responsive navigation.
+6. Hero composition and portrait support.
+7. About section.
+8. Skills and learning stages.
+9. Project showcase and case studies.
+10. Contact experience.
+11. English/Sinhala localization.
+12. Persistent settings.
+13. HUD interactions.
+14. Motion system.
+15. Accessibility.
+16. Performance optimization.
+17. GitHub Pages configuration.
+18. Final testing.
+Do not skip essential features to focus on decorative animations.
+5. VISUAL QUALITY
+The final product should feel like a premium independent creative technology studio.
+
+Pay particular attention to:
+- Typography scale.
+- Composition.
+- Negative space.
+- Contrast.
+- Grid alignment.
+- Portrait layering.
+- Glass surfaces.
+- Responsive behaviour.
+- Animation timing.
+- Consistent component design.
+Avoid generic futuristic dashboard styling, excessive neon, random binary decorations, and unnecessarily complicated visual elements.
+6. FUNCTIONAL QUALITY
+Every button, link, toggle, card, and input must have a real defined action.
+
+Never create fake interactions.
+
+Handle errors gracefully.
+
+Persist user preferences.
+
+Ensure English and Sinhala are both complete.
+
+Ensure the contact method communicates actual submission results.
+7. PERFORMANCE QUALITY
+Avoid unnecessary rendering work.
+
+Optimize images.
+
+Use responsive asset sizes.
+
+Lazy-load noncritical imagery.
+
+Prefer transform and opacity animations.
+
+Reduce effects on mobile.
+
+Respect reduced-motion preferences.
+
+The website must remain readable and usable if an animation library fails to load.
+8. CONTENT ACCURACY
+Use the supplied project descriptions.
+
+Clearly distinguish completed, experimental, in-development, and concept-stage work.
+
+Never invent technical achievements, project statistics, certifications, training completions, or social accounts.
+
+Use placeholders for missing links and assets, and document what must be supplied.
+9. FINAL DELIVERY
+Deliver:
+- Complete working source code.
+- All CSS modules.
+- All JavaScript modules.
+- Translation data.
+- Responsive components.
+- Project data.
+- README.md.
+- GitHub Pages deployment instructions.
+- Testing checklist.
+- A clear list of required user-supplied assets.
+Before declaring the project finished, test both themes, both languages, desktop, mobile, keyboard navigation, all project links, contact behaviour, and GitHub Pages paths.
+
+The result must be a complete and maintainable product, not just a visual mockup.
+
+FINAL PRODUCT: REDLINE // SERENE — THE ANALYTICAL CREATIVE.
+05. My three strongest recommendations
+First: Make the portrait the visual anchor. The transparent image is one of the most important ingredients. It should look like a premium editorial portrait, not an ordinary cropped profile photo.
+
+Second: don't overdo the hacker aesthetic. The strongest version of this website is 70% premium design studio and 30% cybersecurity-inspired interface. That balance will make it distinctive without looking like a gaming dashboard.
+
+Third: prioritize real projects over impressive numbers. AI VISION 4D, Thursday Cricket, and AIRONIX can tell a much more convincing story when each has a proper case study.
+
+The master specification now provides the full direction for design, copywriting, technical architecture, animations, bilingual content, security, performance, and deployment.
+
+Project identity: REDLINE // SERENE · Lasas Dias · 2026
