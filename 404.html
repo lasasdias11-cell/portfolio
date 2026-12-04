@@ -4,8 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0A0A0C">
-    <title>404 — REDLINE // SERENE</title>
-    <link rel="icon" href="data:,">
+    <title>404 — Lasas Dias</title>
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="./css/tokens.css">
     <link rel="stylesheet" href="./css/redline.css">
     <link rel="stylesheet" href="./css/serene.css">
@@ -63,18 +69,30 @@
   </head>
   <body>
     <main class="not-found" aria-labelledby="not-found-title">
-      <span class="not-found__code">404 // CHANNEL NOT FOUND</span>
+      <span class="not-found__code" data-404-code>404 // CHANNEL NOT FOUND</span>
       <h1 id="not-found-title">404</h1>
-      <p>This address does not exist in the REDLINE // SERENE portfolio.</p>
-      <a class="button" href="./index.html">RETURN TO THE PORTFOLIO <span aria-hidden="true">↗</span></a>
+      <p data-404-copy>This address does not exist in the REDLINE // SERENE portfolio.</p>
+      <a class="button" href="./index.html" data-404-cta>RETURN TO THE PORTFOLIO <span aria-hidden="true">↗</span></a>
     </main>
 
     <script>
       (() => {
         try {
-          const saved = localStorage.getItem("redline-serene-theme");
-          document.documentElement.dataset.theme =
-            saved === "light" ? "light" : saved === "dark" ? "dark" : "dark";
+          const savedTheme = localStorage.getItem("redline-serene-theme");
+          const theme = savedTheme === "light" ? "light" : "dark";
+          document.documentElement.dataset.theme = theme;
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) themeColor.content = theme === "light" ? "#F7F7F9" : "#0A0A0C";
+
+          if (localStorage.getItem("redline-serene-language") === "si") {
+            document.documentElement.lang = "si";
+            const code = document.querySelector("[data-404-code]");
+            const copy = document.querySelector("[data-404-copy]");
+            const cta = document.querySelector("[data-404-cta]");
+            if (code) code.textContent = "404 // නාලිකාව හමු නොවීය";
+            if (copy) copy.textContent = "මෙම ලිපිනය REDLINE // SERENE portfolio අඩවියේ නොමැත.";
+            if (cta) cta.innerHTML = 'PORTFOLIO වෙත ආපසු යන්න <span aria-hidden="true">↗</span>';
+          }
         } catch {
           document.documentElement.dataset.theme = "dark";
         }

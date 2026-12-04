@@ -6,10 +6,87 @@
     <meta name="theme-color" content="#0A0A0C">
     <meta
       name="description"
-      content="The portfolio of Lasas Dias: cybersecurity, creative technology, development, and design."
+      content="Portfolio of Lasas Dias from Sri Lanka — analytical creative, cybersecurity learner, and web developer building Aironix, Thursday Cricket, and AI Vision 4D."
     >
-    <title>Lasas Dias — REDLINE // SERENE</title>
-    <link rel="icon" href="data:,">
+    <meta
+      name="keywords"
+      content="Lasas Dias, Lasas Dias Sri Lanka, Aironix, Thursday Cricket, AI Vision 4D, cybersecurity portfolio, web developer Sri Lanka, creative technologist"
+    >
+    <meta name="author" content="Lasas Dias">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://lasasdias11-cell.github.io/portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lasas Dias — Analytical Creative, Cybersecurity &amp; Web Developer | Sri Lanka">
+    <meta
+      property="og:description"
+      content="Portfolio of Lasas Dias from Sri Lanka — exploring cybersecurity, creative technology, and digital products including Aironix, Thursday Cricket, and AI Vision 4D."
+    >
+    <meta property="og:url" content="https://lasasdias11-cell.github.io/portfolio/">
+    <meta property="og:site_name" content="Lasas Dias">
+    <meta property="og:image" content="./assets/images/og-cover.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lasas Dias — Analytical Creative, Cybersecurity &amp; Web Developer | Sri Lanka">
+    <meta
+      name="twitter:description"
+      content="Portfolio of Lasas Dias from Sri Lanka — exploring cybersecurity, creative technology, and digital products including Aironix, Thursday Cricket, and AI Vision 4D."
+    >
+    <meta name="twitter:image" content="./assets/images/og-cover.webp">
+    <title>Lasas Dias — Analytical Creative, Cybersecurity &amp; Web Developer | Sri Lanka</title>
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://lasasdias11-cell.github.io/portfolio/#website",
+            "url": "https://lasasdias11-cell.github.io/portfolio/",
+            "name": "Lasas Dias",
+            "description": "Personal portfolio of Lasas Dias — analytical creative, cybersecurity learner, and web developer in Sri Lanka.",
+            "inLanguage": ["en", "si"]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://lasasdias11-cell.github.io/portfolio/#person",
+            "name": "Lasas Dias",
+            "url": "https://lasasdias11-cell.github.io/portfolio/",
+            "sameAs": [
+              "https://github.com/lasasdias11-cell"
+            ],
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Sri Lanka"
+            },
+            "jobTitle": "Analytical Creative, Cybersecurity Learner & Web Developer",
+            "knowsAbout": [
+              "Cybersecurity",
+              "Web Development",
+              "Creative Technology",
+              "UI/UX Design",
+              "Aironix",
+              "Thursday Cricket",
+              "AI Vision 4D"
+            ],
+            "subjectOf": [
+              {
+                "@type": "CreativeWork",
+                "name": "Aironix"
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "Thursday Cricket"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "AI Vision 4D"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -29,7 +106,7 @@
       <div class="header-inner">
         <a class="brand" href="#home" aria-label="Lasas Dias — home" data-i18n-aria-label="brand-home">
           <span class="brand__monogram">LD</span>
-          <span class="brand__name"><span>REDLINE</span><span class="brand__slash">//</span><span>SERENE</span></span>
+          <span class="brand__name">Lasas Dias</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation" data-i18n-aria-label="primary-navigation-label">
@@ -41,10 +118,24 @@
         </nav>
 
         <div class="header-controls">
-          <div class="theme-switcher" role="group" aria-label="Theme switcher" data-i18n-aria-label="theme-switcher-label" data-theme-switcher>
-            <button type="button" data-theme-choice="dark" aria-pressed="true" data-i18n="theme-redline">REDLINE</button>
-            <button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="theme-serene">SERENE</button>
-          </div>
+          <button
+            type="button"
+            class="theme-toggle"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Switch to SERENE light mode"
+            title="Switch to SERENE light mode"
+          >
+            <span class="theme-toggle__track" aria-hidden="true">
+              <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+              </svg>
+              <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4.2" />
+                <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+              </svg>
+            </span>
+          </button>
           <div class="language-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="language-switcher-label" data-language-switcher>
             <button type="button" data-language-choice="en" aria-pressed="true" lang="en">EN</button>
             <button type="button" data-language-choice="si" aria-pressed="false" lang="si">සිං</button>
@@ -83,12 +174,20 @@
             <div
               class="hero__portrait"
               role="img"
-              aria-label="Portrait placeholder for Lasas Dias"
+              aria-label="Portrait of Lasas Dias"
               data-i18n-aria-label="portrait-placeholder-label"
               data-portrait-slot
-              data-portrait-src="assets/images/portrait-cutout.webp"
-              data-portrait-enabled="false"
+              data-portrait-src="./assets/images/portrait-cutout.webp"
+              data-portrait-enabled="true"
             >
+              <img
+                class="hero__portrait-image"
+                src="./assets/images/portrait-cutout.webp"
+                alt="Portrait of Lasas Dias"
+                decoding="async"
+                fetchpriority="high"
+                data-portrait-img
+              >
               <span class="hero__portrait-mark" aria-hidden="true">LD</span>
               <span class="hero__portrait-note" data-i18n="portrait-placeholder">PORTRAIT / ADD IMAGE TO ASSETS</span>
             </div>
@@ -293,7 +392,10 @@
             <span data-i18n="form-message">MESSAGE</span>
             <textarea class="form-control" name="message" rows="5" required data-i18n="form-message-placeholder" data-i18n-attr="placeholder" placeholder="Write your message..."></textarea>
           </label>
-          <button class="button button--primary form-submit" type="submit" data-i18n="form-submit">INITIATE TRANSMISSION <span aria-hidden="true">↗</span></button>
+          <div class="contact-actions">
+            <button class="button button--primary form-submit" type="submit" data-i18n="form-submit">INITIATE TRANSMISSION <span aria-hidden="true">↗</span></button>
+            <button class="button button--quiet form-copy" type="button" data-copy-message data-i18n="form-copy-message">COPY MESSAGE</button>
+          </div>
           <p class="contact-status" role="status" aria-live="polite" aria-atomic="true" data-contact-status data-i18n="contact-ready">READY TO CONNECT.</p>
         </form>
       </section>
@@ -306,13 +408,43 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner">
-        <a class="brand brand--footer" href="#home" aria-label="Lasas Dias — back to top" data-i18n-aria-label="brand-top">
-          <span class="brand__monogram">LD</span>
-          <span class="brand__name"><span>REDLINE</span><span class="brand__slash">//</span><span>SERENE</span></span>
-        </a>
-        <p data-i18n="footer-credit">DESIGNED & BUILT BY LASAS DIAS</p>
-        <a href="#home" class="back-to-top" data-i18n="back-to-top">BACK TO TOP ↑</a>
+      <div class="footer-glass">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand brand--footer" href="#home" aria-label="Lasas Dias — back to top" data-i18n-aria-label="brand-top">
+              <span class="brand__monogram">LD</span>
+              <span class="brand__name">Lasas Dias</span>
+            </a>
+            <p class="footer-tagline" data-i18n="footer-tagline">Think like an analyst. Create like an artist. Build like an engineer.</p>
+            <p class="footer-location" data-i18n="footer-location">Sri Lanka</p>
+          </div>
+
+          <div class="footer-column">
+            <p class="footer-heading" data-i18n="footer-nav-heading">NAVIGATION</p>
+            <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria-label="footer-navigation-label">
+              <a href="#home" data-i18n="nav-home">Home</a>
+              <a href="#about" data-i18n="nav-about">About</a>
+              <a href="#arsenal" data-i18n="nav-arsenal">Arsenal</a>
+              <a href="#missions" data-i18n="nav-missions">Missions</a>
+              <a href="#contact" data-i18n="nav-contact">Contact</a>
+            </nav>
+          </div>
+
+          <div class="footer-column">
+            <p class="footer-heading" data-i18n="footer-connect-heading">CONNECT &amp; WORK</p>
+            <ul class="footer-links footer-list">
+              <li><a href="https://github.com/lasasdias11-cell" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+              <li><a href="#missions">Aironix</a></li>
+              <li><a href="#missions">Thursday Cricket</a></li>
+              <li><a href="#missions">AI Vision 4D</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright" data-i18n="footer-copyright">© 2026 Lasas Dias. Designed &amp; built with intention.</p>
+          <a href="#home" class="back-to-top" data-i18n="back-to-top">BACK TO TOP ↑</a>
+        </div>
       </div>
     </footer>
     <script type="module" src="js/main.js"></script>

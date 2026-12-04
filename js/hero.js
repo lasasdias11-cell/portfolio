@@ -1,40 +1,55 @@
-async function loadPortrait(slot) {
+function loadPortrait(slot) {
   const source = slot.dataset.portraitSrc;
+  const existingImg = slot.querySelector("[data-portrait-img]");
+
   if (!source || slot.dataset.portraitEnabled !== "true") {
+    if (existingImg) existingImg.remove();
     slot.dataset.portraitState = "placeholder";
     return;
   }
 
-  let objectUrl;
-  try {
-    const response = await fetch(source, { credentials: "same-origin" });
-    if (!response.ok) {
-      slot.dataset.portraitState = "unavailable";
+  const markLoaded = () => {
+    slot.dataset.portraitState = "loaded";
+    updatePortraitLabel(slot);
+  };
+
+  const markFailed = () => {
+    if (existingImg) existingImg.remove();
+    slot.dataset.portraitState = "unavailable";
+  };
+
+  if (existingImg) {
+    if (existingImg.complete) {
+      if (existingImg.naturalWidth > 0) markLoaded();
+      else markFailed();
       return;
     }
 
-    objectUrl = URL.createObjectURL(await response.blob());
-    const image = new Image();
-    image.className = "hero__portrait-image";
-    image.alt = "Portrait of Lasas Dias";
-    image.src = objectUrl;
-    await image.decode();
-    slot.append(image);
-    slot.dataset.portraitState = "loaded";
-    updatePortraitLabel(slot);
-  } catch {
-    slot.dataset.portraitState = "unavailable";
-  } finally {
-    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    existingImg.addEventListener("load", markLoaded, { once: true });
+    existingImg.addEventListener("error", markFailed, { once: true });
+    return;
   }
+
+  const image = new Image();
+  image.className = "hero__portrait-image";
+  image.decoding = "async";
+  image.alt = document.documentElement.lang === "si"
+    ? "ලසස් ඩයස්ගේ ඡායාරූපය"
+    : "Portrait of Lasas Dias";
+  image.addEventListener("load", () => {
+    slot.append(image);
+    markLoaded();
+  }, { once: true });
+  image.addEventListener("error", markFailed, { once: true });
+  image.src = source;
 }
 
 function updatePortraitLabel(slot) {
   const language = document.documentElement.lang === "si" ? "si" : "en";
-  slot.setAttribute(
-    "aria-label",
-    language === "si" ? "ලසස් ඩයස්ගේ ඡායාරූපය" : "Portrait of Lasas Dias"
-  );
+  const label = language === "si" ? "ලසස් ඩයස්ගේ ඡායාරූපය" : "Portrait of Lasas Dias";
+  slot.setAttribute("aria-label", label);
+  const image = slot.querySelector(".hero__portrait-image");
+  if (image) image.alt = label;
 }
 
 export function initHero() {

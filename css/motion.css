@@ -42,9 +42,28 @@
     box-shadow 180ms ease;
 }
 
+.site-header,
+.site-header a,
+.theme-switcher button,
+.language-switcher button,
+.mobile-menu summary,
+.form-control,
+.site-footer {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
 .button[data-magnetic] {
   transform-style: preserve-3d;
   will-change: transform;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .project-card.is-pointer-active,
@@ -52,6 +71,55 @@
 .mindset-panel.is-pointer-active {
   transform-style: preserve-3d;
   will-change: transform;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cursor-tracker {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  margin-left: -13px;
+  border: 1px solid var(--accent-bright);
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    opacity 180ms ease,
+    width 200ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    height 200ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    margin 200ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.cursor-tracker.is-visible {
+  opacity: 0.65;
+}
+
+.cursor-tracker.is-interactive {
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  margin-left: -20px;
+  opacity: 0.85;
+}
+
+[data-theme="light"] .cursor-tracker {
+  border-color: var(--accent-deep);
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), (max-width: 767px) {
+  .cursor-tracker {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -67,7 +135,14 @@
   .project-card,
   .skill-card,
   .mindset-panel,
-  .interface-telemetry {
+  .interface-telemetry,
+  .site-header,
+  .site-header a,
+  .theme-switcher button,
+  .language-switcher button,
+  .mobile-menu summary,
+  .form-control,
+  .site-footer {
     transition: none;
   }
 }

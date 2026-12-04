@@ -31,11 +31,18 @@ export function initNavigation() {
   setActiveSection(sections[0]?.id ?? "home");
 
   if ("IntersectionObserver" in window) {
+    const visibleRatios = new Map();
     const observer = new IntersectionObserver((entries) => {
-      const visibleSections = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleRatios.set(entry.target.id, entry.intersectionRatio);
+        } else {
+          visibleRatios.delete(entry.target.id);
+        }
+      });
+
+      const best = [...visibleRatios.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (best) setActiveSection(best[0]);
     }, {
       rootMargin: "-18% 0px -65% 0px",
       threshold: [0, 0.15, 0.35, 0.6]

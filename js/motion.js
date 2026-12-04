@@ -41,72 +41,137 @@ async function loadGsap() {
   return window.gsap ?? null;
 }
 
-async function loadLenis(gsap) {
-  if (!gsap || !window.ScrollTrigger) return null;
-  await loadScript("https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js");
-  if (typeof window.Lenis !== "function") return null;
+function setupCursorTracker() {
+  if (!desktopPointer() || reducedMotion()) return;
+  if (document.querySelector("[data-cursor-tracker]")) return;
 
-  try {
-    const lenis = new window.Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-      wheelMultiplier: 0.88,
-      touchMultiplier: 1
-    });
+  const tracker = document.createElement("div");
+  tracker.className = "cursor-tracker";
+  tracker.dataset.cursorTracker = "";
+  tracker.setAttribute("aria-hidden", "true");
+  document.body.append(tracker);
 
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-    window.ScrollTrigger.update();
-    return lenis;
-  } catch {
-    return null;
-  }
+  let targetX = -100;
+  let targetY = -100;
+  let currentX = -100;
+  let currentY = -100;
+  let visible = false;
+  let rafId = 0;
+
+  const interactiveSelector = 'a, button, summary, input, textarea, [role="button"], [role="tab"]';
+
+  const tick = () => {
+    currentX += (targetX - currentX) * 0.22;
+    currentY += (targetY - currentY) * 0.22;
+    tracker.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+    if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  };
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch" || !desktopPointer()) {
+      tracker.classList.remove("is-visible");
+      return;
+    }
+
+    targetX = event.clientX;
+    targetY = event.clientY;
+    if (!visible) {
+      currentX = targetX;
+      currentY = targetY;
+      visible = true;
+      tracker.classList.add("is-visible");
+    }
+
+    const isInteractive = Boolean(event.target.closest?.(interactiveSelector));
+    tracker.classList.toggle("is-interactive", isInteractive);
+
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    visible = false;
+    tracker.classList.remove("is-visible", "is-interactive");
+  });
 }
 
 function decryptElement(element) {
   if (reducedMotion()) return;
 
+  if (typeof element._decryptCancel === "function") {
+    element._decryptCancel();
+  }
+
   const original = element.textContent.trim();
   if (!original) return;
+  element._decryptOriginal = original;
 
-  const characters = document.documentElement.lang === "si"
+  const isSinhala = document.documentElement.lang === "si";
+  const characters = isSinhala
     ? "අ ආ ක ග ද න ප ස ය ර ල ව ශ හ"
     : "ABCDEFGHIJKLMNOPQRSTUVWXYZ012345";
 
   const glyphs = [...characters].filter((character) => character !== " ");
+  const units = typeof Intl !== "undefined" && Intl.Segmenter
+    ? [...new Intl.Segmenter(document.documentElement.lang || "en", { granularity: "grapheme" }).segment(original)].map((s) => s.segment)
+    : [...original];
+
   const started = performance.now();
-  const duration = 620;
+  const duration = 560;
+  let rafId = 0;
+
+  const cleanup = () => {
+    if (rafId) window.cancelAnimationFrame(rafId);
+    element.textContent = original;
+    element._decryptCancel = null;
+  };
+  element._decryptCancel = cleanup;
 
   const update = (now) => {
     const progress = Math.min((now - started) / duration, 1);
-    const visibleCount = Math.floor(progress * original.length);
+    const visibleCount = Math.floor(progress * units.length);
     let next = "";
 
-    [...original].forEach((character, index) => {
-      if (character === " " || index < visibleCount) {
-        next += character;
+    units.forEach((unit, index) => {
+      if (unit === " " || index < visibleCount) {
+        next += unit;
       } else {
-        next += glyphs[Math.floor(Math.random() * glyphs.length)] ?? character;
+        next += glyphs[Math.floor(Math.random() * glyphs.length)] ?? unit;
       }
     });
 
     element.textContent = next;
     if (progress < 1) {
-      window.requestAnimationFrame(update);
+      rafId = window.requestAnimationFrame(update);
     } else {
-      element.textContent = original;
+      cleanup();
     }
   };
 
-  window.requestAnimationFrame(update);
+  rafId = window.requestAnimationFrame(update);
 }
 
+let decryptTimerIds = [];
+
 function setupDecrypts() {
+  decryptTimerIds.forEach((id) => window.clearTimeout(id));
+  decryptTimerIds = [];
+
   const elements = [...document.querySelectorAll("[data-decrypt]")];
   elements.forEach((element, index) => {
-    window.setTimeout(() => decryptElement(element), 180 + index * 90);
+    if (typeof element._decryptCancel === "function") {
+      element._decryptCancel();
+    }
+    const id = window.setTimeout(() => decryptElement(element), 180 + index * 90);
+    decryptTimerIds.push(id);
   });
 }
+
+let fallbackObserver = null;
 
 function setupFallbackReveals() {
   const targets = [
@@ -130,14 +195,14 @@ function setupFallbackReveals() {
   }
 
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
+    fallbackObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("is-revealed");
-        observer.unobserve(entry.target);
+        fallbackObserver?.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    targets.forEach((target) => observer.observe(target));
+    targets.forEach((target) => fallbackObserver.observe(target));
   } else {
     targets.forEach((target) => target.classList.add("is-revealed"));
   }
@@ -146,18 +211,26 @@ function setupFallbackReveals() {
 function setupGsapReveals(gsap) {
   if (!gsap) return;
 
+  if (fallbackObserver) {
+    fallbackObserver.disconnect();
+    fallbackObserver = null;
+  }
+
   const hero = document.querySelector(".hero");
-  if (hero) {
-    gsap.timeline({ defaults: { ease: "power3.out" } })
-      .from(".hero__topline", { opacity: 0, y: -12, duration: 0.55 })
-      .from(".hero__copy", { opacity: 0, x: -28, duration: 0.9 }, "-=0.25")
-      .from(".hero__portrait-wrap", { opacity: 0, scale: 0.96, y: 18, duration: 1.05 }, "-=0.75")
-      .from(".interface-telemetry", { opacity: 0, y: 10, duration: 0.55 }, "-=0.35");
+  if (hero && window.scrollY < 160) {
+    gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" } })
+      .from(".hero__topline", { opacity: 0, y: -10, duration: 0.45 })
+      .from(".hero__display", { opacity: 0, y: 14, duration: 0.7 }, "-=0.3")
+      .from(".hero__copy", { opacity: 0, x: -20, duration: 0.72 }, "-=0.5")
+      .from(".hero__portrait-wrap", { opacity: 0, scale: 0.97, y: 14, duration: 0.85 }, "-=0.6")
+      .from(".interface-telemetry", { opacity: 0, y: 8, duration: 0.45 }, "-=0.35");
   }
 
   if (!window.ScrollTrigger) return;
 
   gsap.utils.toArray("[data-reveal]").forEach((target) => {
+    if (target.classList.contains("is-revealed")) return;
+
     const direction = target.dataset.reveal ?? "up";
     const from = direction === "left"
       ? { x: -22, opacity: 0 }
@@ -169,8 +242,9 @@ function setupGsapReveals(gsap) {
       x: 0,
       y: 0,
       opacity: 1,
-      duration: 0.72,
+      duration: 0.65,
       ease: "power2.out",
+      clearProps: "transform,opacity",
       scrollTrigger: {
         trigger: target,
         start: "top 88%",
@@ -188,6 +262,31 @@ function setupHeroParallax(gsap) {
   const display = document.querySelector(".hero__display");
   const stage = document.querySelector(".hero__stage");
   if (!portrait || !stage) return;
+
+  if (window.ScrollTrigger) {
+    gsap.to(portrait, {
+      yPercent: -4,
+      ease: "none",
+      scrollTrigger: {
+        trigger: stage,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 0.6
+      }
+    });
+    if (display) {
+      gsap.to(display, {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: stage,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8
+        }
+      });
+    }
+  }
 
   stage.addEventListener("pointermove", (event) => {
     if (!desktopPointer()) return;
@@ -207,6 +306,8 @@ function setupPointerPolish(gsap) {
   if (!gsap || !desktopPointer() || reducedMotion()) return;
 
   document.querySelectorAll("[data-magnetic], .button").forEach((button) => {
+    if (button.dataset.pointerBound === "true") return;
+    button.dataset.pointerBound = "true";
     button.dataset.magnetic = "";
     button.addEventListener("pointermove", (event) => {
       const bounds = button.getBoundingClientRect();
@@ -220,6 +321,8 @@ function setupPointerPolish(gsap) {
   });
 
   document.querySelectorAll(".project-card, .skill-card, .mindset-panel").forEach((card) => {
+    if (card.dataset.pointerBound === "true") return;
+    card.dataset.pointerBound = "true";
     card.classList.add("is-pointer-active");
     card.addEventListener("pointermove", (event) => {
       const bounds = card.getBoundingClientRect();
@@ -247,15 +350,20 @@ export async function initMotion() {
 
   if (reducedMotion()) return;
 
-  const gsap = await loadGsap();
-  if (!gsap) return;
+  setupCursorTracker();
 
-  setupGsapReveals(gsap);
-  setupHeroParallax(gsap);
-  setupPointerPolish(gsap);
-  await loadLenis(gsap);
-
+  let gsapInstance = null;
   document.addEventListener("site:languagechange", () => {
-    window.setTimeout(setupDecrypts, 100);
+    window.setTimeout(() => {
+      setupDecrypts();
+      if (gsapInstance) setupPointerPolish(gsapInstance);
+    }, 100);
   });
+
+  gsapInstance = await loadGsap();
+  if (!gsapInstance) return;
+
+  setupGsapReveals(gsapInstance);
+  setupHeroParallax(gsapInstance);
+  setupPointerPolish(gsapInstance);
 }

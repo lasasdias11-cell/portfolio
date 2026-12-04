@@ -119,18 +119,25 @@ export const translations = {
     "form-message": "MESSAGE",
     "form-message-placeholder": "Write your message...",
     "form-submit": "INITIATE TRANSMISSION",
+    "form-copy-message": "COPY MESSAGE",
     "contact-ready": "READY TO CONNECT.",
     "signature-line-01": "I DON'T FOLLOW SYSTEMS.",
     "signature-line-02": "I STUDY THEM.",
     "signature-line-03": "THEN I BUILD BETTER ONES.",
     "footer-credit": "DESIGNED & BUILT BY LASAS DIAS",
-    "back-to-top": "BACK TO TOP"
-    ,"telemetry-label": "INTERFACE TELEMETRY"
-    ,"telemetry-projects": "PROJECTS"
-    ,"telemetry-divisions": "DIVISIONS"
-    ,"telemetry-theme": "THEME"
-    ,"telemetry-language": "LANGUAGE"
-    ,"telemetry-clock-label": "Local clock"
+    "footer-tagline": "Think like an analyst. Create like an artist. Build like an engineer.",
+    "footer-location": "Sri Lanka",
+    "footer-nav-heading": "NAVIGATION",
+    "footer-navigation-label": "Footer navigation",
+    "footer-connect-heading": "CONNECT & WORK",
+    "footer-copyright": "© 2026 Lasas Dias. Designed & built with intention.",
+    "back-to-top": "BACK TO TOP",
+    "telemetry-label": "INTERFACE TELEMETRY",
+    "telemetry-projects": "PROJECTS",
+    "telemetry-divisions": "DIVISIONS",
+    "telemetry-theme": "THEME",
+    "telemetry-language": "LANGUAGE",
+    "telemetry-clock-label": "Local clock"
   },
   si: {
     "skip-link": "ප්‍රධාන අන්තර්ගතයට යන්න",
@@ -161,7 +168,7 @@ export const translations = {
     "hero-intro": "විශ්ලේෂකයෙකු ලෙස සිතන්න. කලාකරුවෙකු ලෙස නිර්මාණය කරන්න.",
     "hero-name": "මම ලසස් ඩයස්.",
     "hero-role": "විශ්ලේෂණාත්මක නිර්මාණකරුවා.",
-    "hero-description": "සයිබර් ආරක්ෂාව, නිර්මාණාත්මක තාක්ෂණය සහ සිහින ගැඹුරු ඩිජිටල් අත්දැකීම් ගවේෂණය කරන ශිෂ්‍යයෙක්.",
+    "hero-description": "සයිබර් ආරක්ෂාව, නිර්මාණාත්මක තාක්ෂණය සහ අර්ථවත් ඩිජිටල් අත්දැකීම් ගවේෂණය කරන ශිෂ්‍යයෙක්.",
     "hero-cta-primary": "මගේ ව්‍යාපෘති ගවේෂණය කරන්න",
     "hero-cta-secondary": "මගේ කතාව දැනගන්න",
     "hero-signature": "සිතන්න. විශ්ලේෂණය කරන්න. ආරක්ෂා කරන්න.",
@@ -252,17 +259,24 @@ export const translations = {
     "form-message": "පණිවිඩය",
     "form-message-placeholder": "ඔබගේ පණිවිඩය ලියන්න…",
     "form-submit": "පණිවිඩය සකස් කරන්න",
+    "form-copy-message": "පණිවිඩය පිටපත් කරන්න",
     "contact-ready": "සම්බන්ධ වීමට සූදානම්.",
     "signature-line-01": "මම පද්ධති අනුගමනය නොකරමි.",
     "signature-line-02": "මම ඒවා අධ්‍යයනය කරමි.",
     "signature-line-03": "ඉන්පසු වඩා හොඳ ඒවා ගොඩනගමි.",
     "footer-credit": "නිර්මාණය සහ සංවර්ධනය: ලසස් ඩයස්",
-    "back-to-top": "ඉහළට යන්න"
-    ,"telemetry-label": "අතුරුමුහුණත් දත්ත"
-    ,"telemetry-projects": "ව්‍යාපෘති"
-    ,"telemetry-divisions": "අංශ"
-    ,"telemetry-theme": "තේමාව"
-    ,"telemetry-language": "භාෂාව"
-    ,"telemetry-clock-label": "දේශීය ඔරලෝසුව"
+    "footer-tagline": "විශ්ලේෂකයෙකු ලෙස සිතන්න. කලාකරුවෙකු ලෙස නිර්මාණය කරන්න. ඉංජිනේරුවෙකු ලෙස ගොඩනගන්න.",
+    "footer-location": "ශ්‍රී ලංකාව",
+    "footer-nav-heading": "සංචාලනය",
+    "footer-navigation-label": "පාදක සංචාලනය",
+    "footer-connect-heading": "සම්බන්ධතා සහ ව්‍යාපෘති",
+    "footer-copyright": "© 2026 ලසස් ඩයස්. අරමුණකින් නිර්මාණය කර ගොඩනගන ලදී.",
+    "back-to-top": "ඉහළට යන්න",
+    "telemetry-label": "අතුරුමුහුණත් දත්ත",
+    "telemetry-projects": "ව්‍යාපෘති",
+    "telemetry-divisions": "අංශ",
+    "telemetry-theme": "තේමාව",
+    "telemetry-language": "භාෂාව",
+    "telemetry-clock-label": "දේශීය ඔරලෝසුව"
   }
 };

@@ -28,6 +28,19 @@ export function getSavedTheme() {
   }
 }
 
+function updateToggleLabels(selected) {
+  const isSi = document.documentElement.lang === "si";
+  const label = selected === "light"
+    ? (isSi ? "REDLINE අඳුරු තේමාවට මාරු වන්න" : "Switch to REDLINE dark mode")
+    : (isSi ? "SERENE ආලෝක තේමාවට මාරු වන්න" : "Switch to SERENE light mode");
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(selected === "light"));
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
+}
+
 export function setTheme(theme, persist = true) {
   const selected = theme === "light" ? "light" : "dark";
   const x = window.scrollX;
@@ -39,6 +52,8 @@ export function setTheme(theme, persist = true) {
     const active = button.dataset.themeChoice === selected;
     button.setAttribute("aria-pressed", String(active));
   });
+
+  updateToggleLabels(selected);
 
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) {
@@ -64,6 +79,20 @@ export function initTheme() {
     if (button.dataset.themeListenerAttached === "true") return;
     button.dataset.themeListenerAttached = "true";
     button.addEventListener("click", () => setTheme(button.dataset.themeChoice));
+  });
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    if (button.dataset.themeListenerAttached === "true") return;
+    button.dataset.themeListenerAttached = "true";
+    button.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      setTheme(current === "light" ? "dark" : "light");
+    });
+  });
+
+  document.addEventListener("site:languagechange", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    updateToggleLabels(current);
   });
 
   return selected;

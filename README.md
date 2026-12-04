@@ -35,6 +35,8 @@ Before publishing, review these user-supplied values:
 | --- | --- | --- |
 | Portrait cutout | `assets/images/portrait-cutout.webp` | Optional; the initials fallback is intentional while absent |
 | Project preview images | `assets/images/` | Optional; no invented previews are bundled |
+| Favicon | `assets/favicon.svg` (or root `favicon.svg`) | Optional; currently uses an empty data-URI icon |
+| Open Graph cover | `assets/images/og-cover.webp` | Optional; add with `og:image` meta tag when ready |
 | Contact email | `index.html` form `data-mailto-recipient` and direct `mailto:` link | Replace the placeholder before publishing |
 | External form endpoint | `data-external-form-action` on the contact form | Optional; must be a documented HTTPS endpoint |
 | Real GitHub URL | Footer/social links in `index.html` | Add only if a genuine Lasas Dias profile is available |
@@ -78,4 +80,4 @@ To use an external form service instead, set the form's `data-external-form-acti
 
 ## Batch 4 motion and telemetry
 
-`css/motion.css` and `css/responsive.css` add restrained reveal, pointer-polish, and breakpoint refinements. `js/motion.js` loads GSAP and Lenis only as optional CDN enhancements; the site keeps CSS reveal and native scrolling as fallbacks. `js/telemetry.js` shows only project and division counts from local data, active theme/language, and the visitor's local clock. `js/accessibility.js` manages landmark focus support and reduced-motion coordination.
+`css/motion.css` and `css/responsive.css` add restrained reveal, pointer/scroll depth, editorial section markers, and breakpoint refinements. When enabled with a real transparent portrait asset, the hero blends its lower edge into the page with a gradient mask and theme-specific ambient glow; the initials fallback remains unchanged while the asset is absent. `js/motion.js` loads GSAP and Lenis only as optional CDN enhancements; the site keeps CSS reveal and native scrolling as fallbacks. `js/telemetry.js` shows only project and division counts from local data, active theme/language, and the visitor's local clock. `js/accessibility.js` manages landmark focus support and reduced-motion coordination.
