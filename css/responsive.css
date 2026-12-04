@@ -214,3 +214,45 @@ html:lang(si) :is(
 ) {
   transform: scale(0.92);
 }
+
+@media (max-width: 767px) {
+  :is(
+    .language-switcher button,
+    .hero__footer,
+    .hero__portrait-note,
+    .hero__hud-coordinate,
+    .hud-label,
+    .project-card__category,
+    .project-card__index,
+    .project-card__status,
+    .project-card__link,
+    .project-card__pill,
+    .project-card > p.project-card__stack-note,
+    .panel-index,
+    .panel-signoff,
+    .principle__number,
+    .skill-filter,
+    .skill-card__index,
+    .case-study-category,
+    .case-study-section h3,
+    .case-study-links a,
+    .contact-direct,
+    .form-field,
+    .contact-status,
+    .footer-location,
+    .footer-heading,
+    .back-to-top,
+    .brand__name,
+    .section-kicker,
+    .hero__eyebrow,
+    .mobile-menu summary,
+    .mobile-menu__label,
+    .mobile-nav a
+  ) {
+    font-size: max(0.72rem, 11px);
+  }
+
+  .button {
+    font-size: max(0.72rem, 11px);
+  }
+}

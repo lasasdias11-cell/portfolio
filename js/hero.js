@@ -70,7 +70,18 @@ export function initHero() {
   if (!stage || !readout) return;
 
   const compactLayout = window.matchMedia("(max-width: 620px)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   let pointerCoordinates = null;
+  let bounds = null;
+  let pendingFrame = 0;
+  let pendingX = 0;
+  let pendingY = 0;
+  const measure = () => {
+    bounds = stage.getBoundingClientRect();
+  };
+  window.addEventListener("scroll", measure, { passive: true });
+  window.addEventListener("resize", measure);
+  measure();
   const renderCoordinates = () => {
     const language = document.documentElement.lang === "si" ? "si" : "en";
     if (!pointerCoordinates) {
@@ -91,15 +102,22 @@ export function initHero() {
   document.addEventListener("site:languagechange", renderCoordinates);
 
   stage.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || compactLayout.matches) return;
+    if (event.pointerType === "touch" || compactLayout.matches || !finePointer.matches) return;
 
-    const bounds = stage.getBoundingClientRect();
-    pointerCoordinates = {
-      x: Math.round(((event.clientX - bounds.left) / bounds.width) * 100),
-      y: Math.round(((event.clientY - bounds.top) / bounds.height) * 100)
-    };
-    renderCoordinates();
-  });
+    pendingX = event.clientX;
+    pendingY = event.clientY;
+    if (pendingFrame) return;
+    pendingFrame = window.requestAnimationFrame(() => {
+      pendingFrame = 0;
+      const rect = bounds ?? stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerCoordinates = {
+        x: Math.round(((pendingX - rect.left) / rect.width) * 100),
+        y: Math.round(((pendingY - rect.top) / rect.height) * 100)
+      };
+      renderCoordinates();
+    });
+  }, { passive: true });
 
   stage.addEventListener("pointerleave", () => {
     pointerCoordinates = null;

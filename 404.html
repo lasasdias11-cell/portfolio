@@ -4,8 +4,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0A0A0C">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/images/logo-redline.png">
     <title>404 — Lasas Dias</title>
+    <script>
+      (() => {
+        try {
+          const saved = window.localStorage.getItem("redline-serene-theme")
+            ?? window.localStorage.getItem("redline-theme");
+          const theme = saved === "light" || saved === "dark"
+            ? saved
+            : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.dataset.theme = theme;
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) themeColor.content = theme === "light" ? "#F7F7F9" : "#0A0A0C";
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="96x96" href="./assets/images/logo-redline.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -78,12 +97,6 @@
     <script>
       (() => {
         try {
-          const savedTheme = localStorage.getItem("redline-serene-theme");
-          const theme = savedTheme === "light" ? "light" : "dark";
-          document.documentElement.dataset.theme = theme;
-          const themeColor = document.querySelector('meta[name="theme-color"]');
-          if (themeColor) themeColor.content = theme === "light" ? "#F7F7F9" : "#0A0A0C";
-
           if (localStorage.getItem("redline-serene-language") === "si") {
             document.documentElement.lang = "si";
             const code = document.querySelector("[data-404-code]");
@@ -94,7 +107,7 @@
             if (cta) cta.innerHTML = 'PORTFOLIO වෙත ආපසු යන්න <span aria-hidden="true">↗</span>';
           }
         } catch {
-          document.documentElement.dataset.theme = "dark";
+          // Theme is already applied by the render-blocking script in <head>.
         }
       })();
     </script>

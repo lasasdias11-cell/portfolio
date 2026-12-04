@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lasasdias11-cell.github.io/portfolio/sitemap.xml

@@ -4,9 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0A0A0C">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/images/logo-redline.png">
     <meta
       name="description"
-      content="Portfolio of Lasas Dias from Sri Lanka — analytical creative, cybersecurity learner, and web developer building Aironix, Thursday Cricket, and AI Vision 4D."
+      content="Portfolio of Lasas Dias from Sri Lanka — analytical creative and web developer building Aironix, Thursday Cricket, AI Vision 4D."
     >
     <meta
       name="keywords"
@@ -16,25 +18,28 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://lasasdias11-cell.github.io/portfolio/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Lasas Dias — Analytical Creative, Cybersecurity &amp; Web Developer | Sri Lanka">
+    <meta property="og:title" content="Lasas Dias — Analytical Creative &amp; Developer | Sri Lanka">
     <meta
       property="og:description"
-      content="Portfolio of Lasas Dias from Sri Lanka — exploring cybersecurity, creative technology, and digital products including Aironix, Thursday Cricket, and AI Vision 4D."
+      content="Portfolio of Lasas Dias from Sri Lanka — analytical creative and web developer building Aironix, Thursday Cricket, AI Vision 4D."
     >
     <meta property="og:url" content="https://lasasdias11-cell.github.io/portfolio/">
     <meta property="og:site_name" content="Lasas Dias">
-    <meta property="og:image" content="./assets/images/og-cover.webp">
+    <meta property="og:image" content="https://lasasdias11-cell.github.io/portfolio/assets/images/og-cover.png">
+    <meta property="og:image:secure_url" content="https://lasasdias11-cell.github.io/portfolio/assets/images/og-cover.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lasas Dias — Analytical Creative &amp; Web Developer | Sri Lanka">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lasas Dias — Analytical Creative, Cybersecurity &amp; Web Developer | Sri Lanka">
+    <meta name="twitter:title" content="Lasas Dias — Analytical Creative &amp; Developer | Sri Lanka">
     <meta
       name="twitter:description"
-      content="Portfolio of Lasas Dias from Sri Lanka — exploring cybersecurity, creative technology, and digital products including Aironix, Thursday Cricket, and AI Vision 4D."
+      content="Portfolio of Lasas Dias from Sri Lanka — analytical creative and web developer building Aironix, Thursday Cricket, AI Vision 4D."
     >
-    <meta name="twitter:image" content="./assets/images/og-cover.webp">
-    <title>Lasas Dias — Analytical Creative, Cybersecurity &amp; Web Developer | Sri Lanka</title>
+    <meta name="twitter:image" content="https://lasasdias11-cell.github.io/portfolio/assets/images/og-cover.png">
+    <title>Lasas Dias — Analytical Creative &amp; Developer | Sri Lanka</title>
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="96x96" href="./assets/images/logo-redline.png">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -52,6 +57,7 @@
             "@id": "https://lasasdias11-cell.github.io/portfolio/#person",
             "name": "Lasas Dias",
             "url": "https://lasasdias11-cell.github.io/portfolio/",
+            "image": "https://lasasdias11-cell.github.io/portfolio/assets/images/og-cover.webp",
             "sameAs": [
               "https://github.com/lasasdias11-cell"
             ],
@@ -86,6 +92,22 @@
           }
         ]
       }
+    </script>
+    <script>
+      (() => {
+        try {
+          const saved = window.localStorage.getItem("redline-serene-theme")
+            ?? window.localStorage.getItem("redline-theme");
+          const theme = saved === "light" || saved === "dark"
+            ? saved
+            : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.dataset.theme = theme;
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) themeColor.content = theme === "light" ? "#F7F7F9" : "#0A0A0C";
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

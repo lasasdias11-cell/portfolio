@@ -41,7 +41,6 @@ async function loadGsap() {
   return window.gsap ?? null;
 }
 
-const LENS_SIZE = 76;
 const LENS_TEXT_SELECTOR = "p,h1,h2,h3,h4,h5,h6,span,a,button,label,li,strong,em";
 
 function ensureLensFilter() {
@@ -73,10 +72,14 @@ function setupCursorTracker() {
   tracker.dataset.cursorTracker = "";
   tracker.setAttribute("aria-hidden", "true");
   tracker.innerHTML =
-    '<div class="cursor-tracker__glass" aria-hidden="true"></div>' +
-    '<div class="cursor-tracker__layer"></div>';
-  const layer = tracker.querySelector(".cursor-tracker__layer");
+    '<div class="cursor-tracker__fringe" aria-hidden="true"></div>' +
+    '<div class="cursor-tracker__glass" aria-hidden="true"></div>';
   document.body.append(tracker);
+
+  const fringeSupported =
+    CSS.supports("backdrop-filter", "url(#lens-fringe-filter)") ||
+    CSS.supports("-webkit-backdrop-filter", "url(#lens-fringe-filter)");
+  tracker.classList.toggle("has-optical-fringe", fringeSupported);
 
   const redOffset = document.getElementById("lens-fringe-red");
   const cyanOffset = document.getElementById("lens-fringe-cyan");
@@ -87,119 +90,42 @@ function setupCursorTracker() {
   let targetY = -100;
   let currentX = -100;
   let currentY = -100;
+  let lensScale = 1;
+  let lensScaleTarget = 1;
   let visible = false;
   let rafId = 0;
-  let lastClientX = 0;
-  let lastClientY = 0;
-  let pickPending = false;
-  let cloneNode = null;
-  let cloneRect = null;
-  let cloneTarget = null;
   let aberration = 0.8;
   let aberrationTarget = 0.8;
-
-  const clearClone = () => {
-    cloneNode?.remove();
-    cloneNode = null;
-    cloneRect = null;
-    cloneTarget = null;
-  };
-
-  const positionClone = () => {
-    if (!cloneNode || !cloneRect) return;
-    const lensLeft = currentX - LENS_SIZE / 2;
-    const lensTop = currentY - LENS_SIZE / 2;
-    cloneNode.style.left = `${cloneRect.left - lensLeft}px`;
-    cloneNode.style.top = `${cloneRect.top - lensTop}px`;
-  };
-
-  const pickClone = () => {
-    pickPending = false;
-    if (!visible || document.querySelector("dialog[open]")) {
-      clearClone();
-      return;
-    }
-
-    const under = document.elementFromPoint(lastClientX, lastClientY);
-    const target = under?.closest?.(LENS_TEXT_SELECTOR) ?? null;
-    const usable = Boolean(
-      target &&
-      !tracker.contains(target) &&
-      !target.closest("[hidden]") &&
-      target.getClientRects().length
-    );
-
-    if (!usable) {
-      clearClone();
-      aberrationTarget = 0.8;
-      return;
-    }
-
-    if (target === cloneTarget) return;
-    clearClone();
-
-    const rect = target.getBoundingClientRect();
-    if (rect.width < 3 || rect.height < 3) return;
-
-    const clone = target.cloneNode(true);
-    clone.removeAttribute("id");
-    clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
-    clone.classList.add("lens-clone");
-    clone.setAttribute("aria-hidden", "true");
-    clone.style.cssText +=
-      ";position:absolute;margin:0;transform:none;transition:none;pointer-events:none;user-select:none";
-    layer.append(clone);
-
-    cloneNode = clone;
-    cloneTarget = target;
-    cloneRect = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
-    clone.style.width = `${rect.width}px`;
-    clone.style.height = `${rect.height}px`;
-    positionClone();
-    aberrationTarget = 2.4;
-  };
-
-  const schedulePick = () => {
-    pickPending = true;
-    if (!rafId) rafId = window.requestAnimationFrame(tick);
-  };
-
-  let syncScheduled = false;
-  const resync = () => {
-    if (syncScheduled) return;
-    syncScheduled = true;
-    window.requestAnimationFrame(() => {
-      syncScheduled = false;
-      clearClone();
-      schedulePick();
-    });
-  };
+  let lastFringeDx = -1;
 
   const tick = () => {
     currentX += (targetX - currentX) * 0.22;
     currentY += (targetY - currentY) * 0.22;
-    tracker.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-
-    if (cloneNode) positionClone();
+    lensScale += (lensScaleTarget - lensScale) * 0.14;
+    tracker.style.setProperty("--lens-scale", lensScale.toFixed(3));
+    tracker.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scale(var(--lens-scale, 1))`;
 
     aberration += (aberrationTarget - aberration) * 0.09;
-    if (redOffset && cyanOffset && Math.abs(aberrationTarget - aberration) > 0.01) {
-      redOffset.setAttribute("dx", aberration.toFixed(3));
-      cyanOffset.setAttribute("dx", (-aberration).toFixed(3));
+    if (redOffset && cyanOffset && Math.abs(aberration - aberrationTarget) > 0.01) {
+      const dx = aberration.toFixed(3);
+      if (dx !== lastFringeDx) {
+        lastFringeDx = dx;
+        redOffset.setAttribute("dx", dx);
+        cyanOffset.setAttribute("dx", (-aberration).toFixed(3));
+      }
     }
 
     const settled =
       Math.abs(targetX - currentX) <= 0.2 &&
       Math.abs(targetY - currentY) <= 0.2 &&
-      Math.abs(aberrationTarget - aberration) <= 0.01 &&
-      !pickPending;
+      Math.abs(lensScaleTarget - lensScale) <= 0.004 &&
+      Math.abs(aberrationTarget - aberration) <= 0.01;
 
     if (settled) {
       rafId = 0;
       return;
     }
 
-    if (pickPending) pickClone();
     rafId = window.requestAnimationFrame(tick);
   };
 
@@ -207,12 +133,9 @@ function setupCursorTracker() {
     if (event.pointerType === "touch" || !desktopPointer()) {
       tracker.classList.remove("is-visible");
       visible = false;
-      clearClone();
       return;
     }
 
-    lastClientX = event.clientX;
-    lastClientY = event.clientY;
     targetX = event.clientX;
     targetY = event.clientY;
     if (!visible) {
@@ -222,22 +145,24 @@ function setupCursorTracker() {
       tracker.classList.add("is-visible");
     }
 
-    const isInteractive = Boolean(event.target.closest?.(interactiveSelector));
-    tracker.classList.toggle("is-interactive", isInteractive);
+    const target = event.target;
+    const interactive = Boolean(target?.closest?.(interactiveSelector));
+    const overText = Boolean(
+      target?.closest?.(LENS_TEXT_SELECTOR) && !target.closest("dialog[open]")
+    );
 
-    schedulePick();
+    tracker.classList.toggle("is-interactive", interactive);
+    tracker.classList.toggle("is-over-text", overText);
+    lensScaleTarget = interactive ? 1.22 : 1;
+    aberrationTarget = overText ? 2.2 : 0.8;
+
     if (!rafId) rafId = window.requestAnimationFrame(tick);
   }, { passive: true });
 
   document.addEventListener("pointerleave", () => {
     visible = false;
-    tracker.classList.remove("is-visible", "is-interactive");
-    clearClone();
+    tracker.classList.remove("is-visible", "is-interactive", "is-over-text");
   });
-
-  window.addEventListener("scroll", resync, { passive: true });
-  window.addEventListener("resize", resync);
-  document.addEventListener("site:languagechange", clearClone);
 }
 
 function decryptElement(element) {
@@ -429,18 +354,29 @@ function setupHeroParallax(gsap) {
     }
   }
 
-  stage.addEventListener("pointermove", (event) => {
+  stage.addEventListener("pointermove", frameThrottle((event) => {
     if (!desktopPointer()) return;
     const bounds = stage.getBoundingClientRect();
     const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
     const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
     gsap.to(portrait, { x: x * 10, y: y * 7, duration: 0.55, overwrite: "auto" });
     if (display) gsap.to(display, { x: x * -5, y: y * -3, duration: 0.7, overwrite: "auto" });
-  });
+  }), { passive: true });
 
   stage.addEventListener("pointerleave", () => {
     gsap.to([portrait, display].filter(Boolean), { x: 0, y: 0, duration: 0.7, overwrite: "auto" });
   });
+}
+
+function frameThrottle(fn) {
+  let frameId = 0;
+  return (event) => {
+    if (frameId) return;
+    frameId = window.requestAnimationFrame(() => {
+      frameId = 0;
+      fn(event);
+    });
+  };
 }
 
 function setupPointerPolish(gsap) {
@@ -450,12 +386,12 @@ function setupPointerPolish(gsap) {
     if (button.dataset.pointerBound === "true") return;
     button.dataset.pointerBound = "true";
     button.dataset.magnetic = "";
-    button.addEventListener("pointermove", (event) => {
+    button.addEventListener("pointermove", frameThrottle((event) => {
       const bounds = button.getBoundingClientRect();
       const x = event.clientX - bounds.left - bounds.width / 2;
       const y = event.clientY - bounds.top - bounds.height / 2;
       gsap.to(button, { x: x * 0.12, y: y * 0.12, duration: 0.28, overwrite: "auto" });
-    });
+    }), { passive: true });
     button.addEventListener("pointerleave", () => {
       gsap.to(button, { x: 0, y: 0, duration: 0.42, overwrite: "auto" });
     });
@@ -465,7 +401,7 @@ function setupPointerPolish(gsap) {
     if (card.dataset.pointerBound === "true") return;
     card.dataset.pointerBound = "true";
     card.classList.add("is-pointer-active");
-    card.addEventListener("pointermove", (event) => {
+    card.addEventListener("pointermove", frameThrottle((event) => {
       const bounds = card.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -477,7 +413,7 @@ function setupPointerPolish(gsap) {
         overwrite: "auto",
         transformPerspective: 900
       });
-    });
+    }), { passive: true });
     card.addEventListener("pointerleave", () => {
       gsap.to(card, { rotationY: 0, rotationX: 0, y: 0, duration: 0.45, overwrite: "auto" });
     });

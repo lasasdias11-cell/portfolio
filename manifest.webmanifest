@@ -1,0 +1,32 @@
+{
+  "name": "Lasas Dias — Analytical Creative & Web Developer",
+  "short_name": "Lasas Dias",
+  "description": "Portfolio of Lasas Dias from Sri Lanka — analytical creative and web developer building Aironix, Thursday Cricket, and AI Vision 4D.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "background_color": "#0A0A0C",
+  "theme_color": "#0A0A0C",
+  "icons": [
+    {
+      "src": "./assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/images/logo-redline.png",
+      "sizes": "1000x1000",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/images/logo-serene.png",
+      "sizes": "1000x1000",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
