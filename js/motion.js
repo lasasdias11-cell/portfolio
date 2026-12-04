@@ -73,13 +73,9 @@ function setupCursorTracker() {
   tracker.setAttribute("aria-hidden", "true");
   tracker.innerHTML =
     '<div class="cursor-tracker__fringe" aria-hidden="true"></div>' +
-    '<div class="cursor-tracker__glass" aria-hidden="true"></div>';
+    '<div class="cursor-tracker__glass" aria-hidden="true"></div>' +
+    '<div class="cursor-tracker__prism" aria-hidden="true"></div>';
   document.body.append(tracker);
-
-  const fringeSupported =
-    CSS.supports("backdrop-filter", "url(#lens-fringe-filter)") ||
-    CSS.supports("-webkit-backdrop-filter", "url(#lens-fringe-filter)");
-  tracker.classList.toggle("has-optical-fringe", fringeSupported);
 
   const redOffset = document.getElementById("lens-fringe-red");
   const cyanOffset = document.getElementById("lens-fringe-cyan");
@@ -153,7 +149,7 @@ function setupCursorTracker() {
 
     tracker.classList.toggle("is-interactive", interactive);
     tracker.classList.toggle("is-over-text", overText);
-    lensScaleTarget = interactive ? 1.22 : 1;
+    lensScaleTarget = interactive ? 1.24 : 1;
     aberrationTarget = overText ? 2.2 : 0.8;
 
     if (!rafId) rafId = window.requestAnimationFrame(tick);
