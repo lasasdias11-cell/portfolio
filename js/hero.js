@@ -10,11 +10,15 @@ function loadPortrait(slot) {
 
   const markLoaded = () => {
     slot.dataset.portraitState = "loaded";
+    slot.querySelector(".hero__portrait-mark")?.setAttribute("hidden", "");
+    slot.querySelector(".hero__portrait-note")?.setAttribute("hidden", "");
     updatePortraitLabel(slot);
   };
 
   const markFailed = () => {
     if (existingImg) existingImg.remove();
+    slot.querySelector(".hero__portrait-mark")?.removeAttribute("hidden");
+    slot.querySelector(".hero__portrait-note")?.removeAttribute("hidden");
     slot.dataset.portraitState = "unavailable";
   };
 

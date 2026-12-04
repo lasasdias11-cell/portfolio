@@ -8,9 +8,11 @@ import { initTheme } from "./theme.js";
 import { initMotion } from "./motion.js";
 import { initTelemetry } from "./telemetry.js";
 import { initAccessibility } from "./accessibility.js";
+import { initBrandLogos } from "./brand-logo.js";
 
 function bootstrap() {
   initTheme();
+  initBrandLogos();
   initI18n();
   initAccessibility();
   initNavigation();

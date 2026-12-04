@@ -94,6 +94,10 @@ html:lang(si) :is(h1, h2, h3, p:not(.hero__display), a, button, label, li, span)
   letter-spacing: 0;
 }
 
+html:lang(si) {
+  font-size: 90%;
+}
+
 [data-i18n] {
   overflow-wrap: anywhere;
 }
