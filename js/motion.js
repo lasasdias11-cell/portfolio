@@ -447,7 +447,7 @@ function setupScrollProgress() {
   window.addEventListener("resize", onScroll);
 }
 
-const GLITCH_TARGET_SELECTOR = "h2, h3, .desktop-nav a, .mobile-nav a, .button, .hero__display";
+const GLITCH_TARGET_SELECTOR = "h2, h3, .desktop-nav a, .mobile-nav a, .button";
 
 function glitchTextOf(node, isSinhala) {
   if (node.nodeType === Node.TEXT_NODE) return node.textContent;
@@ -482,7 +482,6 @@ function setupMaskedGlitch() {
     attributeFilter: ["lang"]
   });
 
-  const display = document.querySelector(".hero__display");
   let active = null;
 
   const clearActive = () => {
@@ -497,23 +496,7 @@ function setupMaskedGlitch() {
     const x = event.clientX;
     const y = event.clientY;
 
-    if (display) {
-      const bounds = display.getBoundingClientRect();
-      const inside =
-        x >= bounds.left - 60 && x <= bounds.right + 60 &&
-        y >= bounds.top - 60 && y <= bounds.bottom + 60;
-      display.classList.toggle("is-glitching", inside);
-      if (inside) {
-        display.style.setProperty("--glitch-x", `${x - bounds.left}px`);
-        display.style.setProperty("--glitch-y", `${y - bounds.top}px`);
-      } else {
-        display.style.removeProperty("--glitch-x");
-        display.style.removeProperty("--glitch-y");
-      }
-    }
-
     const next = event.target?.closest?.(".glitch-target") ?? null;
-    if (next === display) return clearActive();
     if (next !== active) {
       clearActive();
       active = next;

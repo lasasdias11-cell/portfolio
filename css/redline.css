@@ -1887,11 +1887,15 @@ h2:hover,
   [data-theme="light"] .hero__display {
     background: linear-gradient(
       100deg,
-      rgba(20, 20, 24, 0.26) 0%,
-      rgba(163, 139, 250, 0.2) 38%,
-      rgba(255, 255, 255, 0.4) 62%,
-      rgba(56, 189, 248, 0.16) 100%
+      rgba(30, 30, 46, 0.42) 0%,
+      rgba(99, 102, 241, 0.3) 38%,
+      rgba(167, 139, 250, 0.38) 62%,
+      rgba(71, 85, 105, 0.28) 100%
     );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
 }
 
@@ -1937,18 +1941,6 @@ h2:hover,
   align-items: center;
   justify-content: center;
   text-align: center;
-}
-
-/* The giant wordmark uses a transparent gradient-clipped fill, so the
-   pseudo-layer must set its own visible color. */
-.hero__display.glitch-target::before {
-  color: rgba(230, 25, 46, 0.55);
-  -webkit-text-fill-color: rgba(230, 25, 46, 0.55);
-}
-
-[data-theme="light"] .hero__display.glitch-target::before {
-  color: rgba(20, 20, 24, 0.5);
-  -webkit-text-fill-color: rgba(20, 20, 24, 0.5);
 }
 
 @keyframes glitch-rgb {
