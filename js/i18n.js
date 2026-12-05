@@ -1,9 +1,8 @@
-import { translations } from "../data/translations.js";
+import { ATTR_TEXT } from "./i18n-attrs.js";
 
 const LANGUAGE_KEY = "redline-serene-language";
 const LEGACY_LANGUAGE_KEY = "redline-language";
 
-let originalNodes = null;
 let activeLanguage = "en";
 let fadeTimer = null;
 
@@ -28,70 +27,23 @@ export function getSavedLanguage() {
   return saved === "si" ? "si" : "en";
 }
 
-function getTextNodes(element) {
-  return [...element.childNodes].filter((node) =>
-    node.nodeType === Node.TEXT_NODE && node.nodeValue.trim()
-  );
-}
+function applyAttributes(language) {
+  const dictionary = ATTR_TEXT[language] ?? ATTR_TEXT.en;
 
-function captureOriginalNodes() {
-  if (originalNodes) return originalNodes;
-
-  originalNodes = [...document.querySelectorAll("[data-i18n]")].map((element) => ({
-    element,
-    key: element.dataset.i18n,
-    textNode: getTextNodes(element)[0] ?? null,
-    originalText: getTextNodes(element)[0]?.nodeValue ?? "",
-    attribute: element.dataset.i18nAttr ?? null,
-    originalAttribute: element.dataset.i18nAttr
-      ? element.getAttribute(element.dataset.i18nAttr) ?? ""
-      : ""
-  }));
-
-  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
-    if (!element.dataset.i18nOriginalAriaLabel) {
-      element.dataset.i18nOriginalAriaLabel = element.getAttribute("aria-label") ?? "";
+  document.querySelectorAll("[data-i18n-attr]").forEach((element) => {
+    const key = element.dataset.i18n;
+    const attribute = element.dataset.i18nAttr;
+    const value = dictionary[key];
+    if (attribute && typeof value === "string") {
+      element.setAttribute(attribute, value);
     }
   });
 
-  return originalNodes;
-}
-
-function applyDictionary(language) {
-  const dictionary = translations[language] ?? translations.en;
-
-  captureOriginalNodes().forEach((record) => {
-    const value = dictionary[record.key];
-
-    if (record.attribute) {
-      record.element.setAttribute(
-        record.attribute,
-        typeof value === "string" ? value : record.originalAttribute
-      );
-      return;
-    }
-
-    if (!record.textNode || !record.textNode.isConnected) {
-      const freshNode = getTextNodes(record.element)[0] ?? null;
-      record.textNode = freshNode;
-    }
-    if (!record.textNode) return;
-    if (typeof value !== "string") {
-      record.textNode.nodeValue = record.originalText;
-      return;
-    }
-
-    const match = record.originalText.match(/^(\s*)(.*?)(\s*)$/s);
-    record.textNode.nodeValue =
-      `${match?.[1] ?? ""}${value}${match?.[3] ?? ""}`;
-  });
-
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
-    const key = element.dataset.i18nAriaLabel;
-    const original = element.dataset.i18nOriginalAriaLabel ?? "";
-    element.setAttribute("aria-label", typeof dictionary[key] === "string"
-      ? dictionary[key]
-      : original);
+    const value = dictionary[element.dataset.i18nAriaLabel];
+    if (typeof value === "string") {
+      element.setAttribute("aria-label", value);
+    }
   });
 }
 
@@ -123,7 +75,7 @@ export function setLanguage(language, options = {}) {
       );
     });
 
-    applyDictionary(selected);
+    applyAttributes(selected);
     if (persist) writeStorage(LANGUAGE_KEY, selected);
 
     document.dispatchEvent(new CustomEvent("site:languagechange", {

@@ -1,6 +1,3 @@
-import { projects } from "../data/projects.js";
-import { skillCategories } from "../data/skills.js";
-
 function getLanguageLabel(language) {
   return language === "si" ? "සිං" : "EN";
 }
@@ -17,8 +14,8 @@ export function initTelemetry() {
   const clock = document.querySelector("[data-telemetry-clock]");
   if (!projectCount && !divisionCount && !themeCount && !languageCount && !clock) return;
 
-  if (projectCount) projectCount.textContent = String(projects.length);
-  if (divisionCount) divisionCount.textContent = String(skillCategories.length);
+  if (projectCount) projectCount.textContent = String(document.querySelectorAll(".project-card").length);
+  if (divisionCount) divisionCount.textContent = String(document.querySelectorAll(".skill-card").length);
 
   const updateState = () => {
     const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";

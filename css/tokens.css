@@ -85,12 +85,12 @@ svg {
 [data-language="si"],
 :lang(si) {
   font-family: "Noto Sans Sinhala", var(--font-body);
-  line-height: 1.85;
+  line-height: 1.55;
   letter-spacing: 0;
 }
 
 html:lang(si) :is(h1, h2, h3, p:not(.hero__display), a, button, label, li, span) {
-  line-height: 1.75;
+  line-height: 1.5;
   letter-spacing: 0;
 }
 
@@ -100,6 +100,16 @@ html:lang(si) {
 
 [data-i18n] {
   overflow-wrap: anywhere;
+}
+
+.lang-en,
+.lang-si {
+  display: inline;
+}
+
+html[lang="si"] .lang-en,
+html[lang="en"] .lang-si {
+  display: none;
 }
 
 main {

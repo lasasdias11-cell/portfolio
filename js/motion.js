@@ -168,11 +168,13 @@ function decryptElement(element) {
     element._decryptCancel();
   }
 
-  const original = element.textContent.trim();
+  const isSinhala = document.documentElement.lang === "si";
+  const langTarget = element.querySelector(isSinhala ? ".lang-si" : ".lang-en");
+  const target = langTarget ?? element;
+  const original = target.textContent.trim();
   if (!original) return;
   element._decryptOriginal = original;
-
-  const isSinhala = document.documentElement.lang === "si";
+  element._decryptTarget = target;
   const characters = isSinhala
     ? "අ ආ ක ග ද න ප ස ය ර ල ව ශ හ"
     : "ABCDEFGHIJKLMNOPQRSTUVWXYZ012345";
@@ -188,7 +190,7 @@ function decryptElement(element) {
 
   const cleanup = () => {
     if (rafId) window.cancelAnimationFrame(rafId);
-    element.textContent = original;
+    target.textContent = original;
     element._decryptCancel = null;
   };
   element._decryptCancel = cleanup;
@@ -206,7 +208,7 @@ function decryptElement(element) {
       }
     });
 
-    element.textContent = next;
+    target.textContent = next;
     if (progress < 1) {
       rafId = window.requestAnimationFrame(update);
     } else {
