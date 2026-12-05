@@ -149,7 +149,7 @@ function setupCursorTracker() {
 
     tracker.classList.toggle("is-interactive", interactive);
     tracker.classList.toggle("is-over-text", overText);
-    lensScaleTarget = interactive ? 1.24 : 1;
+    lensScaleTarget = interactive ? 1.4 : 1;
     aberrationTarget = overText ? 2.2 : 0.8;
 
     if (!rafId) rafId = window.requestAnimationFrame(tick);
@@ -447,6 +447,89 @@ function setupScrollProgress() {
   window.addEventListener("resize", onScroll);
 }
 
+const GLITCH_TARGET_SELECTOR = "h2, h3, .desktop-nav a, .mobile-nav a, .button, .hero__display";
+
+function glitchTextOf(node, isSinhala) {
+  if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+  if (node.nodeType !== Node.ELEMENT_NODE || node.hidden) return "";
+  if (node.classList.contains("lang-en")) return isSinhala ? "" : node.textContent;
+  if (node.classList.contains("lang-si")) return isSinhala ? node.textContent : "";
+  let text = "";
+  node.childNodes.forEach((child) => {
+    text += glitchTextOf(child, isSinhala);
+  });
+  return text;
+}
+
+function syncGlitchText() {
+  const isSinhala = document.documentElement.lang === "si";
+  document.querySelectorAll(".glitch-target").forEach((el) => {
+    el.dataset.text = el.classList.contains("hero__display")
+      ? "PORTFOLIO"
+      : glitchTextOf(el, isSinhala).replace(/\s+/g, " ").trim();
+  });
+}
+
+function setupMaskedGlitch() {
+  if (reducedMotion() || !desktopPointer()) return;
+
+  document.querySelectorAll(GLITCH_TARGET_SELECTOR).forEach((el) => {
+    el.classList.add("glitch-target");
+  });
+  syncGlitchText();
+  new MutationObserver(syncGlitchText).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+
+  const display = document.querySelector(".hero__display");
+  let active = null;
+
+  const clearActive = () => {
+    if (!active) return;
+    active.classList.remove("is-glitching");
+    active.style.removeProperty("--glitch-x");
+    active.style.removeProperty("--glitch-y");
+    active = null;
+  };
+
+  const onMove = frameThrottle((event) => {
+    const x = event.clientX;
+    const y = event.clientY;
+
+    if (display) {
+      const bounds = display.getBoundingClientRect();
+      const inside =
+        x >= bounds.left - 60 && x <= bounds.right + 60 &&
+        y >= bounds.top - 60 && y <= bounds.bottom + 60;
+      display.classList.toggle("is-glitching", inside);
+      if (inside) {
+        display.style.setProperty("--glitch-x", `${x - bounds.left}px`);
+        display.style.setProperty("--glitch-y", `${y - bounds.top}px`);
+      } else {
+        display.style.removeProperty("--glitch-x");
+        display.style.removeProperty("--glitch-y");
+      }
+    }
+
+    const next = event.target?.closest?.(".glitch-target") ?? null;
+    if (next === display) return clearActive();
+    if (next !== active) {
+      clearActive();
+      active = next;
+    }
+    if (!active) return;
+
+    const bounds = active.getBoundingClientRect();
+    active.style.setProperty("--glitch-x", `${x - bounds.left}px`);
+    active.style.setProperty("--glitch-y", `${y - bounds.top}px`);
+    active.classList.add("is-glitching");
+  });
+
+  document.addEventListener("pointermove", onMove, { passive: true });
+  document.addEventListener("pointerleave", clearActive);
+}
+
 export async function initMotion() {
   document.documentElement.classList.add("js-enhanced");
   setupFallbackReveals();
@@ -456,6 +539,7 @@ export async function initMotion() {
   if (reducedMotion()) return;
 
   setupCursorTracker();
+  setupMaskedGlitch();
 
   let gsapInstance = null;
   document.addEventListener("site:languagechange", () => {

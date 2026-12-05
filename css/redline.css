@@ -1807,62 +1807,6 @@
   }
 }
 
-/* Chromatic aberration — RGB channel split for hero display text */
-.chromatic-text {
-  text-shadow:
-    -2px 0 0 rgba(255, 0, 60, 0.55),
-    2px 0 0 rgba(0, 229, 255, 0.55);
-}
-
-[data-theme="light"] .chromatic-text {
-  text-shadow:
-    -2px 0 0 rgba(255, 0, 60, 0.4),
-    2px 0 0 rgba(0, 150, 255, 0.4);
-}
-
-@keyframes chromatic-glitch {
-  0%, 88%, 100% {
-    text-shadow:
-      -2px 0 0 rgba(255, 0, 60, 0.55),
-      2px 0 0 rgba(0, 229, 255, 0.55);
-  }
-  90% {
-    text-shadow:
-      -3px 0 0 rgba(255, 0, 60, 0.7),
-      3px 0 0 rgba(0, 229, 255, 0.7);
-  }
-  94% {
-    text-shadow:
-      -1px 0 0 rgba(255, 0, 60, 0.45),
-      1px 0 0 rgba(0, 229, 255, 0.45);
-  }
-}
-
-.hero__display.chromatic-text {
-  animation: chromatic-glitch 7s steps(1, end) infinite;
-}
-
-[data-theme="light"] .hero__display.chromatic-text {
-  animation-name: chromatic-glitch-light;
-}
-
-@keyframes chromatic-glitch-light {
-  0%, 88%, 100% {
-    text-shadow:
-      -2px 0 0 rgba(255, 0, 60, 0.4),
-      2px 0 0 rgba(0, 150, 255, 0.4);
-  }
-  90% {
-    text-shadow:
-      -3px 0 0 rgba(255, 0, 60, 0.55),
-      3px 0 0 rgba(0, 150, 255, 0.55);
-  }
-  94% {
-    text-shadow:
-      -1px 0 0 rgba(255, 0, 60, 0.3),
-      1px 0 0 rgba(0, 150, 255, 0.3);
-  }
-}
 
 /* Portrait chromatic split via drop-shadow channels */
 .hero__portrait-image {
@@ -1877,4 +1821,214 @@
     drop-shadow(-2px 0 0 rgba(255, 0, 60, 0.35))
     drop-shadow(2px 0 0 rgba(0, 150, 255, 0.35))
     drop-shadow(0 18px 34px rgba(35, 29, 46, 0.16));
+}
+
+/* Hover zoom — smooth scale on headings, nav links, and buttons.
+   Uses the individual `scale` property so it never clobbers
+   GSAP-driven `transform` animations (magnetic buttons, parallax, reveals). */
+h1,
+h2,
+.desktop-nav a,
+.mobile-nav a,
+.button,
+.skill-filter,
+.project-card__inspect {
+  transition:
+    scale 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+h1:hover,
+h2:hover,
+.desktop-nav a:hover,
+.mobile-nav a:hover,
+.button:hover,
+.skill-filter:hover,
+.project-card__inspect:hover {
+  scale: 1.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1:hover,
+  h2:hover,
+  .desktop-nav a:hover,
+  .mobile-nav a:hover,
+  .button:hover,
+  .skill-filter:hover,
+  .project-card__inspect:hover {
+    scale: none;
+  }
+}
+
+/* Giant PORTFOLIO wordmark — gradient-clipped fill + soft blur.
+   Mask fade (bottom), GSAP scroll parallax, and the masked cursor-glitch
+   layer are all preserved; the gradient replaces the flat faint fill. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero__display {
+    background: linear-gradient(
+      100deg,
+      rgba(230, 25, 46, 0.4) 0%,
+      rgba(255, 42, 60, 0.24) 32%,
+      rgba(255, 255, 255, 0.11) 58%,
+      rgba(0, 229, 255, 0.13) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: blur(1.4px);
+  }
+
+  [data-theme="light"] .hero__display {
+    background: linear-gradient(
+      100deg,
+      rgba(20, 20, 24, 0.26) 0%,
+      rgba(163, 139, 250, 0.2) 38%,
+      rgba(255, 255, 255, 0.4) 62%,
+      rgba(56, 189, 248, 0.16) 100%
+    );
+  }
+}
+
+/* Masked spotlight glitch — a duplicate text layer (::before) is revealed
+   ONLY inside a ~40px circle that tracks the cursor via --glitch-x/--glitch-y
+   (element-relative px, set by js/motion.js). The original text stays crisp. */
+.glitch-target {
+  position: relative;
+}
+
+.glitch-target::before {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  overflow: hidden;
+  color: inherit;
+  content: attr(data-text);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle 20px at var(--glitch-x, -999px) var(--glitch-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.85) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 20px at var(--glitch-x, -999px) var(--glitch-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.85) 55%,
+    transparent 100%
+  );
+  animation: glitch-rgb 0.45s infinite linear alternate;
+  animation-play-state: paused;
+  z-index: 1;
+}
+
+.glitch-target.is-glitching::before {
+  animation-play-state: running;
+}
+
+/* Flex-centered buttons need their pseudo-text centered the same way */
+.button.glitch-target::before {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* The giant wordmark uses a transparent gradient-clipped fill, so the
+   pseudo-layer must set its own visible color. */
+.hero__display.glitch-target::before {
+  color: rgba(230, 25, 46, 0.55);
+  -webkit-text-fill-color: rgba(230, 25, 46, 0.55);
+}
+
+[data-theme="light"] .hero__display.glitch-target::before {
+  color: rgba(20, 20, 24, 0.5);
+  -webkit-text-fill-color: rgba(20, 20, 24, 0.5);
+}
+
+@keyframes glitch-rgb {
+  0% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.8),
+      -2px 0 0 rgba(0, 255, 255, 0.8);
+    clip-path: inset(12% 0 74% 0);
+  }
+  20% {
+    text-shadow:
+      -2px 0 0 rgba(255, 0, 60, 0.8),
+      2px 0 0 rgba(0, 255, 255, 0.8);
+    clip-path: inset(58% 0 22% 0);
+  }
+  40% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.8),
+      -2px 0 0 rgba(0, 255, 255, 0.8);
+    clip-path: inset(32% 0 48% 0);
+  }
+  60% {
+    text-shadow:
+      -2px 0 0 rgba(255, 0, 60, 0.8),
+      2px 0 0 rgba(0, 255, 255, 0.8);
+    clip-path: inset(74% 0 8% 0);
+  }
+  80% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.8),
+      -2px 0 0 rgba(0, 255, 255, 0.8);
+    clip-path: inset(6% 0 82% 0);
+  }
+  100% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.8),
+      -2px 0 0 rgba(0, 255, 255, 0.8);
+    clip-path: inset(12% 0 74% 0);
+  }
+}
+
+@keyframes glitch-rgb-light {
+  0% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.55),
+      -2px 0 0 rgba(0, 150, 255, 0.55);
+    clip-path: inset(12% 0 74% 0);
+  }
+  20% {
+    text-shadow:
+      -2px 0 0 rgba(255, 0, 60, 0.55),
+      2px 0 0 rgba(0, 150, 255, 0.55);
+    clip-path: inset(58% 0 22% 0);
+  }
+  40% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.55),
+      -2px 0 0 rgba(0, 150, 255, 0.55);
+    clip-path: inset(32% 0 48% 0);
+  }
+  60% {
+    text-shadow:
+      -2px 0 0 rgba(255, 0, 60, 0.55),
+      2px 0 0 rgba(0, 150, 255, 0.55);
+    clip-path: inset(74% 0 8% 0);
+  }
+  80% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.55),
+      -2px 0 0 rgba(0, 150, 255, 0.55);
+    clip-path: inset(6% 0 82% 0);
+  }
+  100% {
+    text-shadow:
+      2px 0 0 rgba(255, 0, 60, 0.55),
+      -2px 0 0 rgba(0, 150, 255, 0.55);
+    clip-path: inset(12% 0 74% 0);
+  }
+}
+
+[data-theme="light"] .glitch-target::before {
+  animation-name: glitch-rgb-light;
 }
