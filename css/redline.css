@@ -231,6 +231,7 @@
   justify-content: space-between;
   overflow: hidden;
   padding-block: clamp(1.5rem, 4vw, 3rem) 1.35rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
   isolation: isolate;
 }
 
@@ -279,7 +280,7 @@
 .hero__display {
   position: absolute;
   z-index: -1;
-  top: 7%;
+  top: 45%;
   left: 1%;
   margin: 0;
   font-family: var(--font-display);
@@ -1426,7 +1427,7 @@
   }
 
   .hero__display {
-    top: 13%;
+    top: 40%;
     font-size: clamp(7rem, 23vw, 14rem);
   }
 
@@ -1516,9 +1517,9 @@
   }
 
   .hero__display {
-    top: 13%;
+    top: 36%;
     left: 50%;
-    transform: translateX(-50%);
+    translate: -50% 0;
     font-size: clamp(5.2rem, 25vw, 9rem);
   }
 
@@ -1897,7 +1898,7 @@ h2:hover,
 /* Masked spotlight glitch — a duplicate text layer (::before) is revealed
    ONLY inside a ~40px circle that tracks the cursor via --glitch-x/--glitch-y
    (element-relative px, set by js/motion.js). The original text stays crisp. */
-.glitch-target {
+.glitch-target:not(.hero__display) {
   position: relative;
 }
 
@@ -1905,7 +1906,6 @@ h2:hover,
   position: absolute;
   inset: 0;
   padding: inherit;
-  overflow: hidden;
   color: inherit;
   content: attr(data-text);
   pointer-events: none;
@@ -1954,39 +1954,39 @@ h2:hover,
 @keyframes glitch-rgb {
   0% {
     text-shadow:
-      2px 0 0 rgba(255, 0, 60, 0.8),
-      -2px 0 0 rgba(0, 255, 255, 0.8);
-    clip-path: inset(12% 0 74% 0);
+      3px 0 0 rgba(255, 0, 60, 0.8),
+      -3px 0 0 rgba(0, 255, 255, 0.8);
+    translate: 0 0;
   }
   20% {
     text-shadow:
-      -2px 0 0 rgba(255, 0, 60, 0.8),
-      2px 0 0 rgba(0, 255, 255, 0.8);
-    clip-path: inset(58% 0 22% 0);
+      -3px 0 0 rgba(255, 0, 60, 0.8),
+      3px 0 0 rgba(0, 255, 255, 0.8);
+    translate: -1px 1px;
   }
   40% {
     text-shadow:
-      2px 0 0 rgba(255, 0, 60, 0.8),
-      -2px 0 0 rgba(0, 255, 255, 0.8);
-    clip-path: inset(32% 0 48% 0);
+      3px 0 0 rgba(255, 0, 60, 0.8),
+      -3px 0 0 rgba(0, 255, 255, 0.8);
+    translate: 1px -1px;
   }
   60% {
     text-shadow:
-      -2px 0 0 rgba(255, 0, 60, 0.8),
-      2px 0 0 rgba(0, 255, 255, 0.8);
-    clip-path: inset(74% 0 8% 0);
+      -3px 0 0 rgba(255, 0, 60, 0.8),
+      3px 0 0 rgba(0, 255, 255, 0.8);
+    translate: -1px 0;
   }
   80% {
     text-shadow:
-      2px 0 0 rgba(255, 0, 60, 0.8),
-      -2px 0 0 rgba(0, 255, 255, 0.8);
-    clip-path: inset(6% 0 82% 0);
+      3px 0 0 rgba(255, 0, 60, 0.8),
+      -3px 0 0 rgba(0, 255, 255, 0.8);
+    translate: 1px 0;
   }
   100% {
     text-shadow:
-      2px 0 0 rgba(255, 0, 60, 0.8),
-      -2px 0 0 rgba(0, 255, 255, 0.8);
-    clip-path: inset(12% 0 74% 0);
+      3px 0 0 rgba(255, 0, 60, 0.8),
+      -3px 0 0 rgba(0, 255, 255, 0.8);
+    translate: 0 0;
   }
 }
 
@@ -1995,37 +1995,37 @@ h2:hover,
     text-shadow:
       2px 0 0 rgba(255, 0, 60, 0.55),
       -2px 0 0 rgba(0, 150, 255, 0.55);
-    clip-path: inset(12% 0 74% 0);
+    translate: 0 0;
   }
   20% {
     text-shadow:
       -2px 0 0 rgba(255, 0, 60, 0.55),
       2px 0 0 rgba(0, 150, 255, 0.55);
-    clip-path: inset(58% 0 22% 0);
+    translate: -1px 1px;
   }
   40% {
     text-shadow:
       2px 0 0 rgba(255, 0, 60, 0.55),
       -2px 0 0 rgba(0, 150, 255, 0.55);
-    clip-path: inset(32% 0 48% 0);
+    translate: 1px -1px;
   }
   60% {
     text-shadow:
       -2px 0 0 rgba(255, 0, 60, 0.55),
       2px 0 0 rgba(0, 150, 255, 0.55);
-    clip-path: inset(74% 0 8% 0);
+    translate: -1px 0;
   }
   80% {
     text-shadow:
       2px 0 0 rgba(255, 0, 60, 0.55),
       -2px 0 0 rgba(0, 150, 255, 0.55);
-    clip-path: inset(6% 0 82% 0);
+    translate: 1px 0;
   }
   100% {
     text-shadow:
       2px 0 0 rgba(255, 0, 60, 0.55),
       -2px 0 0 rgba(0, 150, 255, 0.55);
-    clip-path: inset(12% 0 74% 0);
+    translate: 0 0;
   }
 }
 

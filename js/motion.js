@@ -530,11 +530,98 @@ function setupMaskedGlitch() {
   document.addEventListener("pointerleave", clearActive);
 }
 
+function splitHeadingWords(heading) {
+  const langSpans = heading.querySelectorAll(".lang-en, .lang-si");
+  const targets = langSpans.length ? [...langSpans] : [heading];
+
+  targets.forEach((span) => {
+    const words = span.textContent.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    span.textContent = "";
+    words.forEach((word, index) => {
+      const mask = document.createElement("span");
+      mask.className = "tw";
+      const inner = document.createElement("span");
+      inner.className = "tw-in";
+      inner.textContent = word;
+      mask.append(inner);
+      span.append(mask);
+      if (index < words.length - 1) span.append(document.createTextNode(" "));
+    });
+  });
+}
+
+function setupTextSplit(gsap) {
+  const ScrollTrigger = window.ScrollTrigger;
+  if (!gsap || !ScrollTrigger) return;
+
+  const headings = gsap.utils.toArray(".section-heading h2, .contact-copy h2");
+  headings.forEach(splitHeadingWords);
+
+  headings.forEach((el) => {
+    const words = el.querySelectorAll(".tw-in");
+    if (!words.length) return;
+    gsap.fromTo(
+      words,
+      { yPercent: 115, filter: "blur(8px)", opacity: 0.001 },
+      {
+        yPercent: 0,
+        filter: "blur(0px)",
+        opacity: 1,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.055,
+        scrollTrigger: {
+          trigger: el,
+          start: "top 86%",
+          end: "top 55%",
+          scrub: 0.7
+        }
+      }
+    );
+  });
+
+  if (desktopPointer()) {
+    const about = document.querySelector("#about");
+    if (about) {
+      ScrollTrigger.create({
+        trigger: about,
+        start: "top 70px",
+        end: "+=55%",
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1
+      });
+    }
+  }
+}
+
+function setupRipples() {
+  if (reducedMotion()) return;
+
+  document.addEventListener("click", (event) => {
+    const button = event.target?.closest?.(".button");
+    if (!button) return;
+
+    const rect = button.getBoundingClientRect();
+    const diameter = Math.max(rect.width, rect.height) * 1.1;
+    const ripple = document.createElement("span");
+    ripple.className = "ripple";
+    ripple.style.width = `${diameter}px`;
+    ripple.style.height = `${diameter}px`;
+    ripple.style.left = `${event.clientX - rect.left - diameter / 2}px`;
+    ripple.style.top = `${event.clientY - rect.top - diameter / 2}px`;
+    button.append(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  });
+}
+
 export async function initMotion() {
   document.documentElement.classList.add("js-enhanced");
   setupFallbackReveals();
   setupDecrypts();
   setupScrollProgress();
+  setupRipples();
 
   if (reducedMotion()) return;
 
@@ -553,6 +640,7 @@ export async function initMotion() {
   if (!gsapInstance) return;
 
   setupGsapReveals(gsapInstance);
+  setupTextSplit(gsapInstance);
   setupHeroParallax(gsapInstance);
   setupPointerPolish(gsapInstance);
 }

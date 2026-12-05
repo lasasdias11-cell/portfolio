@@ -9,6 +9,8 @@ import { initMotion } from "./motion.js";
 import { initTelemetry } from "./telemetry.js";
 import { initAccessibility } from "./accessibility.js";
 import { initBrandLogos } from "./brand-logo.js";
+import { initScene3D } from "./scene3d.js";
+import { initLottieHero } from "./lottie-hero.js";
 
 function bootstrap() {
   initTheme();
@@ -21,6 +23,8 @@ function bootstrap() {
   initProjects();
   initContact();
   initTelemetry();
+  void initScene3D();
+  void initLottieHero();
   void initMotion();
 }
 
