@@ -1,49 +1,28 @@
-const PREVIEW_CANDIDATES = (id) => [
-  `./assets/images/${id}.webp`,
-  `./assets/images/${id}.png`,
-  `./assets/images/${id}.jpg`
-];
-
-const previewCache = new Map();
-
-function probeImage(url) {
-  return new Promise((resolve) => {
-    const image = new Image();
-    image.onload = () => resolve(url);
-    image.onerror = () => resolve(null);
-    image.src = url;
-  });
-}
-
-async function resolvePreview(id) {
-  if (previewCache.has(id)) return previewCache.get(id);
-  let found = null;
-  for (const url of PREVIEW_CANDIDATES(id)) {
-    found = await probeImage(url);
-    if (found) break;
-  }
-  previewCache.set(id, found);
-  return found;
-}
+// Project card preview images. Add an entry here ONLY after uploading the
+// matching file to assets/images/ — probing for missing files generates 404s.
+// Convention: "<project-id>": "./assets/images/<project-id>.webp"
+const PROJECT_PREVIEWS = {
+  // "ai-vision-4d": "./assets/images/ai-vision-4d.webp",
+  // "thursday-cricket": "./assets/images/thursday-cricket.webp",
+  // "aironix": "./assets/images/aironix.webp"
+};
 
 function enhanceProjectPreviews(grid) {
   grid.querySelectorAll("[data-project-id]").forEach((card) => {
     const id = card.dataset.projectId;
+    const url = PROJECT_PREVIEWS[id];
     const visual = card.querySelector(".project-card__visual");
-    if (!id || !visual || visual.querySelector(".project-card__preview")) return;
+    if (!id || !url || !visual || visual.querySelector(".project-card__preview")) return;
 
-    void resolvePreview(id).then((url) => {
-      if (!url || !card.isConnected) return;
-      const image = document.createElement("img");
-      image.className = "project-card__preview";
-      image.src = url;
-      image.alt = "";
-      image.setAttribute("aria-hidden", "true");
-      image.loading = "lazy";
-      image.decoding = "async";
-      visual.prepend(image);
-      visual.classList.add("has-preview");
-    });
+    const image = document.createElement("img");
+    image.className = "project-card__preview";
+    image.src = url;
+    image.alt = "";
+    image.setAttribute("aria-hidden", "true");
+    image.loading = "lazy";
+    image.decoding = "async";
+    visual.prepend(image);
+    visual.classList.add("has-preview");
   });
 }
 

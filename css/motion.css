@@ -27,8 +27,9 @@
 .hero__copy,
 .hero__topline,
 .hero__footer,
+.hero__hud,
 .interface-telemetry {
-  will-change: auto;
+  will-change: transform;
 }
 
 .button,
@@ -80,7 +81,7 @@
 .cursor-tracker {
   --lens-scale: 1;
   position: fixed;
-  z-index: 40;
+  z-index: 999999;
   top: 0;
   left: 0;
   width: 28px;
@@ -100,7 +101,7 @@
 }
 
 .cursor-tracker.is-visible {
-  opacity: 0.96;
+  opacity: 1;
 }
 
 .cursor-tracker.is-interactive {
@@ -258,7 +259,7 @@
   will-change: transform;
 }
 
-@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), (max-width: 767px) {
+@media (prefers-reduced-motion: reduce), (hover: none) {
   .cursor-tracker {
     display: none !important;
   }
@@ -399,6 +400,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  will-change: transform;
 }
 
 
@@ -462,8 +464,6 @@
   text-shadow: none !important;
 }
 
-.low-perf .hero__webgl,
-.low-perf .cursor-tracker,
 .low-perf .hero__portrait-wrap::before {
   display: none !important;
 }
