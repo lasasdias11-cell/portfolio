@@ -2003,6 +2003,8 @@ function collectAssemblyGroups() {
   const groups = [
     [
       document.querySelector(".hero h1"),
+      document.querySelector(".hero__description"),
+      document.querySelector(".hero__actions"),
       document.querySelector(".hero__portrait-wrap"),
       document.querySelector(".hero__hud--left"),
       document.querySelector(".hero__hud--right")
@@ -2195,7 +2197,7 @@ async function initPreloader() {
       stopAll();
       cleanupDom();
     }
-  }, 12000);
+  }, 15000);
 
   const gsap = await waitForGsap();
   if (!gsap || done) {
@@ -2346,39 +2348,47 @@ async function initPreloader() {
         return star;
       });
 
-      // 1. Fly 6 builder stars from center to corners/edges
+      // Strict sequential assembly per element:
+      //   fly (0→~1.7s) → border draw (~0.75→1.5s) → materialize (1.45→1.9s)
+      //   → stars+border fade (1.95→2.35s). Nothing overlaps out of order.
       master.to(elStars, {
         x: (i) => elStars[i].tx,
         y: (i) => elStars[i].ty,
         alpha: 1,
-        duration: 1.6,
-        ease: "power3.out",
-        stagger: 0.2
+        duration: 1.1,
+        ease: "power2.out",
+        stagger: 0.12
       }, startAt);
 
-      // 2. Draw rounded-rect border as stars reach corners
       master.to(borderObj, {
         progress: 1,
-        duration: 0.9,
+        duration: 0.75,
         ease: "power2.inOut"
-      }, startAt + 0.7);
+      }, startAt + 0.75);
 
-      // 3. Materialize element while builder stars & border fade out
       master.to(el, {
         opacity: 1,
         scale: 1,
-        duration: 0.5,
+        duration: 0.45,
         ease: "power2.out"
-      }, startAt + 0.6);
+      }, startAt + 1.45);
 
       master.to([...elStars, borderObj], {
         alpha: 0,
         duration: 0.4,
         ease: "power2.out"
-      }, startAt + 0.75);
+      }, startAt + 1.95);
     });
 
-    cursorTime += Math.min(0.75, 0.4 + group.length * 0.1);
+    // On-screen groups need room for the full ~2.4s per-element sequence;
+    // off-screen groups only run a quick opacity materialization.
+    const groupVisible = group.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.bottom > -40 && r.top < vh + 40;
+    });
+    cursorTime += groupVisible
+      ? group.length * 0.3 + 2.6
+      : group.length * 0.15 + 0.5;
   });
 
   window.addEventListener("pagehide", () => {
@@ -2555,44 +2565,46 @@ async function initScrollStarAssembly() {
     // materializes on top of it (text is never drawn with particles).
     gsap.set(el, { opacity: 0, scale: 0.96 });
 
-    // Stars fly from the last pointer position (or screen center) to the
-    // element's edges while the rounded-rect border draws itself.
-    gsap.to(elStars, {
+    // Strict sequential timeline: stars fly → border draws as they land →
+    // element materializes → stars + border fade. Nothing out of order.
+    const tl = gsap.timeline();
+    tl.to(elStars, {
       x: (i) => elStars[i].tx,
       y: (i) => elStars[i].ty,
       alpha: 1,
-      duration: 1.4,
-      ease: "power3.out",
-      stagger: 0.18
-    });
-    gsap.to(border, {
-      progress: 1,
       duration: 0.9,
-      ease: "power2.inOut",
-      delay: 0.6
-    });
-    // Materialize: fade + settle the real element once the border is drawn.
-    gsap.to(el, {
-      opacity: 1,
-      scale: 1,
-      duration: 0.55,
       ease: "power2.out",
-      delay: 1.25,
-      onComplete: () => gsap.set(el, { clearProps: "transform" })
-    });
-    // Fade stars + border out once the element has materialized.
-    gsap.to([...elStars, border], {
-      alpha: 0,
-      duration: 0.5,
-      ease: "power2.out",
-      delay: 1.95
-    });
+      stagger: 0.07
+    })
+      .to(border, {
+        progress: 1,
+        duration: 0.65,
+        ease: "power2.inOut"
+      }, "-=0.3")
+      .to(el, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.45,
+        ease: "power2.out",
+        onComplete: () => gsap.set(el, { clearProps: "transform" })
+      }, "-=0.1")
+      .to([...elStars, border], {
+        alpha: 0,
+        duration: 0.35,
+        ease: "power2.out"
+      }, "+=0.2");
 
+    el._starAnim = { tl, border, stars: elStars };
     ensureLoop();
   };
 
   const reset = (el) => {
-    // De-materialize the element alongside the border/stars reversal.
+    // Kill any in-flight assembly, then de-materialize element + border.
+    if (el._starAnim) {
+      el._starAnim.tl.kill();
+      gsap.to(el._starAnim.stars, { alpha: 0, duration: 0.3, ease: "power2.out" });
+      el._starAnim = null;
+    }
     gsap.to(el, {
       opacity: 0,
       scale: 0.96,
