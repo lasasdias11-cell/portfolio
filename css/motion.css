@@ -403,25 +403,140 @@
 
 
 
-/* Lottie hero accent — radar sweep, anchored low in the hero's right gutter
-   so it stays clear of the copy, portrait, HUD chips, and footer bar. */
-.hero__lottie {
+/* ── Low-performance mode ──────────────────────────────────────────────
+   js/performance.js toggles <html class="low-perf">. Solid opaque glass,
+   no blurs/shadows/glows, near-instant transitions, heavy layers hidden. */
+.low-perf *,
+.low-perf *::before,
+.low-perf *::after {
+  transition-duration: 0.1s !important;
+  animation-duration: 0.1s !important;
+  animation-iteration-count: 1 !important;
+}
+
+.low-perf {
+  --glass-blur: none;
+  --glass-blur-hover: none;
+}
+
+[data-theme="dark"].low-perf {
+  --glass-bg: #111115;
+  --glass-input-bg: #0b0b0f;
+  --header-glass: #0a0a0c;
+}
+
+[data-theme="light"].low-perf {
+  --glass-bg: #f0f0f3;
+  --glass-input-bg: #ffffff;
+  --header-glass: #f7f7f9;
+}
+
+.low-perf .site-header,
+.low-perf .interface-telemetry,
+.low-perf .form-control {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.low-perf :is(
+  .site-header,
+  .footer-glass,
+  .hero__hud,
+  .mindset-panel,
+  .skill-card,
+  .project-card,
+  .contact-form,
+  .interface-telemetry,
+  .case-study-dialog,
+  .button,
+  .theme-toggle,
+  .language-switcher,
+  .mobile-menu summary,
+  .mobile-nav,
+  .form-control
+) {
+  box-shadow: none !important;
+}
+
+.low-perf * {
+  text-shadow: none !important;
+}
+
+.low-perf .hero__webgl,
+.low-perf .cursor-tracker,
+.low-perf .hero__portrait-wrap::before {
+  display: none !important;
+}
+
+.low-perf .case-study-dialog::backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.low-perf .glitch-target::before {
+  content: none !important;
+}
+
+/* Footer low-performance toggle */
+.perf-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.perf-toggle input {
   position: absolute;
-  z-index: 0;
-  right: clamp(0.75rem, 3vw, 2.5rem);
-  bottom: clamp(4.5rem, 11vw, 7rem);
-  width: 64px;
-  height: 64px;
-  opacity: 0.55;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
   pointer-events: none;
 }
 
-.hero__lottie:not([data-lottie-ready]) {
-  display: none;
+.perf-toggle__track {
+  position: relative;
+  width: 2rem;
+  height: 1.05rem;
+  flex: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
-@media (max-width: 767px) {
-  .hero__lottie {
-    display: none;
-  }
+.perf-toggle__thumb {
+  position: absolute;
+  top: 50%;
+  left: 0.15rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transform: translateY(-50%);
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.perf-toggle input:checked + .perf-toggle__track {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.perf-toggle input:checked + .perf-toggle__track .perf-toggle__thumb {
+  background: var(--accent-contrast);
+  transform: translate(0.95rem, -50%);
+}
+
+.perf-toggle input:focus-visible + .perf-toggle__track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.perf-toggle:hover .perf-toggle__label {
+  color: var(--text-secondary);
 }

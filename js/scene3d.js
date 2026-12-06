@@ -22,7 +22,7 @@ async function loadThree() {
 }
 
 export async function initScene3D() {
-  if (reducedMotion() || !desktopPointer()) return;
+  if (reducedMotion() || !desktopPointer() || document.documentElement.classList.contains("low-perf")) return;
 
   const host = document.querySelector(".hero");
   if (!host || host.querySelector(".hero__webgl")) return;
@@ -149,7 +149,7 @@ export async function initScene3D() {
   let lastTime = 0;
   const tick = (time) => {
     rafId = 0;
-    if (!visible || document.hidden) {
+    if (!visible || document.hidden || document.documentElement.classList.contains("low-perf")) {
       lastTime = 0;
       return;
     }
@@ -178,6 +178,11 @@ export async function initScene3D() {
   };
 
   rafId = requestAnimationFrame(tick);
+
+  document.addEventListener("site:lowperfchange", (event) => {
+    if (event.detail?.enabled || !visible || document.hidden || rafId) return;
+    rafId = requestAnimationFrame(tick);
+  });
 
   window.addEventListener("pagehide", () => {
     cancelAnimationFrame(rafId);

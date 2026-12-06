@@ -1,5 +1,7 @@
 const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-const desktopPointer = () => window.matchMedia?.("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches ?? false;
+const desktopPointer = () =>
+  !document.documentElement.classList.contains("low-perf") &&
+  (window.matchMedia?.("(hover: hover) and (pointer: fine) and (min-width: 768px)").matches ?? false);
 
 function loadScript(url) {
   return new Promise((resolve) => {
@@ -330,6 +332,17 @@ function setupGsapReveals(gsap) {
 
   const runReveals = () => {
     startAmbientHudFloat(gsap);
+
+    if (document.documentElement.classList.contains("low-perf")) {
+      document
+        .querySelectorAll("[data-reveal], .skill-card, .project-card, .mindset-panel, .principle, .section-heading, .contact-copy, .contact-form")
+        .forEach((target) => {
+          target.removeAttribute("data-reveal");
+          target.classList.add("is-revealed");
+          gsap.set(target, { clearProps: "all" });
+        });
+      return;
+    }
 
     if (!window.ScrollTrigger) return;
 
@@ -665,7 +678,7 @@ function syncGlitchText() {
 }
 
 function setupMaskedGlitch() {
-  if (reducedMotion() || !desktopPointer()) return;
+  if (reducedMotion()) return;
 
   document.querySelectorAll(GLITCH_TARGET_SELECTOR).forEach((el) => {
     el.classList.add("glitch-target");
@@ -687,6 +700,7 @@ function setupMaskedGlitch() {
   };
 
   const onMove = frameThrottle((event) => {
+    if (event.pointerType === "touch") return;
     const x = event.clientX;
     const y = event.clientY;
 
@@ -703,8 +717,30 @@ function setupMaskedGlitch() {
     active.classList.add("is-glitching");
   });
 
-  document.addEventListener("pointermove", onMove, { passive: true });
-  document.addEventListener("pointerleave", clearActive);
+  if (desktopPointer()) {
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", clearActive);
+  } else {
+    let tapTimer = 0;
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (event.pointerType !== "touch") return;
+        const el = event.target?.closest?.(".glitch-target") ?? null;
+        window.clearTimeout(tapTimer);
+        if (!el) {
+          clearActive();
+          return;
+        }
+        const bounds = el.getBoundingClientRect();
+        el.style.setProperty("--glitch-x", `${event.clientX - bounds.left}px`);
+        el.style.setProperty("--glitch-y", `${event.clientY - bounds.top}px`);
+        el.classList.add("is-glitching");
+        tapTimer = window.setTimeout(() => el.classList.remove("is-glitching"), 380);
+      },
+      { passive: true }
+    );
+  }
 }
 
 function splitHeadingWords(heading) {
@@ -800,6 +836,23 @@ export async function initMotion() {
   setupDecrypts();
   setupScrollProgress();
   setupRipples();
+
+  // Live low-performance switch: kill scroll effects, reveal everything,
+  // and drop the custom cursor without a reload.
+  document.addEventListener("site:lowperfchange", (event) => {
+    if (!event.detail?.enabled) return;
+    window.ScrollTrigger?.getAll().forEach((trigger) => trigger.kill());
+    const gsapApi = window.gsap;
+    document
+      .querySelectorAll("[data-reveal], .skill-card, .project-card, .mindset-panel, .principle, .section-heading, .contact-copy, .contact-form")
+      .forEach((target) => {
+        target.removeAttribute("data-reveal");
+        target.classList.add("is-revealed");
+        gsapApi?.set(target, { clearProps: "all" });
+      });
+    document.querySelector(".cursor-tracker")?.remove();
+    document.querySelector(".hero__webgl")?.classList.add("is-disabled");
+  });
 
   if (reducedMotion()) return;
 

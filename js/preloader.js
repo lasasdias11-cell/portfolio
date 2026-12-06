@@ -113,7 +113,7 @@ export async function initPreloader() {
     document.dispatchEvent(new CustomEvent("site:warpcomplete"));
   };
 
-  if (!ENABLE_WARP_ANIMATION || reducedMotion()) {
+  if (!ENABLE_WARP_ANIMATION || reducedMotion() || document.documentElement.classList.contains("low-perf")) {
     cleanupDom();
     return;
   }
@@ -174,9 +174,13 @@ export async function initPreloader() {
   const accentRgb = () => (isLight() ? "119, 107, 137" : "230, 25, 46");
   const secondaryRgb = () => (isLight() ? "167, 139, 250" : "167, 139, 250");
 
-  // Phase 1 Core Stars (26 Gemini-style sparkles)
-  const coreStars = Array.from({ length: 26 }, (_, i) => {
-    const angle = (i / 26) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+  const compact = vw < 768 || window.matchMedia?.("(pointer: coarse)").matches;
+  const coreCount = compact ? 14 : 26;
+  const builderCount = compact ? 4 : 6;
+
+  // Phase 1 Core Stars (Gemini-style sparkles, reduced on mobile)
+  const coreStars = Array.from({ length: coreCount }, (_, i) => {
+    const angle = (i / coreCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
     const popDist = 16 + Math.random() * 34;
     return {
       x: cx + (Math.random() - 0.5) * 6,
@@ -379,15 +383,18 @@ export async function initPreloader() {
       const borderObj = { x: bx, y: by, w: bw, h: bh, r: computedRadius, progress: 0, alpha: 1 };
       activeBorders.push(borderObj);
 
-      // Spawn 6 builder stars per element at center
-      const targets = [
+      // Spawn builder stars per element at center (fewer on mobile)
+      const cornerTargets = [
         { x: bx, y: by },
-        { x: bx + bw / 2, y: by },
         { x: bx + bw, y: by },
         { x: bx + bw, y: by + bh },
-        { x: bx + bw / 2, y: by + bh },
         { x: bx, y: by + bh }
       ];
+      const edgeTargets = [
+        { x: bx + bw / 2, y: by },
+        { x: bx + bw / 2, y: by + bh }
+      ];
+      const targets = compact ? cornerTargets : [...cornerTargets.slice(0, 2), ...edgeTargets, ...cornerTargets.slice(2)];
 
       const elStars = targets.map((pt, idx) => {
         const star = {

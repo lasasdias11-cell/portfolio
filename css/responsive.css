@@ -7,11 +7,12 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   padding: 0.55rem 0.7rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
-  background: var(--glass);
+  background: var(--glass-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--glass-inner-glow), var(--glass-shadow);
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.52rem;
@@ -119,6 +120,21 @@
     white-space: normal;
   }
 
+  /* Dock HUD chips into the bottom stage corners so they never
+     collide with the centered portrait or headline on phones. */
+  .hero__hud--left {
+    top: auto;
+    right: auto;
+    bottom: 4.25rem;
+    left: var(--page-gutter);
+  }
+
+  .hero__hud--right {
+    top: auto;
+    right: var(--page-gutter);
+    bottom: 4.25rem;
+  }
+
   .skill-list li {
     align-items: flex-start;
   }
@@ -170,6 +186,17 @@
   }
 }
 
+@media (max-width: 768px) {
+  /* More opaque glass fallback — keeps text readable with lighter blur */
+  [data-theme="dark"] {
+    --glass-bg: rgba(20, 20, 25, 0.85);
+  }
+
+  [data-theme="light"] {
+    --glass-bg: rgba(255, 255, 255, 0.85);
+  }
+}
+
 @media (hover: none), (pointer: coarse), (max-width: 767px) {
   .site-header {
     backdrop-filter: blur(8px);
@@ -185,9 +212,37 @@
   .project-card,
   .contact-form,
   .interface-telemetry,
-  .footer-glass {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+  .footer-glass,
+  .hero__hud,
+  .case-study-dialog,
+  .button--quiet,
+  .theme-toggle,
+  .language-switcher,
+  .mobile-menu summary,
+  .mobile-nav {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Touch press feedback — replaces hover states on coarse pointers.
+     GSAP-driven inline transforms on desktop override this harmlessly. */
+  .button,
+  .desktop-nav a,
+  .mobile-nav a,
+  .hero__scroll {
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      box-shadow 160ms var(--ease-out),
+      color 160ms var(--ease-out);
+  }
+
+  .button:active,
+  .desktop-nav a:active,
+  .mobile-nav a:active,
+  .hero__scroll:active {
+    transform: scale(0.96);
   }
 }
 
