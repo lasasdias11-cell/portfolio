@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://lasasdias11-cell.github.io/portfolio/sitemap.xml
