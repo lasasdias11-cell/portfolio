@@ -5,16 +5,14 @@ import { initI18n } from "./i18n.js";
 import { initNavigation } from "./navigation.js";
 import { initProjects } from "./projects.js?v=1";
 import { initTheme } from "./theme.js";
-import { initMotion } from "./motion.js?v=10";
+import { initMotion } from "./motion.js?v=11";
 import { initTelemetry } from "./telemetry.js";
 import { initAccessibility } from "./accessibility.js";
 import { initBrandLogos } from "./brand-logo.js";
-import { initScene3D } from "./scene3d.js?v=2";
-import { initPreloader } from "./preloader.js?v=7";
-import { initPerformance } from "./performance.js?v=2";
+import { initScene3D } from "./scene3d.js?v=3";
+import { initPreloader } from "./preloader.js?v=8";
 
 function bootstrap() {
-  initPerformance();
   void initPreloader();
   initTheme();
   initBrandLogos();

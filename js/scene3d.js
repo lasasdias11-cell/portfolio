@@ -5,8 +5,9 @@ const COLORS = {
   light: { wire: 0x7c6cf0, points: 0xa78bfa, particle: 0xb9b3c7 }
 };
 
+// OS-level "reduce motion" is intentionally bypassed for the full experience.
 function reducedMotion() {
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  return false;
 }
 
 function desktopPointer() {
@@ -22,7 +23,7 @@ async function loadThree() {
 }
 
 export async function initScene3D() {
-  if (reducedMotion() || !desktopPointer() || document.documentElement.classList.contains("low-perf")) return;
+  if (!desktopPointer()) return;
 
   const host = document.querySelector(".hero");
   if (!host || host.querySelector(".hero__webgl")) return;
@@ -149,7 +150,7 @@ export async function initScene3D() {
   let lastTime = 0;
   const tick = (time) => {
     rafId = 0;
-    if (!visible || document.hidden || document.documentElement.classList.contains("low-perf")) {
+    if (!visible || document.hidden) {
       lastTime = 0;
       return;
     }
@@ -178,11 +179,6 @@ export async function initScene3D() {
   };
 
   rafId = requestAnimationFrame(tick);
-
-  document.addEventListener("site:lowperfchange", (event) => {
-    if (event.detail?.enabled || !visible || document.hidden || rafId) return;
-    rafId = requestAnimationFrame(tick);
-  });
 
   window.addEventListener("pagehide", () => {
     cancelAnimationFrame(rafId);

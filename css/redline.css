@@ -1890,18 +1890,6 @@ h2:hover,
   scale: 1.05;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  h1:hover,
-  h2:hover,
-  .desktop-nav a:hover,
-  .mobile-nav a:hover,
-  .button:hover,
-  .skill-filter:hover,
-  .project-card__inspect:hover {
-    scale: none;
-  }
-}
-
 /* Giant PORTFOLIO wordmark — gradient-clipped fill + soft blur.
    Mask fade (bottom), GSAP scroll parallax, and the masked cursor-glitch
    layer are all preserved; the gradient replaces the flat faint fill. */

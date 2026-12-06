@@ -2,8 +2,9 @@
 // Set ENABLE_WARP_ANIMATION to false to bypass the preloader and show the site instantly.
 const ENABLE_WARP_ANIMATION = true;
 
+// OS-level "reduce motion" is intentionally bypassed for the full experience.
 function reducedMotion() {
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  return false;
 }
 
 function waitForGsap(timeoutMs = 3500) {
@@ -113,7 +114,7 @@ export async function initPreloader() {
     document.dispatchEvent(new CustomEvent("site:warpcomplete"));
   };
 
-  if (!ENABLE_WARP_ANIMATION || reducedMotion() || document.documentElement.classList.contains("low-perf")) {
+  if (!ENABLE_WARP_ANIMATION || reducedMotion()) {
     cleanupDom();
     return;
   }
