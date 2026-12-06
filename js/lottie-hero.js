@@ -80,6 +80,7 @@ export async function initLottieHero() {
   const mount = document.querySelector("[data-lottie-hero]");
   if (!mount || window.lottie) return;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia?.("(min-width: 768px)").matches) return;
 
   try {
     await loadScript(LOTTIE_CDN);

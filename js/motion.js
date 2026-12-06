@@ -149,7 +149,7 @@ function setupCursorTracker() {
 
     tracker.classList.toggle("is-interactive", interactive);
     tracker.classList.toggle("is-over-text", overText);
-    lensScaleTarget = interactive ? 1.4 : 1;
+    lensScaleTarget = interactive ? 1.08 : 1;
     aberrationTarget = overText ? 2.2 : 0.8;
 
     if (!rafId) rafId = window.requestAnimationFrame(tick);
@@ -272,6 +272,54 @@ function setupFallbackReveals() {
   }
 }
 
+function startAmbientHudFloat(gsap) {
+  if (reducedMotion()) return;
+  const leftHud = document.querySelector(".hero__hud--left");
+  const rightHud = document.querySelector(".hero__hud--right");
+  if (leftHud && !leftHud.dataset.floatBound) {
+    leftHud.dataset.floatBound = "true";
+    gsap.to(leftHud, {
+      y: -8,
+      duration: 3,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+  }
+  if (rightHud && !rightHud.dataset.floatBound) {
+    rightHud.dataset.floatBound = "true";
+    gsap.to(rightHud, {
+      y: 8,
+      duration: 3,
+      delay: 0.75,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+  }
+}
+
+function playHeroEntrance(gsap) {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  if (window.scrollY >= 160) {
+    startAmbientHudFloat(gsap);
+    return;
+  }
+
+  gsap.timeline({
+    defaults: { ease: "expo.out", clearProps: "transform,opacity" },
+    onComplete: () => startAmbientHudFloat(gsap)
+  })
+    .fromTo(".hero__display", { opacity: 0, scale: 0.95, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 1.05 }, 0)
+    .fromTo(".hero__copy", { opacity: 0, scale: 0.95, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 1.0 }, 0.04)
+    .fromTo(".hero__portrait-wrap", { opacity: 0, scale: 0.95, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 1.1 }, 0.08)
+    .fromTo(".hero__hud", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0.14)
+    .fromTo(".hero__topline", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.65 }, 0.12)
+    .fromTo(".interface-telemetry", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }, 0.22);
+}
+
 function setupGsapReveals(gsap) {
   if (!gsap) return;
 
@@ -280,43 +328,188 @@ function setupGsapReveals(gsap) {
     fallbackObserver = null;
   }
 
-  const hero = document.querySelector(".hero");
-  if (hero && window.scrollY < 160) {
-    gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" } })
-      .from(".hero__topline", { opacity: 0, y: -10, duration: 0.45 })
-      .from(".hero__display", { opacity: 0, y: 14, duration: 0.7 }, "-=0.3")
-      .from(".hero__copy", { opacity: 0, x: -20, duration: 0.72 }, "-=0.5")
-      .from(".hero__portrait-wrap", { opacity: 0, scale: 0.97, y: 14, duration: 0.85 }, "-=0.6")
-      .from(".interface-telemetry", { opacity: 0, y: 8, duration: 0.45 }, "-=0.35");
+  const runReveals = () => {
+    startAmbientHudFloat(gsap);
+
+    if (!window.ScrollTrigger) return;
+
+    gsap.utils.toArray("[data-reveal]").forEach((target) => {
+      // Skills and Projects cards are revealed via staggered grid ScrollTriggers.
+      if (target.matches(".skill-card, .project-card")) {
+        target.removeAttribute("data-reveal");
+        target.classList.add("is-revealed");
+        return;
+      }
+
+      const direction = target.dataset.reveal ?? "up";
+      const from = direction === "left"
+        ? { x: -24, scale: 0.95, opacity: 0 }
+        : direction === "right"
+          ? { x: 24, scale: 0.95, opacity: 0 }
+          : { y: 24, scale: 0.95, opacity: 0 };
+
+      gsap.fromTo(target, from, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.85,
+        ease: "expo.out",
+        scrollTrigger: {
+          trigger: target,
+          start: "top 88%",
+          toggleActions: "play none none reverse"
+        },
+        onStart: () => target.classList.add("is-revealed"),
+        onReverseComplete: () => target.classList.remove("is-revealed")
+      });
+    });
+
+    setupUniversalReveals(gsap);
+    window.ScrollTrigger.refresh();
+  };
+
+  const warpOverlay = document.getElementById("warp-overlay");
+  if (warpOverlay) {
+    document.addEventListener("site:warpcomplete", runReveals, { once: true });
+  } else {
+    playHeroEntrance(gsap);
+    runReveals();
+  }
+}
+
+function setupUniversalReveals(gsap) {
+  if (!gsap || !window.ScrollTrigger) return;
+
+  // Section dividers: draw left-to-right on scroll.
+  gsap.utils.toArray("main > section:not(.hero)").forEach((section) => {
+    if (!section.querySelector(".section-divider")) {
+      const divider = document.createElement("span");
+      divider.className = "section-divider";
+      divider.setAttribute("aria-hidden", "true");
+      section.prepend(divider);
+    }
+    const divider = section.querySelector(".section-divider");
+    gsap.fromTo(
+      divider,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        duration: 0.95,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 88%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+  });
+
+  // Staggered grids for Skills and Projects.
+  const skillsGrid = document.querySelector(".skills-grid");
+  if (skillsGrid) {
+    gsap.fromTo(
+      ".skills-grid .skill-card",
+      { x: 0, y: 30, scale: 0.97, opacity: 0 },
+      {
+        x: 0,
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.85,
+        ease: "power3.out",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: skillsGrid,
+          start: "top 86%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
   }
 
-  if (!window.ScrollTrigger) return;
+  const projectsGrid = document.querySelector(".projects-grid");
+  if (projectsGrid) {
+    gsap.fromTo(
+      ".projects-grid .project-card",
+      { x: 0, y: 30, scale: 0.97, opacity: 0 },
+      {
+        x: 0,
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.85,
+        ease: "power3.out",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: projectsGrid,
+          start: "top 86%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+  }
 
-  gsap.utils.toArray("[data-reveal]").forEach((target) => {
-    if (target.classList.contains("is-revealed")) return;
-
-    const direction = target.dataset.reveal ?? "up";
-    const from = direction === "left"
-      ? { x: -22, opacity: 0 }
-      : direction === "right"
-        ? { x: 22, opacity: 0 }
-        : { y: 22, opacity: 0 };
-
-    gsap.fromTo(target, from, {
-      x: 0,
-      y: 0,
-      opacity: 1,
-      duration: 0.65,
-      ease: "power2.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: {
-        trigger: target,
-        start: "top 88%",
-        once: true
-      },
-      onStart: () => target.classList.add("is-revealed")
-    });
+  // Project visuals/images subtle scale-in.
+  gsap.utils.toArray(".project-card__visual").forEach((visual) => {
+    gsap.fromTo(
+      visual,
+      { scale: 0.95, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: visual,
+          start: "top 88%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
   });
+
+  // Universal text blocks across all content sections.
+  gsap.utils.toArray("main section:not(.hero) :is(h2, h3, p, li)").forEach((el) => {
+    if (el.matches(".section-heading h2, .contact-copy h2")) return;
+    gsap.fromTo(
+      el,
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 90%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+  });
+
+  // Footer columns fade-in.
+  const footer = document.querySelector(".site-footer");
+  if (footer) {
+    gsap.fromTo(
+      ".footer-grid > *, .footer-bottom",
+      { y: 24, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.85,
+        ease: "power3.out",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: footer,
+          start: "top 92%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+  }
 }
 
 function setupHeroParallax(gsap) {
@@ -346,7 +539,7 @@ function setupHeroParallax(gsap) {
           trigger: stage,
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.8
+          scrub: 1
         }
       });
     }
@@ -388,10 +581,10 @@ function setupPointerPolish(gsap) {
       const bounds = button.getBoundingClientRect();
       const x = event.clientX - bounds.left - bounds.width / 2;
       const y = event.clientY - bounds.top - bounds.height / 2;
-      gsap.to(button, { x: x * 0.12, y: y * 0.12, duration: 0.28, overwrite: "auto" });
+      gsap.to(button, { x: x * 0.16, y: y * 0.16, duration: 0.28, ease: "power3.out", overwrite: "auto" });
     }), { passive: true });
     button.addEventListener("pointerleave", () => {
-      gsap.to(button, { x: 0, y: 0, duration: 0.42, overwrite: "auto" });
+      gsap.to(button, { x: 0, y: 0, duration: 0.75, ease: "elastic.out(1, 0.3)", overwrite: "auto" });
     });
   });
 
@@ -407,13 +600,14 @@ function setupPointerPolish(gsap) {
         rotationY: x * 3,
         rotationX: y * -3,
         y: -2,
-        duration: 0.28,
+        duration: 0.3,
+        ease: "power3.out",
         overwrite: "auto",
         transformPerspective: 900
       });
     }), { passive: true });
     card.addEventListener("pointerleave", () => {
-      gsap.to(card, { rotationY: 0, rotationX: 0, y: 0, duration: 0.45, overwrite: "auto" });
+      gsap.to(card, { rotationY: 0, rotationX: 0, y: 0, duration: 0.55, ease: "power4.out", overwrite: "auto" });
     });
   });
 }
@@ -546,14 +740,15 @@ function setupTextSplit(gsap) {
     if (!words.length) return;
     gsap.fromTo(
       words,
-      { yPercent: 115, filter: "blur(8px)", opacity: 0.001 },
+      { yPercent: 115, scale: 0.95, filter: "blur(8px)", opacity: 0.001 },
       {
         yPercent: 0,
+        scale: 1,
         filter: "blur(0px)",
         opacity: 1,
         duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.055,
+        ease: "expo.out",
+        stagger: 0.05,
         scrollTrigger: {
           trigger: el,
           start: "top 86%",

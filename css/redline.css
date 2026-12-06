@@ -22,9 +22,13 @@
   position: sticky;
   z-index: 10;
   top: 0;
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 32px rgba(0, 0, 0, 0.22);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 8px 32px rgba(0, 0, 0, 0.28);
 }
 
 .header-inner {
@@ -112,7 +116,10 @@
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 12px 36px rgba(0, 0, 0, 0.34);
 }
 
 .header-controls {
@@ -421,11 +428,15 @@
   position: absolute;
   z-index: 3;
   padding: 0.55rem 0.7rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
-  background: var(--glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow:
+    var(--glass-inner-glow),
+    var(--glass-shadow),
+    0 4px 20px rgba(230, 25, 46, 0.18);
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.55rem;
@@ -605,10 +616,26 @@
 .skill-card,
 .project-card,
 .contact-form {
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-inner-glow), var(--glass-shadow);
+}
+
+.project-card {
+  transform-style: preserve-3d;
+}
+
+.project-card:hover {
+  border-color: rgba(230, 25, 46, 0.45);
+  backdrop-filter: var(--glass-blur-hover);
+  -webkit-backdrop-filter: var(--glass-blur-hover);
+  box-shadow:
+    var(--glass-inner-glow),
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(230, 25, 46, 0.18);
 }
 
 .mindset-panel {
@@ -1228,12 +1255,13 @@
   width: min(100% - 2 * var(--page-gutter), var(--page-width));
   margin-inline: auto;
   padding: clamp(1.5rem, 4vw, 2.6rem);
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  background: rgba(17, 17, 21, 0.72);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 64px rgba(0, 0, 0, 0.32);
+  background-color: var(--glass-bg);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-inner-glow), var(--glass-shadow);
 }
 
 .footer-grid {
@@ -1666,9 +1694,10 @@
   .mindset-panel,
   .skill-card,
   .project-card,
-  .contact-form {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  .contact-form,
+  .footer-glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   .case-study-dialog::backdrop {
@@ -1692,6 +1721,12 @@
   --border: #242429;
   --glass: rgba(255, 255, 255, 0.05);
   --header-glass: rgba(10, 10, 12, 0.76);
+  --glass-bg: rgba(20, 20, 25, 0.4);
+  --glass-blur: blur(12px);
+  --glass-blur-hover: blur(16px);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
   --glow: rgba(230, 25, 46, 0.2);
 }
 
@@ -1749,7 +1784,8 @@
 
 .mindset-panel--redline {
   border-color: rgba(230, 25, 46, 0.32);
-  background: linear-gradient(145deg, rgba(230, 25, 46, 0.08), var(--surface));
+  background-color: var(--glass-bg);
+  background-image: linear-gradient(145deg, rgba(230, 25, 46, 0.12), transparent 65%);
 }
 
 .principle__number,
@@ -1762,7 +1798,7 @@
 .project-card,
 .contact-form,
 .mindset-panel {
-  background: var(--surface);
+  background-color: var(--glass-bg);
 }
 
 .skill-status,
@@ -1914,16 +1950,14 @@ h2:hover,
   content: attr(data-text);
   pointer-events: none;
   -webkit-mask-image: radial-gradient(
-    circle 20px at var(--glitch-x, -999px) var(--glitch-y, -999px),
+    circle 28px at var(--glitch-x, -999px) var(--glitch-y, -999px),
     #000 0%,
-    rgba(0, 0, 0, 0.85) 55%,
-    transparent 100%
+    transparent 70%
   );
   mask-image: radial-gradient(
-    circle 20px at var(--glitch-x, -999px) var(--glitch-y, -999px),
+    circle 28px at var(--glitch-x, -999px) var(--glitch-y, -999px),
     #000 0%,
-    rgba(0, 0, 0, 0.85) 55%,
-    transparent 100%
+    transparent 70%
   );
   animation: glitch-rgb 0.45s infinite linear alternate;
   animation-play-state: paused;

@@ -186,8 +186,8 @@
   .contact-form,
   .interface-telemetry,
   .footer-glass {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 }
 

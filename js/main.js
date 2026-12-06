@@ -11,8 +11,10 @@ import { initAccessibility } from "./accessibility.js";
 import { initBrandLogos } from "./brand-logo.js";
 import { initScene3D } from "./scene3d.js";
 import { initLottieHero } from "./lottie-hero.js";
+import { initPreloader } from "./preloader.js?v=4";
 
 function bootstrap() {
+  void initPreloader();
   initTheme();
   initBrandLogos();
   initI18n();

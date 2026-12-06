@@ -58,25 +58,24 @@ export async function initScene3D() {
   const wireMat = new THREE.LineBasicMaterial({
     color: palette().wire,
     transparent: true,
-    opacity: 0.34
+    opacity: 0.38,
+    blending: THREE.AdditiveBlending
   });
   const geo = new THREE.IcosahedronGeometry(1.35, 1);
-  const wire = new THREE.LineSegments(
-    new THREE.WireframeGeometry(geo),
-    wireMat
-  );
-  wire.position.set(2.6, -0.4, -1.5);
+  const wireGeo = new THREE.WireframeGeometry(geo);
+  const wire = new THREE.LineSegments(wireGeo, wireMat);
+  wire.position.set(2.4, -1.7, -2.6);
   scene.add(wire);
 
-  const inner = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.55, 1),
-    new THREE.MeshBasicMaterial({
-      color: palette().points,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.22
-    })
-  );
+  const innerGeo = new THREE.IcosahedronGeometry(0.55, 1);
+  const innerWireGeo = new THREE.WireframeGeometry(innerGeo);
+  const innerMat = new THREE.LineBasicMaterial({
+    color: palette().points,
+    transparent: true,
+    opacity: 0.28,
+    blending: THREE.AdditiveBlending
+  });
+  const inner = new THREE.LineSegments(innerWireGeo, innerMat);
   inner.position.copy(wire.position);
   scene.add(inner);
 
@@ -100,9 +99,15 @@ export async function initScene3D() {
   scene.add(points);
 
   const applyTheme = () => {
+    const isLight = document.documentElement.dataset.theme === "light";
     const p = palette();
+    const blend = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
     wireMat.color.setHex(p.wire);
-    inner.material.color.setHex(p.points);
+    wireMat.blending = blend;
+    wireMat.needsUpdate = true;
+    innerMat.color.setHex(p.points);
+    innerMat.blending = blend;
+    innerMat.needsUpdate = true;
     pointsMat.color.setHex(p.particle);
   };
   applyTheme();
@@ -141,19 +146,29 @@ export async function initScene3D() {
   );
   io.observe(host);
 
+  let lastTime = 0;
   const tick = (time) => {
     rafId = 0;
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden) {
+      lastTime = 0;
+      return;
+    }
+
+    const dt = lastTime ? Math.min((time - lastTime) * 0.001, 0.05) : 0.016;
+    lastTime = time;
+    const lerpFactor = 1 - Math.exp(-3.4 * dt);
+
+    smoothX += (pointerX - smoothX) * lerpFactor;
+    smoothY += (pointerY - smoothY) * lerpFactor;
 
     const t = time * 0.001;
     wire.rotation.x = t * 0.12 + smoothY * 0.35;
     wire.rotation.y = t * 0.16 + smoothX * 0.4;
-    inner.rotation.x = -t * 0.3;
-    inner.rotation.y = t * 0.22;
-    points.rotation.y = t * 0.02;
+    inner.rotation.x = -t * 0.3 + smoothY * 0.2;
+    inner.rotation.y = t * 0.22 - smoothX * 0.25;
+    points.rotation.x = smoothY * 0.04;
+    points.rotation.y = t * 0.02 + smoothX * 0.05;
 
-    smoothX += (pointerX - smoothX) * 0.045;
-    smoothY += (pointerY - smoothY) * 0.045;
     camera.position.x = smoothX * 0.35;
     camera.position.y = -smoothY * 0.25;
     camera.lookAt(0, 0, -1.5);
@@ -172,9 +187,12 @@ export async function initScene3D() {
     document.removeEventListener("pointermove", onPointer);
     renderer.dispose();
     geo.dispose();
+    wireGeo.dispose();
+    innerGeo.dispose();
+    innerWireGeo.dispose();
     pointsGeo.dispose();
     wireMat.dispose();
-    inner.material.dispose();
+    innerMat.dispose();
     pointsMat.dispose();
     canvas.remove();
   });
