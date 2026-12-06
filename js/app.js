@@ -1368,11 +1368,10 @@ function setupDecrypts() {
 let fallbackObserver = null;
 
 function setupFallbackReveals() {
+  // Section headings, mindset panels, skill/project cards and the principle
+  // list are materialized by the scroll star-assembly instead — they are
+  // intentionally absent here so the two systems never fight over opacity.
   const targets = [
-    ...document.querySelectorAll(".section-heading"),
-    ...document.querySelectorAll(".mindset-panel"),
-    ...document.querySelectorAll(".skill-card"),
-    ...document.querySelectorAll(".project-card"),
     ...document.querySelectorAll(".contact-copy"),
     ...document.querySelectorAll(".contact-form")
   ];
@@ -1540,50 +1539,8 @@ function setupUniversalReveals(gsap) {
     );
   });
 
-  // Staggered grids for Skills and Projects.
-  const skillsGrid = document.querySelector(".skills-grid");
-  if (skillsGrid) {
-    gsap.fromTo(
-      ".skills-grid .skill-card",
-      { x: 0, y: 30, scale: 0.97, opacity: 0 },
-      {
-        x: 0,
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        duration: 0.85,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: skillsGrid,
-          start: "top 86%",
-          toggleActions: "play none none reverse"
-        }
-      }
-    );
-  }
-
-  const projectsGrid = document.querySelector(".projects-grid");
-  if (projectsGrid) {
-    gsap.fromTo(
-      ".projects-grid .project-card",
-      { x: 0, y: 30, scale: 0.97, opacity: 0 },
-      {
-        x: 0,
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        duration: 0.85,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: projectsGrid,
-          start: "top 86%",
-          toggleActions: "play none none reverse"
-        }
-      }
-    );
-  }
+  // Skills/Projects cards are materialized by the scroll star-assembly —
+  // their grid-level opacity reveals are intentionally omitted here.
 
   // Project visuals/images subtle scale-in.
   gsap.utils.toArray(".project-card__visual").forEach((visual) => {
@@ -2557,7 +2514,10 @@ async function initScrollStarAssembly() {
     el.dataset.starBuilt = "1";
 
     const rect = el.getBoundingClientRect();
-    if (rect.bottom < -60 || rect.top > vh + 60) return;
+    if (rect.bottom < -60 || rect.top > vh + 60) {
+      delete el.dataset.starBuilt;
+      return;
+    }
 
     const radius = Number.parseFloat(window.getComputedStyle(el).borderRadius) || 10;
     const cornerTargets = [
@@ -2591,6 +2551,10 @@ async function initScrollStarAssembly() {
     const border = { el, r: radius, progress: 0, alpha: 1 };
     borders.push(border);
 
+    // Hide the element up-front — the border draws first, then the content
+    // materializes on top of it (text is never drawn with particles).
+    gsap.set(el, { opacity: 0, scale: 0.96 });
+
     // Stars fly from the last pointer position (or screen center) to the
     // element's edges while the rounded-rect border draws itself.
     gsap.to(elStars, {
@@ -2607,19 +2571,35 @@ async function initScrollStarAssembly() {
       ease: "power2.inOut",
       delay: 0.6
     });
-    // Fade stars + border out once the card has "materialized" — the
-    // element's own ScrollTrigger reveal handles its opacity.
+    // Materialize: fade + settle the real element once the border is drawn.
+    gsap.to(el, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.55,
+      ease: "power2.out",
+      delay: 1.25,
+      onComplete: () => gsap.set(el, { clearProps: "transform" })
+    });
+    // Fade stars + border out once the element has materialized.
     gsap.to([...elStars, border], {
       alpha: 0,
       duration: 0.5,
       ease: "power2.out",
-      delay: 1.7
+      delay: 1.95
     });
 
     ensureLoop();
   };
 
   const reset = (el) => {
+    // De-materialize the element alongside the border/stars reversal.
+    gsap.to(el, {
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.4,
+      ease: "power2.in",
+      onComplete: () => gsap.set(el, { clearProps: "transform" })
+    });
     const border = borders.find((b) => b.el === el);
     if (border) {
       gsap.to(border, {

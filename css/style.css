@@ -2774,6 +2774,7 @@ h2:hover,
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.75rem;
+  margin-bottom: clamp(1.25rem, 4vh, 3rem);
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
