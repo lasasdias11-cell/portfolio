@@ -148,8 +148,8 @@ main.is-language-fading {
   z-index: 10;
   top: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  backdrop-filter: blur(20px) saturate(175%);
-  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(6px) saturate(150%);
+  -webkit-backdrop-filter: blur(6px) saturate(150%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     0 1px 0 rgba(255, 255, 255, 0.06) inset,
@@ -679,6 +679,11 @@ main.is-language-fading {
   padding-block: clamp(5rem, 10vw, 9rem);
   background: var(--bg);
   scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.content-section:not(#about) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
 }
 
 .section-heading {
@@ -1319,8 +1324,8 @@ main.is-language-fading {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   background: var(--glass-input-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 0.85rem;
@@ -1828,8 +1833,8 @@ main.is-language-fading {
   .project-card,
   .contact-form,
   .footer-glass {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
 
   .case-study-dialog::backdrop {
@@ -1853,9 +1858,9 @@ main.is-language-fading {
   --border: #242429;
   --glass: rgba(255, 255, 255, 0.05);
   --header-glass: rgba(10, 10, 12, 0.76);
-  --glass-bg: rgba(20, 20, 25, 0.4);
-  --glass-blur: blur(16px) saturate(150%);
-  --glass-blur-hover: blur(20px) saturate(160%);
+  --glass-bg: rgba(20, 20, 25, 0.52);
+  --glass-blur: blur(6px) saturate(140%);
+  --glass-blur-hover: blur(6px) saturate(165%);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
@@ -2192,9 +2197,9 @@ h2:hover,
   --border: #E2E2E8;
   --glass: rgba(255, 255, 255, 0.72);
   --header-glass: rgba(247, 247, 249, 0.82);
-  --glass-bg: rgba(255, 255, 255, 0.6);
-  --glass-blur: blur(16px) saturate(150%);
-  --glass-blur-hover: blur(20px) saturate(160%);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-blur: blur(6px) saturate(140%);
+  --glass-blur-hover: blur(6px) saturate(165%);
   --glass-border: rgba(0, 0, 0, 0.06);
   --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
@@ -2504,8 +2509,8 @@ h2:hover,
 
 .cursor-tracker.is-interactive .cursor-tracker__glass {
   border-color: rgba(255, 255, 255, 0.65);
-  -webkit-backdrop-filter: blur(7px) saturate(1.3);
-  backdrop-filter: blur(7px) saturate(1.3);
+  -webkit-backdrop-filter: blur(4px) saturate(1.3);
+  backdrop-filter: blur(4px) saturate(1.3);
   box-shadow:
     0 6px 18px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
@@ -2779,8 +2784,8 @@ h2:hover,
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   background: var(--glass-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   box-shadow: var(--glass-inner-glow), var(--glass-shadow);
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -2968,8 +2973,8 @@ h2:hover,
 
 @media (hover: none), (pointer: coarse), (max-width: 767px) {
   .site-header {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
 
   .hero__grid {
@@ -2989,8 +2994,8 @@ h2:hover,
   .language-switcher,
   .mobile-menu summary,
   .mobile-nav {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
 
   /* Touch press feedback — replaces hover states on coarse pointers.

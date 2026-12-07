@@ -496,8 +496,13 @@ function initHero() {
   let pendingFrame = 0;
   let pendingX = 0;
   let pendingY = 0;
+  let scrollRaf = 0;
   const measure = () => {
-    bounds = stage.getBoundingClientRect();
+    if (scrollRaf) return;
+    scrollRaf = window.requestAnimationFrame(() => {
+      scrollRaf = 0;
+      bounds = stage.getBoundingClientRect();
+    });
   };
   window.addEventListener("scroll", measure, { passive: true });
   window.addEventListener("resize", measure);
@@ -1486,7 +1491,7 @@ function setupGsapReveals(gsap) {
         scrollTrigger: {
           trigger: target,
           start: "top 88%",
-          toggleActions: "play none none reverse"
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
         },
         onStart: () => target.classList.add("is-revealed"),
         onReverseComplete: () => target.classList.remove("is-revealed")
@@ -1533,7 +1538,7 @@ function setupUniversalReveals(gsap) {
         scrollTrigger: {
           trigger: section,
           start: "top 88%",
-          toggleActions: "play none none reverse"
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
         }
       }
     );
@@ -1555,7 +1560,7 @@ function setupUniversalReveals(gsap) {
         scrollTrigger: {
           trigger: visual,
           start: "top 88%",
-          toggleActions: "play none none reverse"
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
         }
       }
     );
@@ -1575,7 +1580,7 @@ function setupUniversalReveals(gsap) {
         scrollTrigger: {
           trigger: el,
           start: "top 90%",
-          toggleActions: "play none none reverse"
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
         }
       }
     );
@@ -1596,7 +1601,7 @@ function setupUniversalReveals(gsap) {
         scrollTrigger: {
           trigger: footer,
           start: "top 92%",
-          toggleActions: "play none none reverse"
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
         }
       }
     );
@@ -1882,7 +1887,8 @@ function setupTextSplit(gsap) {
         end: "+=55%",
         pin: true,
         pinSpacing: true,
-        anticipatePin: 1
+        anticipatePin: 1,
+        invalidateOnRefresh: true
       });
     }
   }
@@ -2349,45 +2355,45 @@ async function initPreloader() {
       });
 
       // Strict sequential assembly per element:
-      //   fly (0→~1.7s) → border draw (~0.75→1.5s) → materialize (1.45→1.9s)
-      //   → stars+border fade (1.95→2.35s). Nothing overlaps out of order.
+      //   fly (0→~2.5s) → border draw (~1.5→2.3s) → materialize (2.35→2.8s)
+      //   → stars+border fade (2.75→3.15s). Nothing overlaps out of order.
       master.to(elStars, {
         x: (i) => elStars[i].tx,
         y: (i) => elStars[i].ty,
         alpha: 1,
-        duration: 1.1,
+        duration: 1.5,
         ease: "power2.out",
-        stagger: 0.12
+        stagger: 0.2
       }, startAt);
 
       master.to(borderObj, {
         progress: 1,
-        duration: 0.75,
+        duration: 0.8,
         ease: "power2.inOut"
-      }, startAt + 0.75);
+      }, startAt + 1.5);
 
       master.to(el, {
         opacity: 1,
         scale: 1,
         duration: 0.45,
         ease: "power2.out"
-      }, startAt + 1.45);
+      }, startAt + 2.35);
 
       master.to([...elStars, borderObj], {
         alpha: 0,
         duration: 0.4,
         ease: "power2.out"
-      }, startAt + 1.95);
+      }, startAt + 2.75);
     });
 
-    // On-screen groups need room for the full ~2.4s per-element sequence;
+    // On-screen groups need room for the full ~3.2s per-element sequence;
     // off-screen groups only run a quick opacity materialization.
     const groupVisible = group.some((el) => {
       const r = el.getBoundingClientRect();
       return r.bottom > -40 && r.top < vh + 40;
     });
     cursorTime += groupVisible
-      ? group.length * 0.3 + 2.6
+      ? (group.length - 1) * 0.15 + 3.3
       : group.length * 0.15 + 0.5;
   });
 
@@ -2473,11 +2479,13 @@ async function initScrollStarAssembly() {
     // glued to the card even if the user keeps scrolling mid-animation.
     for (let i = borders.length - 1; i >= 0; i -= 1) {
       const b = borders[i];
-      if (b.alpha <= 0.01 && b.progress <= 0.01) {
+      // Fully faded borders are done — remove them so the rAF loop can
+      // actually terminate instead of spinning on a cleared canvas forever.
+      if (b.alpha <= 0.01) {
         borders.splice(i, 1);
         continue;
       }
-      if (b.alpha <= 0.01 || b.progress <= 0.01) continue;
+      if (b.progress <= 0.01) continue;
       const rect = b.el.getBoundingClientRect();
       if (!rect.width || !rect.height) {
         borders.splice(i, 1);
@@ -2572,9 +2580,9 @@ async function initScrollStarAssembly() {
       x: (i) => elStars[i].tx,
       y: (i) => elStars[i].ty,
       alpha: 1,
-      duration: 0.9,
+      duration: 1.1,
       ease: "power2.out",
-      stagger: 0.07
+      stagger: 0.09
     })
       .to(border, {
         progress: 1,
@@ -2633,7 +2641,7 @@ async function initScrollStarAssembly() {
     ScrollTrigger.create({
       trigger: el,
       start: "top 85%",
-      toggleActions: "play none none reverse",
+      toggleActions: "play none none reverse", invalidateOnRefresh: true,
       onEnter: () => play(el),
       onLeaveBack: () => reset(el)
     });
@@ -2668,4 +2676,15 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", bootstrap, { once: true });
 } else {
   bootstrap();
+}
+
+// ScrollTrigger positions were measured before web fonts/images settled —
+// refresh once the load event AND font loading both complete so pinned
+// sections and reveal start/end points are recalculated correctly.
+const refreshScrollTriggers = () => {
+  window.ScrollTrigger?.refresh();
+};
+window.addEventListener("load", refreshScrollTriggers);
+if (document.fonts?.ready) {
+  document.fonts.ready.then(refreshScrollTriggers).catch(() => {});
 }
