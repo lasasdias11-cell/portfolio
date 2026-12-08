@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Cinematic Intro — Terminal → Binary Map → Morph
+   ========================================================================== */
+
+#intro-overlay {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+  background: #06070a;
+  overflow: hidden;
+}
+
+/* ---- Stage 1: Terminal ---- */
+#intro-terminal {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  padding: clamp(4rem, 14vh, 9rem) clamp(1rem, 6vw, 5rem) clamp(4rem, 10vh, 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #7dff9e;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: clamp(10px, 2.4vw, 14px);
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px rgba(125, 255, 158, 0.35);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+}
+
+#intro-terminal::after {
+  /* scanlines + vignette, compositor-friendly gradients only */
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.intro-line--cmd { color: #e8e8ec; }
+.intro-line--cmd::before { content: "guest@portfolio:~$ "; color: #e6192e; }
+.intro-line--out { color: #5f7a68; }
+.intro-line--ok { color: #7dff9e; }
+.intro-line--warn { color: #ffd479; }
+.intro-line--climax {
+  color: #e6192e;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(230, 25, 46, 0.8);
+}
+.intro-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #7dff9e;
+  animation: intro-blink 0.9s steps(1) infinite;
+}
+@keyframes intro-blink { 50% { opacity: 0; } }
+
+/* ---- Skip button ---- */
+#intro-skip {
+  position: absolute;
+  z-index: 5;
+  right: clamp(0.75rem, 3vw, 2rem);
+  bottom: clamp(0.75rem, 3vw, 2rem);
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+#intro-skip:hover, #intro-skip:focus-visible {
+  color: #fff;
+  border-color: rgba(230, 25, 46, 0.6);
+  background: rgba(230, 25, 46, 0.12);
+  outline: none;
+}
+
+/* ---- Stage 2: Binary map canvas ---- */
+#intro-map {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+/* ==========================================================================
+   Ambient — drifting orb + falling word streams
+   ========================================================================== */
+
+.ambient-orb {
+  position: fixed;
+  z-index: 0;
+  top: 30%;
+  left: 60%;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(230, 25, 46, 0.10) 0%, rgba(230, 25, 46, 0.03) 45%, transparent 70%);
+  will-change: transform;
+}
+[data-theme="light"] .ambient-orb {
+  background: radial-gradient(circle, rgba(124, 108, 240, 0.10) 0%, rgba(124, 108, 240, 0.03) 45%, transparent 70%);
+}
+
+.word-stream {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.word-stream__col {
+  position: absolute;
+  top: -20%;
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: var(--accent-bright, #ff2a3c);
+  opacity: 0.07;
+  white-space: nowrap;
+  animation: word-fall linear infinite;
+  will-change: transform;
+}
+.word-stream__col:nth-child(1) { left: 6%;  animation-duration: 26s; }
+.word-stream__col:nth-child(2) { left: 32%; animation-duration: 34s; animation-delay: -12s; }
+.word-stream__col:nth-child(3) { left: 58%; animation-duration: 30s; animation-delay: -20s; }
+.word-stream__col:nth-child(4) { left: 82%; animation-duration: 38s; animation-delay: -6s; }
+[data-theme="light"] .word-stream__col { color: #7c6cf0; }
+
+@keyframes word-fall {
+  from { transform: translate3d(0, -15%, 0); }
+  to   { transform: translate3d(0, 115%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-stream, .ambient-orb { display: none; }
+}
