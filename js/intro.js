@@ -229,9 +229,14 @@ function runBinaryMap(canvas, skipRef) {
     canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const COLS = MAP_ROWS[0].length;
+    // Uniform grid: pad ragged rows, then FIT the whole map inside the
+    // viewport (min ratio) so no continent is ever cropped off-screen.
+    const COLS = Math.max(...MAP_ROWS.map((r) => r.length));
     const ROWS = MAP_ROWS.length;
-    const cell = Math.max(11, Math.ceil(Math.max(vw / COLS, vh / ROWS)));
+    const cell = Math.max(
+      10,
+      Math.floor(Math.min((vw - 24) / COLS, (vh - 24) / ROWS))
+    );
     const gridW = COLS * cell;
     const gridH = ROWS * cell;
     const ox = (vw - gridW) / 2;
@@ -260,8 +265,8 @@ function runBinaryMap(canvas, skipRef) {
       ctx.textBaseline = "middle";
 
       const isLight = document.documentElement.dataset.theme === "light";
-      const base = isLight ? "rgba(60,50,90,0.5)" : "rgba(140,150,170,0.42)";
-      const one = isLight ? "rgba(20,16,40,0.85)" : "rgba(230,240,255,0.9)";
+      const base = isLight ? "rgba(60,50,90,0.75)" : "rgba(150,160,185,0.6)";
+      const one = isLight ? "rgba(20,16,40,0.95)" : "rgba(235,242,255,1)";
 
       for (const c of cells) {
         const px = ox + c.x * cell + cell / 2;
@@ -393,10 +398,10 @@ export async function initIntro() {
     await runTerminal(term, skipRef);
     if (skipRef.done) return;
 
-    // Stage 2: binary map
+    // Stage 2: binary map — hard-hide the terminal, canvas is on top.
+    term.style.display = "none";
     mapCanvas.style.display = "block";
-    term.style.opacity = "0";
-    term.style.transition = "opacity 400ms ease";
+    mapCanvas.style.zIndex = "10";
     await runBinaryMap(mapCanvas, skipRef);
     if (skipRef.done) return;
 

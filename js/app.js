@@ -2246,7 +2246,7 @@ async function initScrollStarAssembly() {
 
 function bootstrap() {
   // Dynamic import: if intro.js ever fails to load, the site still boots.
-  import("./intro.js")
+  import("./intro.js?v=2")
     .then((m) => m.initIntro())
     .catch(() => document.dispatchEvent(new CustomEvent("site:warpcomplete")));
   void initScrollStarAssembly();
