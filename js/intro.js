@@ -3,7 +3,7 @@
 // fallback so the intro can never trap the user on the overlay.
 
 const INTRO_ENABLED = true;
-const MAP_DURATION_MS = 2600;
+const MAP_DURATION_MS = 2500;
 const CLIMAX_TEXT = "ACCESS GRANTED // hacking successful_";
 
 const TERMINAL_SCRIPT = [
@@ -35,17 +35,8 @@ const TERMINAL_SCRIPT = [
     out: [
       "HTTP/2 200",
       "content-type: text/html; charset=utf-8",
-      "cache-control: max-age=600",
-      "x-github-request-id: 8F2A:1C4D"
+      "cache-control: max-age=600"
     ]
-  },
-  {
-    cmd: "openssl s_client -connect lasasdias11-cell.github.io:443 -brief",
-    out: ["CONNECTION ESTABLISHED", "Protocol version: TLSv1.3", "Cipher: TLS_AES_128_GCM_SHA256", "Verify return code: 0 (ok)"]
-  },
-  {
-    cmd: "sha256sum manifest.webmanifest",
-    out: ["9f2c4a1b7e03d8c5f6a91b2e4d7c8a0f1b3e5d7c9a2f4b6e8d0c1a3f5b7e9d2c  manifest.webmanifest", "[OK] checksum verified"]
   }
 ];
 
@@ -186,18 +177,18 @@ async function runTerminal(term, skipRef) {
     for (let i = 0; i < cmd.length; i += 1) {
       if (skipRef.done) return;
       typed.textContent = cmd.slice(0, i + 1);
-      await wait(1000 / 55 + Math.random() * 24);
+      await wait(1000 / 170 + Math.random() * 8);
     }
     cursor.remove();
-    await wait(160);
+    await wait(120);
 
     for (const o of out) {
       if (skipRef.done) return;
       addLine(term, "out", o);
-      await wait(90);
+      await wait(45);
     }
     addLine(term, "ok", "[OK]");
-    await wait(220);
+    await wait(140);
     // auto-scroll terminal content
     term.scrollTop = term.scrollHeight;
   }
@@ -211,7 +202,7 @@ async function runTerminal(term, skipRef) {
   cur.style.background = "#e6192e";
   climax.append(cur);
   term.append(climax);
-  await wait(1400);
+  await wait(900);
 }
 
 /* ------------------------------------------------------------------ */

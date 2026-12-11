@@ -587,6 +587,7 @@ main.is-language-fading {
   grid-row: 1;
   align-self: center;
   padding-block: 4rem;
+  overflow: visible !important;
 }
 
 .hero__intro,
@@ -606,6 +607,7 @@ main.is-language-fading {
 
 .hero h1 {
   margin: 1rem 0;
+  padding-inline: 4px;
   font-family: var(--font-display);
   font-size: clamp(3.2rem, 7vw, 6.4rem);
   font-weight: 400;
@@ -636,26 +638,50 @@ main.is-language-fading {
   justify-content: center;
   gap: 0.7rem;
   padding: 0.72rem 1rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)), var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.2),
+    0 2px 4px -1px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.055em;
   text-decoration: none;
-  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  transform: translateY(0);
+  transition:
+    transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 12px -2px rgba(0, 0, 0, 0.3),
+    0 4px 6px -1px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    0 2px 4px -1px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)), var(--glass-bg);
 }
 
 .button--primary {
-  border-color: var(--accent);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .button--quiet {
-  border-color: var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-inner-glow), var(--glass-shadow);
   color: var(--text-secondary);
 }
 
@@ -689,6 +715,7 @@ main.is-language-fading {
 .section-heading {
   max-width: 44rem;
   margin-bottom: 2.8rem;
+  overflow: visible !important;
 }
 
 .section-kicker {
@@ -711,6 +738,7 @@ main.is-language-fading {
 .section-heading h2,
 .contact-copy h2 {
   margin: 0;
+  padding-inline: 4px;
   font-family: var(--font-display);
   font-size: clamp(3.4rem, 8vw, 6.2rem);
   font-weight: 400;
@@ -1269,9 +1297,14 @@ main.is-language-fading {
 
 .contact-section {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: 1fr 1fr;
   align-items: start;
+  justify-items: center;
   gap: clamp(2rem, 7vw, 6rem);
+}
+
+.contact-copy {
+  overflow: visible !important;
 }
 
 .contact-copy > p:not(.section-kicker) {
@@ -1859,8 +1892,8 @@ main.is-language-fading {
   --glass: rgba(255, 255, 255, 0.05);
   --header-glass: rgba(10, 10, 12, 0.76);
   --glass-bg: rgba(20, 20, 25, 0.52);
-  --glass-blur: blur(6px) saturate(140%);
-  --glass-blur-hover: blur(6px) saturate(165%);
+  --glass-blur: blur(12px) saturate(150%);
+  --glass-blur-hover: blur(14px) saturate(160%);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
@@ -1907,13 +1940,25 @@ main.is-language-fading {
 }
 
 .button--primary {
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent));
   color: var(--accent-contrast);
+  box-shadow:
+    0 4px 12px var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .button--primary:hover {
-  background: var(--accent-bright);
-  box-shadow: 0 0 28px var(--glow);
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent-bright));
+  box-shadow:
+    0 8px 16px var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.button--primary:active {
+  background: linear-gradient(180deg, var(--accent), var(--accent-deep, var(--accent)));
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .mindset-panel--redline {
@@ -2198,8 +2243,8 @@ h2:hover,
   --glass: rgba(255, 255, 255, 0.72);
   --header-glass: rgba(247, 247, 249, 0.82);
   --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-blur: blur(6px) saturate(140%);
-  --glass-blur-hover: blur(6px) saturate(165%);
+  --glass-blur: blur(12px) saturate(150%);
+  --glass-blur-hover: blur(14px) saturate(160%);
   --glass-border: rgba(0, 0, 0, 0.06);
   --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
@@ -2272,14 +2317,47 @@ h2:hover,
 }
 
 
+[data-theme="light"] .button {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.25)), var(--glass-bg);
+  box-shadow:
+    0 4px 6px -1px rgba(60, 50, 80, 0.14),
+    0 2px 4px -1px rgba(60, 50, 80, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="light"] .button:hover {
+  border-color: rgba(0, 0, 0, 0.22);
+  box-shadow:
+    0 8px 12px -2px rgba(60, 50, 80, 0.18),
+    0 4px 6px -1px rgba(60, 50, 80, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .button:active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.12)), var(--glass-bg);
+}
+
 [data-theme="light"] .button--primary {
-  border-color: var(--accent-deep);
-  background: var(--accent-deep);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+  box-shadow:
+    0 4px 12px var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 [data-theme="light"] .button--primary:hover {
-  background: #665A77;
-  box-shadow: 0 8px 24px var(--glow);
+  background: linear-gradient(180deg, var(--accent-deep), var(--accent-deep));
+  box-shadow:
+    0 8px 16px var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="light"] .button--primary:active {
+  background: linear-gradient(180deg, var(--accent-deep), var(--accent-deep));
+  box-shadow:
+    0 2px 4px rgba(60, 50, 80, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 [data-theme="light"] .mindset-panel--serene {
@@ -2407,7 +2485,8 @@ h2:hover,
   transition:
     transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 200ms ease,
-    box-shadow 220ms ease;
+    box-shadow 220ms ease,
+    filter 200ms ease;
 }
 
 .site-header,
@@ -2707,6 +2786,10 @@ h2:hover,
   vertical-align: top;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
+  /* Horizontal breathing room so the hover chroma text-shadow isn't
+     clipped by the mask — negative margin keeps word spacing identical. */
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
 }
 
 .tw-in {
@@ -3086,12 +3169,130 @@ html:lang(si) :is(
   }
 }
 
-/* Scroll-triggered star assembly overlay — decorative, never intercepts input */
-#star-scroll-layer {
+
+/* ==================== chroma wave & ambient ==================== */
+/* Hover chromatic aberration — RGB split settles on interactive surfaces. */
+h1:hover,
+h2:hover,
+h3:hover,
+.desktop-nav a:hover,
+.mobile-nav a:hover {
+  text-shadow:
+    -1.5px 0 0 rgba(255, 40, 70, 0.4),
+    1.5px 0 0 rgba(0, 220, 255, 0.4);
+  transition: text-shadow 200ms ease;
+}
+
+/* Hover zoom expands rightward/downward from the left edge so the first
+   letter never gets pushed outside an overflow:hidden ancestor (.hero,
+   .tw masks, .section-shell). */
+h1,
+h2,
+h3,
+.desktop-nav a,
+.mobile-nav a {
+  transform-origin: left center;
+}
+
+/* Small inline padding gives the ±1.5px chroma fringe room before it
+   reaches any clipping boundary. */
+.section-heading h2,
+.contact-copy h2,
+.hero h1 {
+  padding-inline: 3px;
+}
+
+.button:hover,
+.project-card:hover,
+.skill-card:hover,
+.mindset-panel:hover,
+.project-card__inspect:hover {
+  filter:
+    drop-shadow(-2px 0 1px rgba(255, 40, 70, 0.35))
+    drop-shadow(2px 0 1px rgba(0, 220, 255, 0.35));
+}
+
+[data-theme="light"] h1:hover,
+[data-theme="light"] h2:hover,
+[data-theme="light"] h3:hover,
+[data-theme="light"] .desktop-nav a:hover,
+[data-theme="light"] .mobile-nav a:hover {
+  text-shadow:
+    -1.5px 0 0 rgba(230, 25, 46, 0.35),
+    1.5px 0 0 rgba(124, 108, 240, 0.4);
+}
+
+[data-theme="light"] .button:hover,
+[data-theme="light"] .project-card:hover,
+[data-theme="light"] .skill-card:hover,
+[data-theme="light"] .mindset-panel:hover,
+[data-theme="light"] .project-card__inspect:hover {
+  filter:
+    drop-shadow(-2px 0 1px rgba(230, 25, 46, 0.3))
+    drop-shadow(2px 0 1px rgba(124, 108, 240, 0.35));
+}
+
+/* Bottom depth-of-field fade — cinematic gradient as you scroll. */
+.scroll-depth-fade {
   position: fixed;
-  inset: 0;
-  z-index: 70;
-  width: 100vw;
-  height: 100vh;
+  z-index: 55;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 18vh;
   pointer-events: none;
+  background: linear-gradient(to top, var(--bg), transparent);
+  opacity: 0.85;
+}
+
+/* Terminal typewriter caret — blinks while a subheading types out. */
+.type-caret {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  animation: caret-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+html[data-motion="reduced"] .type-caret,
+@media (prefers-reduced-motion: reduce) {
+  .type-caret {
+    animation: none;
+  }
+}
+
+/* Minimal equalizer bars — music-listener vibe in the footer. */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+  margin-right: 0.9rem;
+  vertical-align: middle;
+}
+.eq-bars span {
+  width: 3px;
+  height: 30%;
+  border-radius: 1px;
+  background: var(--accent-bright, #ff2a3c);
+  opacity: 0.55;
+  animation: eq-bounce 1.1s ease-in-out infinite;
+}
+.eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+.eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+.eq-bars span:nth-child(4) { animation-delay: 0.45s; }
+.eq-bars span:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes eq-bounce {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bars span { animation: none; height: 40%; }
 }

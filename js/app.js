@@ -935,7 +935,7 @@ const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module
 
 const COLORS = {
   dark: { wire: 0xe6192e, points: 0xff2a3c, particle: 0x8a8a93 },
-  light: { wire: 0x7c6cf0, points: 0xa78bfa, particle: 0xb9b3c7 }
+  light: { wire: 0x6a5ae0, points: 0x8b7cf6, particle: 0xa89fc4 }
 };
 
 // OS-level "reduce motion" is intentionally bypassed for the full experience.
@@ -951,23 +951,37 @@ async function loadThree() {
   try {
     return await import(/* @vite-ignore */ THREE_CDN);
   } catch {
-    return null;
+    // Fallback: classic script build exposes window.THREE (r128 API-compatible).
+    const loaded = await new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+      s.onload = () => resolve(true);
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+    return loaded && window.THREE ? window.THREE : null;
   }
 }
 
 async function initScene3D() {
-  if (!desktopPointer()) return;
-
   const host = document.querySelector(".hero");
-  if (!host || host.querySelector(".hero__webgl")) return;
+  if (!host || host.querySelector(".hero__webgl")) {
+    console.log('[scene3d] Hero or canvas already exists, skipping');
+    return;
+  }
 
   const THREE = await loadThree();
-  if (!THREE) return;
+  if (!THREE) {
+    console.warn('[scene3d] Failed to load Three.js from CDN');
+    return;
+  }
+  console.log('[scene3d] Three.js loaded successfully');
 
   const canvas = document.createElement("canvas");
   canvas.className = "hero__webgl";
   canvas.setAttribute("aria-hidden", "true");
   host.prepend(canvas);
+  console.log('[scene3d] Canvas created and prepended to hero');
 
   let renderer;
   try {
@@ -977,7 +991,9 @@ async function initScene3D() {
       antialias: true,
       powerPreference: "low-power"
     });
-  } catch {
+    console.log('[scene3d] WebGLRenderer created');
+  } catch (e) {
+    console.error('[scene3d] Failed to create WebGLRenderer:', e);
     canvas.remove();
     return;
   }
@@ -1013,7 +1029,10 @@ async function initScene3D() {
   inner.position.copy(wire.position);
   scene.add(inner);
 
-  const COUNT = 320;
+  // Compact devices (phones/tablets) get fewer particles + pixelRatio 1.
+  const compact3d =
+    window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 768;
+  const COUNT = compact3d ? 120 : 320;
   const positions = new Float32Array(COUNT * 3);
   for (let i = 0; i < COUNT; i += 1) {
     positions[i * 3] = (Math.random() - 0.5) * 16;
@@ -1036,13 +1055,17 @@ async function initScene3D() {
     const isLight = document.documentElement.dataset.theme === "light";
     const p = palette();
     const blend = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+    // Light mode needs higher opacity — thin wireframes wash out on alabaster.
     wireMat.color.setHex(p.wire);
+    wireMat.opacity = isLight ? 0.6 : 0.38;
     wireMat.blending = blend;
     wireMat.needsUpdate = true;
     innerMat.color.setHex(p.points);
+    innerMat.opacity = isLight ? 0.5 : 0.28;
     innerMat.blending = blend;
     innerMat.needsUpdate = true;
     pointsMat.color.setHex(p.particle);
+    pointsMat.opacity = isLight ? 0.85 : 0.65;
   };
   applyTheme();
   document.addEventListener("site:themechange", applyTheme);
@@ -1060,7 +1083,9 @@ async function initScene3D() {
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = host;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(
+      compact3d ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
+    );
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -1079,6 +1104,13 @@ async function initScene3D() {
     { threshold: 0.02 }
   );
   io.observe(host);
+
+  // tick() stops rescheduling itself when the tab is hidden — restart the
+  // loop when the user returns, otherwise the spheres freeze forever.
+  const onVisibility = () => {
+    if (!document.hidden && visible && !rafId) rafId = requestAnimationFrame(tick);
+  };
+  document.addEventListener("visibilitychange", onVisibility);
 
   let lastTime = 0;
   const tick = (time) => {
@@ -1119,6 +1151,7 @@ async function initScene3D() {
     io.disconnect();
     document.removeEventListener("site:themechange", applyTheme);
     document.removeEventListener("pointermove", onPointer);
+    document.removeEventListener("visibilitychange", onVisibility);
     renderer.dispose();
     geo.dispose();
     wireGeo.dispose();
@@ -1373,13 +1406,9 @@ function setupDecrypts() {
 let fallbackObserver = null;
 
 function setupFallbackReveals() {
-  // Section headings, mindset panels, skill/project cards and the principle
-  // list are materialized by the scroll star-assembly instead — they are
-  // intentionally absent here so the two systems never fight over opacity.
-  const targets = [
-    ...document.querySelectorAll(".contact-copy"),
-    ...document.querySelectorAll(".contact-form")
-  ];
+  // Contact copy/form render statically — no reveal gating, so the ENCRYPTED
+  // COMMS section can never show a blank left column if a trigger misfires.
+  const targets = [];
 
   targets.forEach((target, index) => {
     if (target.dataset.reveal) return;
@@ -1445,12 +1474,138 @@ function playHeroEntrance(gsap) {
     defaults: { ease: "expo.out", clearProps: "transform,opacity" },
     onComplete: () => startAmbientHudFloat(gsap)
   })
-    .fromTo(".hero__display", { opacity: 0, scale: 0.95, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 1.05 }, 0)
-    .fromTo(".hero__copy", { opacity: 0, scale: 0.95, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 1.0 }, 0.04)
-    .fromTo(".hero__portrait-wrap", { opacity: 0, scale: 0.95, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 1.1 }, 0.08)
-    .fromTo(".hero__hud", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0.14)
-    .fromTo(".hero__topline", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.65 }, 0.12)
-    .fromTo(".interface-telemetry", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }, 0.22);
+    .fromTo(".hero__display", { opacity: 0, scale: 0.95, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.55 }, 0)
+    .fromTo(".hero__copy", { opacity: 0, scale: 0.95, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.5 }, 0.03)
+    .fromTo(".hero__portrait-wrap", { opacity: 0, scale: 0.95, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.6 }, 0.06)
+    .fromTo(".hero__hud", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out", stagger: 0.03 }, 0.1)
+    .fromTo(".hero__topline", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35 }, 0.08)
+    .fromTo(".interface-telemetry", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 0.15);
+}
+
+function setupUniversalReveals(gsap) {
+  if (!gsap || !window.ScrollTrigger) return;
+
+  // Section dividers: draw left-to-right on scroll.
+  gsap.utils.toArray("main > section:not(.hero)").forEach((section) => {
+    if (!section.querySelector(".section-divider")) {
+      const divider = document.createElement("span");
+      divider.className = "section-divider";
+      divider.setAttribute("aria-hidden", "true");
+      section.prepend(divider);
+    }
+    const divider = section.querySelector(".section-divider");
+    gsap.fromTo(
+      divider,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        duration: 0.4,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 95%",
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
+        }
+      }
+    );
+  });
+
+  // Skills/Projects cards are materialized by the chroma-wave reveal —
+  // their grid-level opacity reveals are intentionally omitted here.
+
+  // Project visuals/images subtle scale-in.
+  gsap.utils.toArray(".project-card__visual").forEach((visual) => {
+    gsap.fromTo(
+      visual,
+      { scale: 0.95, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.4,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: visual,
+          start: "top 95%",
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
+        }
+      }
+    );
+  });
+
+  // Universal text blocks across all content sections.
+  gsap.utils.toArray("main section:not(.hero) :is(h2, h3, p, li)").forEach((el) => {
+    if (el.matches(".section-heading h2, .contact-copy h2")) return;
+    gsap.fromTo(
+      el,
+      { y: 20, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.4,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 95%",
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
+        }
+      }
+    );
+  });
+
+  // Footer columns fade-in.
+  const footer = document.querySelector(".site-footer");
+  if (footer) {
+    gsap.fromTo(
+      ".footer-grid > *, .footer-bottom",
+      { y: 16, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.4,
+        ease: "power3.out",
+        stagger: 0.03,
+        scrollTrigger: {
+          trigger: footer,
+          start: "top 95%",
+          toggleActions: "play none none reverse", invalidateOnRefresh: true
+        }
+      }
+    );
+  }
+}
+
+// Chroma Wave — scroll reveal with a brief RGB-split aberration pulse that
+// settles into focus. Replaces the old star-assembly scroll effect.
+const CHROMA_FROM =
+  "drop-shadow(-3px 0 2px rgba(255,30,60,0.55)) drop-shadow(3px 0 2px rgba(0,220,255,0.55))";
+const CHROMA_TO =
+  "drop-shadow(0px 0px 0px rgba(255,30,60,0)) drop-shadow(0px 0px 0px rgba(0,220,255,0))";
+
+function setupChromaReveals(gsap) {
+  if (!gsap || !window.ScrollTrigger) return;
+
+  gsap.utils.toArray(
+    ".section-heading, .mindset-panel, .skill-card, .project-card, .principle-list"
+  ).forEach((el) => {
+    gsap.fromTo(
+      el,
+      { opacity: 0, scale: 0.96, filter: CHROMA_FROM },
+      {
+        opacity: 1,
+        scale: 1,
+        filter: CHROMA_TO,
+        duration: 0.4,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 95%",
+          toggleActions: "play none none reverse",
+          invalidateOnRefresh: true
+        },
+        onComplete: () => gsap.set(el, { clearProps: "transform,filter" })
+      }
+    );
+  });
 }
 
 function setupGsapReveals(gsap) {
@@ -1486,12 +1641,13 @@ function setupGsapReveals(gsap) {
         y: 0,
         scale: 1,
         opacity: 1,
-        duration: 0.85,
+        duration: 0.4,
         ease: "expo.out",
         scrollTrigger: {
           trigger: target,
-          start: "top 88%",
-          toggleActions: "play none none reverse", invalidateOnRefresh: true
+          start: "top 95%",
+          toggleActions: "play none none reverse",
+          invalidateOnRefresh: true
         },
         onStart: () => target.classList.add("is-revealed"),
         onReverseComplete: () => target.classList.remove("is-revealed")
@@ -1499,6 +1655,8 @@ function setupGsapReveals(gsap) {
     });
 
     setupUniversalReveals(gsap);
+    setupChromaReveals(gsap);
+    // Force position recalculation after all triggers are created
     window.ScrollTrigger.refresh();
   };
 
@@ -1512,100 +1670,21 @@ function setupGsapReveals(gsap) {
     if (withHeroEntrance) playHeroEntrance(gsap);
     runReveals();
   };
-  window.setTimeout(() => runRevealsOnce(true), 8000);
-  document.addEventListener("site:warpcomplete", () => runRevealsOnce(false), { once: true });
-}
 
-function setupUniversalReveals(gsap) {
-  if (!gsap || !window.ScrollTrigger) return;
+  // Register event listener immediately so we don't miss warpcomplete
+  // if it fires before this function runs (e.g., fast intro skip).
+  const onWarpComplete = () => runRevealsOnce(false);
+  document.addEventListener("site:warpcomplete", onWarpComplete, { once: true });
 
-  // Section dividers: draw left-to-right on scroll.
-  gsap.utils.toArray("main > section:not(.hero)").forEach((section) => {
-    if (!section.querySelector(".section-divider")) {
-      const divider = document.createElement("span");
-      divider.className = "section-divider";
-      divider.setAttribute("aria-hidden", "true");
-      section.prepend(divider);
-    }
-    const divider = section.querySelector(".section-divider");
-    gsap.fromTo(
-      divider,
-      { scaleX: 0 },
-      {
-        scaleX: 1,
-        duration: 0.95,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 88%",
-          toggleActions: "play none none reverse", invalidateOnRefresh: true
-        }
-      }
-    );
-  });
-
-  // Skills/Projects cards are materialized by the scroll star-assembly —
-  // their grid-level opacity reveals are intentionally omitted here.
-
-  // Project visuals/images subtle scale-in.
-  gsap.utils.toArray(".project-card__visual").forEach((visual) => {
-    gsap.fromTo(
-      visual,
-      { scale: 0.95, opacity: 0 },
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: visual,
-          start: "top 88%",
-          toggleActions: "play none none reverse", invalidateOnRefresh: true
-        }
-      }
-    );
-  });
-
-  // Universal text blocks across all content sections.
-  gsap.utils.toArray("main section:not(.hero) :is(h2, h3, p, li)").forEach((el) => {
-    if (el.matches(".section-heading h2, .contact-copy h2")) return;
-    gsap.fromTo(
-      el,
-      { y: 30, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 90%",
-          toggleActions: "play none none reverse", invalidateOnRefresh: true
-        }
-      }
-    );
-  });
-
-  // Footer columns fade-in.
-  const footer = document.querySelector(".site-footer");
-  if (footer) {
-    gsap.fromTo(
-      ".footer-grid > *, .footer-bottom",
-      { y: 24, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.85,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: footer,
-          start: "top 92%",
-          toggleActions: "play none none reverse", invalidateOnRefresh: true
-        }
-      }
-    );
+  // Also check if warpcomplete already fired (e.g., intro was skipped
+  // before GSAP loaded). If so, run reveals immediately.
+  if (window.__warpFadeStarted) {
+    document.removeEventListener("site:warpcomplete", onWarpComplete);
+    runRevealsOnce(false);
+    return;
   }
+
+  window.setTimeout(() => runRevealsOnce(true), 8000);
 }
 
 function setupHeroParallax(gsap) {
@@ -1865,14 +1944,14 @@ function setupTextSplit(gsap) {
         scale: 1,
         filter: "blur(0px)",
         opacity: 1,
-        duration: 0.9,
+        duration: 0.6,
         ease: "expo.out",
-        stagger: 0.05,
+        stagger: 0.03,
         scrollTrigger: {
           trigger: el,
-          start: "top 86%",
-          end: "top 55%",
-          scrub: 0.7
+          start: "top 95%",
+          end: "top 65%",
+          scrub: 0.5
         }
       }
     );
@@ -1943,318 +2022,20 @@ async function initMotion() {
   setupPointerPolish(gsapInstance);
 }
 
-// ==================== preloader.js ====================
-// Gemini-Style Star Assembly Preloader
-// Set ENABLE_WARP_ANIMATION to false to bypass the preloader and show the site instantly.
-const ENABLE_WARP_ANIMATION = true;
-
-function drawFourPointStar(ctx, x, y, radius, alpha, colorRgb) {
-  if (alpha <= 0.01 || radius <= 0.1) return;
-  ctx.save();
-  ctx.translate(x, y);
-
-  // Soft outer glow
-  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 2.4);
-  glow.addColorStop(0, `rgba(${colorRgb}, ${alpha * 0.55})`);
-  glow.addColorStop(1, `rgba(${colorRgb}, 0)`);
-  ctx.fillStyle = glow;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 2.4, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Crisp 4-point Gemini-style star flare
-  const inner = radius * 0.24;
-  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15)})`;
-  ctx.beginPath();
-  ctx.moveTo(0, -radius);
-  ctx.quadraticCurveTo(inner, -inner, radius, 0);
-  ctx.quadraticCurveTo(inner, inner, 0, radius);
-  ctx.quadraticCurveTo(-inner, inner, -radius, 0);
-  ctx.quadraticCurveTo(-inner, -inner, 0, -radius);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.restore();
-}
-
-function traceRoundedRect(ctx, x, y, w, h, r) {
-  const radius = Math.max(0, Math.min(r, w / 2, h / 2));
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-  ctx.lineTo(x + radius, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.closePath();
-}
-
-
-// =========================================================================
-// SCROLL-TRIGGERED STAR ASSEMBLY
-// Reuses the same four-point star + rounded-rect border drawing as the
-// preloader, but fires per-element as they enter the viewport. The canvas
-// overlay is pointer-events:none and the rAF loop only runs while particles
-// or borders are actually animating — zero cost when idle.
-// =========================================================================
-const SCROLL_STAR_SELECTOR =
-  ".section-heading, .mindset-panel, .skill-card, .project-card, .principle-list";
-
-async function initScrollStarAssembly() {
-  if (!ENABLE_WARP_ANIMATION || reducedMotion()) return;
-
-  // GSAP + ScrollTrigger load async inside motion.js — wait briefly.
-  const deadline = Date.now() + 6000;
-  while (!(window.gsap && window.ScrollTrigger) && Date.now() < deadline) {
-    await new Promise((resolve) => window.setTimeout(resolve, 80));
-  }
-  const gsap = window.gsap;
-  const ScrollTrigger = window.ScrollTrigger;
-  if (!gsap || !ScrollTrigger) return;
-
-  const canvas = document.createElement("canvas");
-  canvas.id = "star-scroll-layer";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.append(canvas);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    canvas.remove();
-    return;
-  }
-
-  let vw = window.innerWidth;
-  let vh = window.innerHeight;
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    vw = window.innerWidth;
-    vh = window.innerHeight;
-    canvas.width = Math.round(vw * dpr);
-    canvas.height = Math.round(vh * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  window.addEventListener("resize", resize);
-
-  const isLight = () => document.documentElement.dataset.theme === "light";
-  const accentRgb = () => (isLight() ? "119, 107, 137" : "230, 25, 46");
-  const secondaryRgb = () => (isLight() ? "167, 139, 250" : "167, 139, 250");
-  const compact = () => vw < 768 || window.matchMedia?.("(pointer: coarse)").matches;
-
-  let mouseX = vw / 2;
-  let mouseY = vh / 2;
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-    },
-    { passive: true }
-  );
-
-  const stars = [];
-  const borders = [];
-  let rafId = 0;
-  let running = false;
-
-  const frame = () => {
-    ctx.clearRect(0, 0, vw, vh);
-    const primary = accentRgb();
-    const secondary = secondaryRgb();
-
-    // Borders track their element live via getBoundingClientRect so they stay
-    // glued to the card even if the user keeps scrolling mid-animation.
-    for (let i = borders.length - 1; i >= 0; i -= 1) {
-      const b = borders[i];
-      // Fully faded borders are done — remove them so the rAF loop can
-      // actually terminate instead of spinning on a cleared canvas forever.
-      if (b.alpha <= 0.01) {
-        borders.splice(i, 1);
-        continue;
-      }
-      if (b.progress <= 0.01) continue;
-      const rect = b.el.getBoundingClientRect();
-      if (!rect.width || !rect.height) {
-        borders.splice(i, 1);
-        continue;
-      }
-      const perimeter = 2 * (rect.width + rect.height);
-      ctx.save();
-      ctx.globalAlpha = b.alpha;
-      ctx.strokeStyle = isLight() ? "rgba(119, 107, 137, 0.85)" : "rgba(255, 42, 60, 0.85)";
-      ctx.lineWidth = 1.5;
-      ctx.shadowColor = isLight() ? "rgba(167, 139, 250, 0.6)" : "rgba(230, 25, 46, 0.7)";
-      ctx.shadowBlur = 10;
-      ctx.setLineDash([perimeter * b.progress, perimeter]);
-      traceRoundedRect(ctx, rect.left, rect.top, rect.width, rect.height, b.r);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    for (let i = stars.length - 1; i >= 0; i -= 1) {
-      const s = stars[i];
-      if (s.alpha <= 0.01) {
-        stars.splice(i, 1);
-        continue;
-      }
-      drawFourPointStar(ctx, s.x, s.y, s.size, s.alpha, s.useSecondary ? secondary : primary);
-    }
-
-    if (stars.length || borders.length) {
-      rafId = window.requestAnimationFrame(frame);
-    } else {
-      running = false;
-    }
-  };
-
-  const ensureLoop = () => {
-    if (!running) {
-      running = true;
-      rafId = window.requestAnimationFrame(frame);
-    }
-  };
-
-  const play = (el) => {
-    if (el.dataset.starBuilt) return;
-    el.dataset.starBuilt = "1";
-
-    const rect = el.getBoundingClientRect();
-    if (rect.bottom < -60 || rect.top > vh + 60) {
-      delete el.dataset.starBuilt;
-      return;
-    }
-
-    const radius = Number.parseFloat(window.getComputedStyle(el).borderRadius) || 10;
-    const cornerTargets = [
-      { x: rect.left, y: rect.top },
-      { x: rect.right, y: rect.top },
-      { x: rect.right, y: rect.bottom },
-      { x: rect.left, y: rect.bottom }
-    ];
-    const edgeTargets = compact()
-      ? []
-      : [
-          { x: rect.left + rect.width / 2, y: rect.top },
-          { x: rect.left + rect.width / 2, y: rect.bottom }
-        ];
-    const targets = [...cornerTargets, ...edgeTargets];
-
-    const elStars = targets.map((pt, idx) => {
-      const star = {
-        x: mouseX,
-        y: mouseY,
-        tx: pt.x,
-        ty: pt.y,
-        size: 2.5 + (idx % 2) * 1.4,
-        alpha: 0,
-        useSecondary: idx % 2 === 1
-      };
-      stars.push(star);
-      return star;
-    });
-
-    const border = { el, r: radius, progress: 0, alpha: 1 };
-    borders.push(border);
-
-    // Hide the element up-front — the border draws first, then the content
-    // materializes on top of it (text is never drawn with particles).
-    gsap.set(el, { opacity: 0, scale: 0.96 });
-
-    // Strict sequential timeline: stars fly → border draws as they land →
-    // element materializes → stars + border fade. Nothing out of order.
-    const tl = gsap.timeline();
-    tl.to(elStars, {
-      x: (i) => elStars[i].tx,
-      y: (i) => elStars[i].ty,
-      alpha: 1,
-      duration: 1.1,
-      ease: "power2.out",
-      stagger: 0.09
-    })
-      .to(border, {
-        progress: 1,
-        duration: 0.65,
-        ease: "power2.inOut"
-      }, "-=0.3")
-      .to(el, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.45,
-        ease: "power2.out",
-        onComplete: () => gsap.set(el, { clearProps: "transform" })
-      }, "-=0.1")
-      .to([...elStars, border], {
-        alpha: 0,
-        duration: 0.35,
-        ease: "power2.out"
-      }, "+=0.2");
-
-    el._starAnim = { tl, border, stars: elStars };
-    ensureLoop();
-  };
-
-  const reset = (el) => {
-    // Kill any in-flight assembly, then de-materialize element + border.
-    if (el._starAnim) {
-      el._starAnim.tl.kill();
-      gsap.to(el._starAnim.stars, { alpha: 0, duration: 0.3, ease: "power2.out" });
-      el._starAnim = null;
-    }
-    gsap.to(el, {
-      opacity: 0,
-      scale: 0.96,
-      duration: 0.4,
-      ease: "power2.in",
-      onComplete: () => gsap.set(el, { clearProps: "transform" })
-    });
-    const border = borders.find((b) => b.el === el);
-    if (border) {
-      gsap.to(border, {
-        progress: 0,
-        alpha: 0,
-        duration: 0.45,
-        ease: "power2.in",
-        onComplete: () => {
-          const index = borders.indexOf(border);
-          if (index > -1) borders.splice(index, 1);
-        }
-      });
-      ensureLoop();
-    }
-    delete el.dataset.starBuilt;
-  };
-
-  gsap.utils.toArray(SCROLL_STAR_SELECTOR).forEach((el) => {
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 85%",
-      toggleActions: "play none none reverse", invalidateOnRefresh: true,
-      onEnter: () => play(el),
-      onLeaveBack: () => reset(el)
-    });
-  });
-
-  window.addEventListener("pagehide", () => {
-    window.cancelAnimationFrame(rafId);
-    canvas.remove();
-  }, { once: true });
-}
-
 // ==================== main.js ====================
 
 function bootstrap() {
   // Dynamic import: if intro.js ever fails to load, the site still boots.
-  import("./intro.js?v=2")
+  import("./intro.js?v=3")
     .then((m) => m.initIntro())
     .catch(() => document.dispatchEvent(new CustomEvent("site:warpcomplete")));
-  void initScrollStarAssembly();
   initTheme();
   initBrandLogos();
   initI18n();
   initAccessibility();
+  initLenis();
   initNavigation();
+  setupTypewriterReveals();
   initHero();
   initHud();
   initProjects();
@@ -2270,6 +2051,125 @@ if (document.readyState === "loading") {
   bootstrap();
 }
 
+// Lenis smooth scroll — snappy premium feel, synced with ScrollTrigger.
+function initLenis() {
+  if (!window.Lenis) return;
+  const lenis = new window.Lenis({
+    duration: 0.8,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    direction: "vertical",
+    gestureDirection: "vertical",
+    smooth: true,
+    mouseMultiplier: 1,
+    smoothTouch: false,
+    touchMultiplier: 2
+  });
+  const raf = (time) => {
+    lenis.raf(time);
+    window.requestAnimationFrame(raf);
+  };
+  window.requestAnimationFrame(raf);
+
+  // ScrollTrigger loads async inside motion.js — bind once it exists.
+  const bind = () => {
+    if (window.ScrollTrigger) {
+      lenis.on("scroll", window.ScrollTrigger.update);
+      return;
+    }
+    window.setTimeout(bind, 200);
+  };
+  bind();
+}
+
+// Terminal-style typewriter for descriptive subtexts — types only the
+// visible language span, blinking caret appended while typing.
+// Scope is description paragraphs only: kickers, labels, categories and
+// status notes stay static so cards don't look like they're still booting.
+const TYPEWRITER_SELECTOR = [
+  ".section-intro",
+  ".mindset-panel p:not(.panel-label)",
+  ".skill-card p",
+  ".project-card p:not(.project-card__category):not(.project-card__stack-note)",
+  ".contact-copy > p:not(.section-kicker):not(.contact-hint)"
+].join(", ");
+
+function setupTypewriterReveals() {
+  const elements = [...document.querySelectorAll(TYPEWRITER_SELECTOR)];
+  if (!elements.length) return;
+
+  const startTyping = (el) => {
+    if (el.dataset.typewriterDone) return;
+    el.dataset.typewriterDone = "1";
+    typewriteElement(el);
+  };
+
+  // ScrollTrigger loads async inside motion.js — wait for it so scroll
+  // positions stay correct under Lenis + pinned sections.
+  const bindScrollTrigger = (attemptsLeft = 25) => {
+    if (window.ScrollTrigger) {
+      elements.forEach((el) => {
+        window.ScrollTrigger.create({
+          trigger: el,
+          start: "top 90%",
+          once: true,
+          invalidateOnRefresh: true,
+          onEnter: () => startTyping(el)
+        });
+      });
+      // Refresh after creating triggers so positions are correct
+      // for current layout (fonts, images, Lenis may have shifted things).
+      window.ScrollTrigger.refresh();
+      return;
+    }
+    if (attemptsLeft > 0) {
+      window.setTimeout(() => bindScrollTrigger(attemptsLeft - 1), 200);
+      return;
+    }
+    // Fallback: IntersectionObserver if GSAP/ScrollTrigger never arrives.
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          startTyping(entry.target);
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+    );
+    elements.forEach((el) => observer.observe(el));
+  };
+  bindScrollTrigger();
+}
+
+function typewriteElement(el) {
+  const lang = document.documentElement.lang === "si" ? "si" : "en";
+  const span = el.querySelector(`.lang-${lang}`) ?? el;
+  const fullText = span.textContent.replace(/\s+/g, " ").trim();
+  if (!fullText) return;
+
+  span.textContent = "";
+  const caret = document.createElement("span");
+  caret.className = "type-caret";
+  caret.setAttribute("aria-hidden", "true");
+  caret.textContent = "▌";
+  span.append(caret);
+
+  let i = 0;
+  const step = () => {
+    i += 1;
+    span.textContent = fullText.slice(0, i);
+    span.append(caret);
+    if (i < fullText.length) {
+      window.setTimeout(step, 18 + Math.random() * 22);
+    } else {
+      caret.remove();
+      span.classList.add("is-typed");
+    }
+  };
+  step();
+}
+
 // ScrollTrigger positions were measured before web fonts/images settled —
 // refresh once the load event AND font loading both complete so pinned
 // sections and reveal start/end points are recalculated correctly.
@@ -2281,7 +2181,4 @@ if (document.fonts?.ready) {
   document.fonts.ready.then(refreshScrollTriggers).catch(() => {});
 }
 
-// Footer "REPLAY INTRO" — reloads the page so the cinematic intro replays.
-document.getElementById("replay-intro")?.addEventListener("click", () => {
-  window.location.reload();
-});
+// (REPLAY INTRO removed — footer is a clean glass panel.)
